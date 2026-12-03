@@ -1,9 +1,12 @@
-ASHES OF ARMAGEDDON 10.13  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.14  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.13". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.13"
+Folder name: "AshesOfArmageddon_10.14". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.14"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.14
+- Unbowed scenario music: Northmen, then Allegri's Miserere, then Media Vita, then a set playlist (other games still shuffle).
 
 NEW IN 10.13
 - Main menu: one background, the Ashes of Armageddon one, with Baba Yetu playing.

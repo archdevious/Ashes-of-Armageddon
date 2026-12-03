@@ -1,4 +1,4 @@
-# Ashes of Armageddon 10.12: the music player.
+# Ashes of Armageddon 10.12: the music player (10.14: Unbowed plays a set order).
 # The mod plays the soundtrack itself (the eras' own playlists are emptied in CIV4EraInfos.xml), one song at a time,
 # so it always knows what is playing. A small panel on the main screen shows the song and how long it has played,
 # with Skip, volume - and +, and a minimize button. Nothing here is saved or sent to other players: each computer
@@ -50,7 +50,18 @@ H = 50
 GRACE = 4.0        # seconds after a song starts before "not playing" is believed (it takes a moment to load)
 
 _m = {'h': -1, 'i': -1, 'order': [], 'start': 0.0, 'vol': 0.8, 'min': 0, 'last': 0.0, 'built': 0, 'shown': None,
-      'labels': {}, 'canStop': 1, 'canVol': 1, 'dead': 0}
+      'labels': {}, 'canStop': 1, 'canVol': 1, 'dead': 0, 'fresh': 1, 'fixed': 0}
+
+# Unbowed plays this set order (Northmen, Miserere, Media Vita first), then starts over. Songs not named here follow.
+SCENARIO_ORDER = ("AS2D_SONG_VIKING", "AS2D_ALLEGRI_MISERERE", "AS2D_SHEPPARD_MEDIA_VITA",
+	"AS2D_SONG_CIV_III_MOD_CELTIC", "AS2D_ANCIENT_SOUNDTRACK_1", "AS2D_SONG_BARBARIAN", "AS2D_SONG_CIV_III_ANC_EUROPE",
+	"AS2D_CHANT_DEUS", "AS2D_SONG_CONQUESTS_FANTASY1", "AS2D_SONG_DIP_EU_LATE_WAR", "AS2D_ANCIENT_SOUNDTRACK_2",
+	"AS2D_OCKEGHEM_KYRIE", "AS2D_SONG_CIV_III_MID_EUROPE", "AS2D_SONG_DIP_GR_EARLY_WAR", "AS2D_DESPREZ_LAMENT",
+	"AS2D_SONG_CONQUESTS_FANTASY2", "AS2D_ANCIENT_SOUNDTRACK_3", "AS2D_SONG_ALEXANDER", "AS2D_CHANT_LAUDATE",
+	"AS2D_SONG_DIP_EU_LATE_PEACE", "AS2D_SONG_ROME", "AS2D_PALESTRINA_CREDO", "AS2D_ANCIENT_SOUNDTRACK_4",
+	"AS2D_SONG_DIP_EC_EARLY_WAR", "AS2D_LASSUS_ALMA_REDEMPTORIS", "AS2D_SONG_PELOPONNESIAN", "AS2D_CHANT_REGEN",
+	"AS2D_SONG_CONQUESTS_ROMAN", "AS2D_OCKEGHEM_INTEMERATA", "AS2D_SONG_CIV_III_ANC_ROME", "AS2D_SONG_DIP_GR_EARLY_PEACE",
+	"AS2D_BRUMEL_GLORIA", "AS2D_SONG_CIV_III_MID_ROME", "AS2D_SONG_DIP_EC_EARLY_PEACE", "AS2D_PALESTRINA_GLORIA")
 
 def _audio():
 	return CyAudioGame()
@@ -63,6 +74,18 @@ def reset():
 	_m['built'] = 0
 	_m['labels'] = {}
 	_m['shown'] = None
+	_m['fresh'] = 1
+
+def _isUnbowed():
+	try:
+		return CyMap().plot(0, 0).getScriptData() == "AOA_UNBOWED"
+	except:
+		return False
+
+def _fixedOrder():
+	ids = [PLAYLIST[i][0] for i in range(len(PLAYLIST))]
+	first = [ids.index(n) for n in SCENARIO_ORDER if n in ids]
+	return first + [i for i in range(len(PLAYLIST)) if i not in first]
 
 def _stop():
 	if _m['h'] >= 0:
@@ -76,8 +99,11 @@ def _next():
 	"Stop the current song and start the next one (the playlist is played in a shuffled order, then shuffled again)."
 	_stop()
 	if not _m['order']:
-		_m['order'] = list(range(len(PLAYLIST)))
-		random.shuffle(_m['order'])
+		if _m['fixed']:
+			_m['order'] = _fixedOrder()
+		else:
+			_m['order'] = list(range(len(PLAYLIST)))
+			random.shuffle(_m['order'])
 	_m['i'] = _m['order'].pop(0)
 	try:
 		_m['h'] = _audio().Play2DSound(PLAYLIST[_m['i']][0])
@@ -118,6 +144,14 @@ def tick():
 	_m['last'] = now
 	if _m['dead'] > 3:
 		return      # the game would not play our songs: leave the music alone
+	if _m['fresh']:
+		# a game was started or loaded: Unbowed plays its set order; other games shuffle
+		_m['fresh'] = 0
+		unb = _isUnbowed()
+		if unb or _m['fixed']:
+			_m['fixed'] = unb
+			_m['order'] = []
+			_stop()
 	try:
 		if _m['h'] < 0 or (now - _m['start'] > GRACE and not _playing()):
 			_next()
