@@ -110,6 +110,11 @@ class CvMainInterface:
 		return self.m_iNumPlotListButtons
 
 	def interfaceScreen (self):
+		try:
+			import AoaMusic_1
+			AoaMusic_1.reset()
+		except:
+			pass
 
 		# Global variables being set here
 		global g_NumEmphasizeInfos
@@ -730,6 +735,11 @@ class CvMainInterface:
 	def redraw( self ):
 
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		try:
+			import AoaMusic_1
+			AoaMusic_1.tick()     # 10.12: the music player (a clock check, once a second at most)
+		except:
+			pass
 
 		# Check Dirty Bits, see what we need to redraw...
 		if (CyInterface().isDirty(InterfaceDirtyBits.PercentButtons_DIRTY_BIT) == True):
@@ -3284,6 +3294,14 @@ class CvMainInterface:
 
 	# Will handle the input for this screen...
 	def handleInput (self, inputClass):
+		# 10.12: the music player's buttons
+		try:
+			if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName()[:8] == "AoaMusic"):
+				import AoaMusic_1
+				if AoaMusic_1.click(inputClass.getFunctionName()):
+					return 1
+		except:
+			pass
 		# Ashes of Armageddon: a spell, faith, beast or wand button on the bottom bar. 10.4: a click on a bottom-bar (multi-list)
 		# button arrives as notify code 11 (NOTIFY_LISTBOX_ITEM_SELECTED), not NOTIFY_CLICKED; earlier versions only checked CLICKED.
 		if (inputClass.getNotifyCode() == 11 or inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED):
@@ -3340,6 +3358,11 @@ class CvMainInterface:
 		return 0
 	
 	def update(self, fDelta):
+		try:
+			import AoaMusic_1
+			AoaMusic_1.tick()
+		except:
+			pass
 		return
 	
 	def forward(self):

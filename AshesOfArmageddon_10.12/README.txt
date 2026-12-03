@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 10.11  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.12  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.11". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.11"
+Folder name: "AshesOfArmageddon_10.12". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.12"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.12
+- Music player on the main screen (top right): the song playing and how long it has played, Skip, volume - and +, and a
+  minimize button (minimized, a small "Music" button opens it again). The mod now plays the soundtrack itself, shuffled:
+  the ancient, classical, medieval and renaissance pieces. The industrial and modern pieces are gone.
 
 NEW IN 10.11
 - MAGIC: sources are learned with a Learn button beside a caster's spells when it has a level-up waiting (one button per
