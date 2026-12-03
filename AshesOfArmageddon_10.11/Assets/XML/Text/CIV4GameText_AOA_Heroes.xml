@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 2.1: Twin Paths, wonders, heroes, Hellspawn -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TWIN_PATHS</Tag>
+		<English>Twin Paths</English>
+		<French>Twin Paths</French>
+		<German>Twin Paths</German>
+		<Italian>Twin Paths</Italian>
+		<Spanish>Twin Paths</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_STEEL</Tag>
+		<English>Sworn Steel</English>
+		<French>Sworn Steel</French>
+		<German>Sworn Steel</German>
+		<Italian>Sworn Steel</Italian>
+		<Spanish>Sworn Steel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TWIN_PATHS_AOA_HELP</Tag>
+		<English>Unlocks the Blasphemous Altar and the Holy Shrine; a city can have only one[NEWLINE]Unlocks the Soulpike and the Hallowpike (they need the matching building)</English>
+		<French>Unlocks the Blasphemous Altar and the Holy Shrine; a city can have only one[NEWLINE]Unlocks the Soulpike and the Hallowpike (they need the matching building)</French>
+		<German>Unlocks the Blasphemous Altar and the Holy Shrine; a city can have only one[NEWLINE]Unlocks the Soulpike and the Hallowpike (they need the matching building)</German>
+		<Italian>Unlocks the Blasphemous Altar and the Holy Shrine; a city can have only one[NEWLINE]Unlocks the Soulpike and the Hallowpike (they need the matching building)</Italian>
+		<Spanish>Unlocks the Blasphemous Altar and the Holy Shrine; a city can have only one[NEWLINE]Unlocks the Soulpike and the Hallowpike (they need the matching building)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_STEEL_AOA_HELP</Tag>
+		<English>Unlocks the Soulmaul and the Hallowmaul (they need the matching building)[NEWLINE]Unlocks the wonders The Doomforge and The Hallowed Bastion</English>
+		<French>Unlocks the Soulmaul and the Hallowmaul (they need the matching building)[NEWLINE]Unlocks the wonders The Doomforge and The Hallowed Bastion</French>
+		<German>Unlocks the Soulmaul and the Hallowmaul (they need the matching building)[NEWLINE]Unlocks the wonders The Doomforge and The Hallowed Bastion</German>
+		<Italian>Unlocks the Soulmaul and the Hallowmaul (they need the matching building)[NEWLINE]Unlocks the wonders The Doomforge and The Hallowed Bastion</Italian>
+		<Spanish>Unlocks the Soulmaul and the Hallowmaul (they need the matching building)[NEWLINE]Unlocks the wonders The Doomforge and The Hallowed Bastion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TWIN_PATHS_PEDIA</Tag>
+		<English>Two roads open before a people who have learned how thin the Veil has grown. One leads through the dark, and one through the light. A city can walk only one of them.</English>
+		<French>Two roads open before a people who have learned how thin the Veil has grown. One leads through the dark, and one through the light. A city can walk only one of them.</French>
+		<German>Two roads open before a people who have learned how thin the Veil has grown. One leads through the dark, and one through the light. A city can walk only one of them.</German>
+		<Italian>Two roads open before a people who have learned how thin the Veil has grown. One leads through the dark, and one through the light. A city can walk only one of them.</Italian>
+		<Spanish>Two roads open before a people who have learned how thin the Veil has grown. One leads through the dark, and one through the light. A city can walk only one of them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_STEEL_PEDIA</Tag>
+		<English>Steel that has been sworn to a side keeps its oath. Smiths who serve the dark and smiths who serve the light now forge blades for their own kind, and the greatest of them raise wonders to their causes.</English>
+		<French>Steel that has been sworn to a side keeps its oath. Smiths who serve the dark and smiths who serve the light now forge blades for their own kind, and the greatest of them raise wonders to their causes.</French>
+		<German>Steel that has been sworn to a side keeps its oath. Smiths who serve the dark and smiths who serve the light now forge blades for their own kind, and the greatest of them raise wonders to their causes.</German>
+		<Italian>Steel that has been sworn to a side keeps its oath. Smiths who serve the dark and smiths who serve the light now forge blades for their own kind, and the greatest of them raise wonders to their causes.</Italian>
+		<Spanish>Steel that has been sworn to a side keeps its oath. Smiths who serve the dark and smiths who serve the light now forge blades for their own kind, and the greatest of them raise wonders to their causes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TWIN_PATHS_STRATEGY</Tag>
+		<English>Twin Paths offers every city a choice. The Blasphemous Altar feeds on the dark and the Holy Shrine answers it with light, and a city can have only one of the two. The building a city chooses decides which spearmen it can raise: the evil Soulpike or the good Hallowpike.</English>
+		<French>Twin Paths offers every city a choice. The Blasphemous Altar feeds on the dark and the Holy Shrine answers it with light, and a city can have only one of the two. The building a city chooses decides which spearmen it can raise: the evil Soulpike or the good Hallowpike.</French>
+		<German>Twin Paths offers every city a choice. The Blasphemous Altar feeds on the dark and the Holy Shrine answers it with light, and a city can have only one of the two. The building a city chooses decides which spearmen it can raise: the evil Soulpike or the good Hallowpike.</German>
+		<Italian>Twin Paths offers every city a choice. The Blasphemous Altar feeds on the dark and the Holy Shrine answers it with light, and a city can have only one of the two. The building a city chooses decides which spearmen it can raise: the evil Soulpike or the good Hallowpike.</Italian>
+		<Spanish>Twin Paths offers every city a choice. The Blasphemous Altar feeds on the dark and the Holy Shrine answers it with light, and a city can have only one of the two. The building a city chooses decides which spearmen it can raise: the evil Soulpike or the good Hallowpike.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_STEEL_STRATEGY</Tag>
+		<English>Sworn Steel arms the two sides with maces (the Soulmaul and the Hallowmaul) and lets them raise their wonders: The Doomforge for the dark and The Hallowed Bastion for the light. Each needs the matching building in its city.</English>
+		<French>Sworn Steel arms the two sides with maces (the Soulmaul and the Hallowmaul) and lets them raise their wonders: The Doomforge for the dark and The Hallowed Bastion for the light. Each needs the matching building in its city.</French>
+		<German>Sworn Steel arms the two sides with maces (the Soulmaul and the Hallowmaul) and lets them raise their wonders: The Doomforge for the dark and The Hallowed Bastion for the light. Each needs the matching building in its city.</German>
+		<Italian>Sworn Steel arms the two sides with maces (the Soulmaul and the Hallowmaul) and lets them raise their wonders: The Doomforge for the dark and The Hallowed Bastion for the light. Each needs the matching building in its city.</Italian>
+		<Spanish>Sworn Steel arms the two sides with maces (the Soulmaul and the Hallowmaul) and lets them raise their wonders: The Doomforge for the dark and The Hallowed Bastion for the light. Each needs the matching building in its city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SPREAD_ASHFALL</Tag>
+		<English>Spread Ashfall</English>
+		<French>Spread Ashfall</French>
+		<German>Spread Ashfall</German>
+		<Italian>Spread Ashfall</Italian>
+		<Spanish>Spread Ashfall</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SPREAD_ASHFALL_HELP</Tag>
+		<English>Spends a full turn spreading Ashfall on this tile.</English>
+		<French>Spends a full turn spreading Ashfall on this tile.</French>
+		<German>Spends a full turn spreading Ashfall on this tile.</German>
+		<Italian>Spends a full turn spreading Ashfall on this tile.</Italian>
+		<Spanish>Spends a full turn spreading Ashfall on this tile.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ASH_RITE</Tag>
+		<English>Ash Rite</English>
+		<French>Ash Rite</French>
+		<German>Ash Rite</German>
+		<Italian>Ash Rite</Italian>
+		<Spanish>Ash Rite</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ASH_RITE_PEDIA</Tag>
+		<English>The brief rite by which the Dread Marshal turns a tile to ash. It lasts no time at all: the tile becomes Ashfall at once.</English>
+		<French>The brief rite by which the Dread Marshal turns a tile to ash. It lasts no time at all: the tile becomes Ashfall at once.</French>
+		<German>The brief rite by which the Dread Marshal turns a tile to ash. It lasts no time at all: the tile becomes Ashfall at once.</German>
+		<Italian>The brief rite by which the Dread Marshal turns a tile to ash. It lasts no time at all: the tile becomes Ashfall at once.</Italian>
+		<Spanish>The brief rite by which the Dread Marshal turns a tile to ash. It lasts no time at all: the tile becomes Ashfall at once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLASPHEMOUS_ALTAR</Tag>
+		<English>Blasphemous Altar</English>
+		<French>Blasphemous Altar</French>
+		<German>Blasphemous Altar</German>
+		<Italian>Blasphemous Altar</Italian>
+		<Spanish>Blasphemous Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLASPHEMOUS_ALTAR_PEDIA</Tag>
+		<English>A black altar raised in defiance of the old gods. It drinks the ash and gives back power, but it costs a citizen to raise, and the dark grows a little stronger each time. A city that raises one has chosen its side.</English>
+		<French>A black altar raised in defiance of the old gods. It drinks the ash and gives back power, but it costs a citizen to raise, and the dark grows a little stronger each time. A city that raises one has chosen its side.</French>
+		<German>A black altar raised in defiance of the old gods. It drinks the ash and gives back power, but it costs a citizen to raise, and the dark grows a little stronger each time. A city that raises one has chosen its side.</German>
+		<Italian>A black altar raised in defiance of the old gods. It drinks the ash and gives back power, but it costs a citizen to raise, and the dark grows a little stronger each time. A city that raises one has chosen its side.</Italian>
+		<Spanish>A black altar raised in defiance of the old gods. It drinks the ash and gives back power, but it costs a citizen to raise, and the dark grows a little stronger each time. A city that raises one has chosen its side.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLASPHEMOUS_ALTAR_STRATEGY</Tag>
+		<English>The first step on the dark path. The city must be size 2 or more.</English>
+		<French>The Blasphemous Altar gives 1 mana a turn. When it is built the Armageddon counter rises by 3, the city loses 1 population (so the city must be size 2 or more), and a free Soulpike appears. Only a city with an Altar can build Soulpikes and, later, Soulmauls. A city can have an Altar or a Holy Shrine, not both.</French>
+		<German>The Blasphemous Altar gives 1 mana a turn. When it is built the Armageddon counter rises by 3, the city loses 1 population (so the city must be size 2 or more), and a free Soulpike appears. Only a city with an Altar can build Soulpikes and, later, Soulmauls. A city can have an Altar or a Holy Shrine, not both.</German>
+		<Italian>The Blasphemous Altar gives 1 mana a turn. When it is built the Armageddon counter rises by 3, the city loses 1 population (so the city must be size 2 or more), and a free Soulpike appears. Only a city with an Altar can build Soulpikes and, later, Soulmauls. A city can have an Altar or a Holy Shrine, not both.</Italian>
+		<Spanish>The Blasphemous Altar gives 1 mana a turn. When it is built the Armageddon counter rises by 3, the city loses 1 population (so the city must be size 2 or more), and a free Soulpike appears. Only a city with an Altar can build Soulpikes and, later, Soulmauls. A city can have an Altar or a Holy Shrine, not both.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLASPHEMOUS_ALTAR_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn[NEWLINE][ICON_BULLET]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears[NEWLINE][ICON_BULLET]Allows Soulpikes and Soulmauls[NEWLINE][ICON_BULLET]A city cannot have both an Altar and a Holy Shrine</English>
+		<French>Produces 1 mana per turn.[NEWLINE]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears.[NEWLINE]Allows Soulpikes and Soulmauls. A city cannot also have a Holy Shrine.</French>
+		<German>Produces 1 mana per turn.[NEWLINE]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears.[NEWLINE]Allows Soulpikes and Soulmauls. A city cannot also have a Holy Shrine.</German>
+		<Italian>Produces 1 mana per turn.[NEWLINE]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears.[NEWLINE]Allows Soulpikes and Soulmauls. A city cannot also have a Holy Shrine.</Italian>
+		<Spanish>Produces 1 mana per turn.[NEWLINE]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears.[NEWLINE]Allows Soulpikes and Soulmauls. A city cannot also have a Holy Shrine.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_SHRINE</Tag>
+		<English>Holy Shrine</English>
+		<French>Holy Shrine</French>
+		<German>Holy Shrine</German>
+		<Italian>Holy Shrine</Italian>
+		<Spanish>Holy Shrine</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_SHRINE_PEDIA</Tag>
+		<English>A shrine of white stone, raised to answer the dark with light. Pilgrims leave offerings at its steps, and the power they leave behind is the city's to use. A city that raises one has chosen its side.</English>
+		<French>A shrine of white stone, raised to answer the dark with light. Pilgrims leave offerings at its steps, and the power they leave behind is the city's to use. A city that raises one has chosen its side.</French>
+		<German>A shrine of white stone, raised to answer the dark with light. Pilgrims leave offerings at its steps, and the power they leave behind is the city's to use. A city that raises one has chosen its side.</German>
+		<Italian>A shrine of white stone, raised to answer the dark with light. Pilgrims leave offerings at its steps, and the power they leave behind is the city's to use. A city that raises one has chosen its side.</Italian>
+		<Spanish>A shrine of white stone, raised to answer the dark with light. Pilgrims leave offerings at its steps, and the power they leave behind is the city's to use. A city that raises one has chosen its side.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_SHRINE_STRATEGY</Tag>
+		<English>The first step on the holy path, and a steady source of Legacy.</English>
+		<French>The Holy Shrine gives 2 culture (Legacy) a turn, and 10 mana once when it is built. Only a city with a Shrine can build Hallowpikes and, later, Hallowmauls. A city can have a Holy Shrine or a Blasphemous Altar, not both.</French>
+		<German>The Holy Shrine gives 2 culture (Legacy) a turn, and 10 mana once when it is built. Only a city with a Shrine can build Hallowpikes and, later, Hallowmauls. A city can have a Holy Shrine or a Blasphemous Altar, not both.</German>
+		<Italian>The Holy Shrine gives 2 culture (Legacy) a turn, and 10 mana once when it is built. Only a city with a Shrine can build Hallowpikes and, later, Hallowmauls. A city can have a Holy Shrine or a Blasphemous Altar, not both.</Italian>
+		<Spanish>The Holy Shrine gives 2 culture (Legacy) a turn, and 10 mana once when it is built. Only a city with a Shrine can build Hallowpikes and, later, Hallowmauls. A city can have a Holy Shrine or a Blasphemous Altar, not both.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HOLY_SHRINE_HELP</Tag>
+		<English>[ICON_BULLET]When built: +10 mana[NEWLINE][ICON_BULLET]Allows Hallowpikes and Hallowmauls[NEWLINE][ICON_BULLET]A city cannot have both a Holy Shrine and a Blasphemous Altar</English>
+		<French>When built: +10 mana, +2 culture.[NEWLINE]Allows Hallowpikes and Hallowmauls. A city cannot also have a Blasphemous Altar.</French>
+		<German>When built: +10 mana, +2 culture.[NEWLINE]Allows Hallowpikes and Hallowmauls. A city cannot also have a Blasphemous Altar.</German>
+		<Italian>When built: +10 mana, +2 culture.[NEWLINE]Allows Hallowpikes and Hallowmauls. A city cannot also have a Blasphemous Altar.</Italian>
+		<Spanish>When built: +10 mana, +2 culture.[NEWLINE]Allows Hallowpikes and Hallowmauls. A city cannot also have a Blasphemous Altar.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOOMFORGE</Tag>
+		<English>The Doomforge</English>
+		<French>The Doomforge</French>
+		<German>The Doomforge</German>
+		<Italian>The Doomforge</Italian>
+		<Spanish>The Doomforge</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOOMFORGE_PEDIA</Tag>
+		<English>A forge that burns black and never cools, raised in a city that has chosen the dark. Its fires are fed by ash, and the champions it makes are not meant to turn the tide of anything but the dark.</English>
+		<French>A forge that burns black and never cools, raised in a city that has chosen the dark. Its fires are fed by ash, and the champions it makes are not meant to turn the tide of anything but the dark.</French>
+		<German>A forge that burns black and never cools, raised in a city that has chosen the dark. Its fires are fed by ash, and the champions it makes are not meant to turn the tide of anything but the dark.</German>
+		<Italian>A forge that burns black and never cools, raised in a city that has chosen the dark. Its fires are fed by ash, and the champions it makes are not meant to turn the tide of anything but the dark.</Italian>
+		<Spanish>A forge that burns black and never cools, raised in a city that has chosen the dark. Its fires are fed by ash, and the champions it makes are not meant to turn the tide of anything but the dark.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOOMFORGE_STRATEGY</Tag>
+		<English>The dark path's war wonder: a forge for veterans and the home of the Dread Marshal.</English>
+		<French>The Doomforge is a wonder for cities with a Blasphemous Altar. It gives the city +5 hammers, gives units built there +4 experience, and gives 2 mana a turn like any wonder. Finishing it raises the Armageddon counter by 5. It allows one Dread Marshal.</French>
+		<German>The Doomforge is a wonder for cities with a Blasphemous Altar. It gives the city +5 hammers, gives units built there +4 experience, and gives 2 mana a turn like any wonder. Finishing it raises the Armageddon counter by 5. It allows one Dread Marshal.</German>
+		<Italian>The Doomforge is a wonder for cities with a Blasphemous Altar. It gives the city +5 hammers, gives units built there +4 experience, and gives 2 mana a turn like any wonder. Finishing it raises the Armageddon counter by 5. It allows one Dread Marshal.</Italian>
+		<Spanish>The Doomforge is a wonder for cities with a Blasphemous Altar. It gives the city +5 hammers, gives units built there +4 experience, and gives 2 mana a turn like any wonder. Finishing it raises the Armageddon counter by 5. It allows one Dread Marshal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOOMFORGE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]When built: Armageddon counter +5[NEWLINE][ICON_BULLET]Allows one Dread Marshal[NEWLINE][ICON_BULLET]You must own 3 Blasphemous Altars before you can start it (2 on Quick, 5 on Epic, 8 on Marathon)</English>
+		<French>Produces 2 mana per turn.[NEWLINE]+5 hammers in the city; units built here start with +4 experience.[NEWLINE]When built: Armageddon counter +5.[NEWLINE]Allows one Dread Marshal. Needs a Blasphemous Altar in the city.</French>
+		<German>Produces 2 mana per turn.[NEWLINE]+5 hammers in the city; units built here start with +4 experience.[NEWLINE]When built: Armageddon counter +5.[NEWLINE]Allows one Dread Marshal. Needs a Blasphemous Altar in the city.</German>
+		<Italian>Produces 2 mana per turn.[NEWLINE]+5 hammers in the city; units built here start with +4 experience.[NEWLINE]When built: Armageddon counter +5.[NEWLINE]Allows one Dread Marshal. Needs a Blasphemous Altar in the city.</Italian>
+		<Spanish>Produces 2 mana per turn.[NEWLINE]+5 hammers in the city; units built here start with +4 experience.[NEWLINE]When built: Armageddon counter +5.[NEWLINE]Allows one Dread Marshal. Needs a Blasphemous Altar in the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HALLOWED_BASTION</Tag>
+		<English>The Hallowed Bastion</English>
+		<French>The Hallowed Bastion</French>
+		<German>The Hallowed Bastion</German>
+		<Italian>The Hallowed Bastion</Italian>
+		<Spanish>The Hallowed Bastion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HALLOWED_BASTION_PEDIA</Tag>
+		<English>A fortress of pale stone with silver gates that stand open to every pilgrim. Songs rise from its walls at night, and its people sleep easier for them.</English>
+		<French>A fortress of pale stone with silver gates that stand open to every pilgrim. Songs rise from its walls at night, and its people sleep easier for them.</French>
+		<German>A fortress of pale stone with silver gates that stand open to every pilgrim. Songs rise from its walls at night, and its people sleep easier for them.</German>
+		<Italian>A fortress of pale stone with silver gates that stand open to every pilgrim. Songs rise from its walls at night, and its people sleep easier for them.</Italian>
+		<Spanish>A fortress of pale stone with silver gates that stand open to every pilgrim. Songs rise from its walls at night, and its people sleep easier for them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HALLOWED_BASTION_STRATEGY</Tag>
+		<English>The holy path's fortress wonder, and the home of the Ember Prelate.</English>
+		<French>The Hallowed Bastion is a wonder for cities with a Holy Shrine. It doubles the city's defense, gives 2 culture (Legacy) a turn, makes every one of your cities 1 happier, and gives 2 mana a turn like any wonder. Finishing it lowers the Armageddon counter by 3. It allows one Ember Prelate.</French>
+		<German>The Hallowed Bastion is a wonder for cities with a Holy Shrine. It doubles the city's defense, gives 2 culture (Legacy) a turn, makes every one of your cities 1 happier, and gives 2 mana a turn like any wonder. Finishing it lowers the Armageddon counter by 3. It allows one Ember Prelate.</German>
+		<Italian>The Hallowed Bastion is a wonder for cities with a Holy Shrine. It doubles the city's defense, gives 2 culture (Legacy) a turn, makes every one of your cities 1 happier, and gives 2 mana a turn like any wonder. Finishing it lowers the Armageddon counter by 3. It allows one Ember Prelate.</Italian>
+		<Spanish>The Hallowed Bastion is a wonder for cities with a Holy Shrine. It doubles the city's defense, gives 2 culture (Legacy) a turn, makes every one of your cities 1 happier, and gives 2 mana a turn like any wonder. Finishing it lowers the Armageddon counter by 3. It allows one Ember Prelate.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HALLOWED_BASTION_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]When built: Armageddon counter -3[NEWLINE][ICON_BULLET]Allows one Ember Prelate[NEWLINE][ICON_BULLET]You must own 3 Holy Shrines before you can start it (2 on Quick, 5 on Epic, 8 on Marathon)</English>
+		<French>Produces 2 mana per turn.[NEWLINE]+100% defense in the city; +1 happiness in every city.[NEWLINE]When built: Armageddon counter -3.[NEWLINE]Allows one Ember Prelate. Needs a Holy Shrine in the city.</French>
+		<German>Produces 2 mana per turn.[NEWLINE]+100% defense in the city; +1 happiness in every city.[NEWLINE]When built: Armageddon counter -3.[NEWLINE]Allows one Ember Prelate. Needs a Holy Shrine in the city.</German>
+		<Italian>Produces 2 mana per turn.[NEWLINE]+100% defense in the city; +1 happiness in every city.[NEWLINE]When built: Armageddon counter -3.[NEWLINE]Allows one Ember Prelate. Needs a Holy Shrine in the city.</Italian>
+		<Spanish>Produces 2 mana per turn.[NEWLINE]+100% defense in the city; +1 happiness in every city.[NEWLINE]When built: Armageddon counter -3.[NEWLINE]Allows one Ember Prelate. Needs a Holy Shrine in the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULPIKE</Tag>
+		<English>Soulpike</English>
+		<French>Soulpike</French>
+		<German>Soulpike</German>
+		<Italian>Soulpike</Italian>
+		<Spanish>Soulpike</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULPIKE_PEDIA</Tag>
+		<English>A spearman clad in blackened armor, raised at the Blasphemous Altar. The souls of the fallen are drawn into the altar, and the altar pays for them in power.</English>
+		<French>A spearman clad in blackened armor, raised at the Blasphemous Altar. The souls of the fallen are drawn into the altar, and the altar pays for them in power.</French>
+		<German>A spearman clad in blackened armor, raised at the Blasphemous Altar. The souls of the fallen are drawn into the altar, and the altar pays for them in power.</German>
+		<Italian>A spearman clad in blackened armor, raised at the Blasphemous Altar. The souls of the fallen are drawn into the altar, and the altar pays for them in power.</Italian>
+		<Spanish>A spearman clad in blackened armor, raised at the Blasphemous Altar. The souls of the fallen are drawn into the altar, and the altar pays for them in power.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULPIKE_STRATEGY</Tag>
+		<English>The dark path's spearman, made for taking cities.</English>
+		<French>The Soulpike is the evil side's spearman. It attacks cities 15% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul.</French>
+		<German>The Soulpike is the evil side's spearman. It attacks cities 15% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul.</German>
+		<Italian>The Soulpike is the evil side's spearman. It attacks cities 15% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul.</Italian>
+		<Spanish>The Soulpike is the evil side's spearman. It attacks cities 15% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULPIKE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana when it wins a fight[NEWLINE][ICON_BULLET]Upgrades to the Soulmaul</English>
+		<French>Needs a Blasphemous Altar in the city. +15% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul. Needs no strategic resource.</French>
+		<German>Needs a Blasphemous Altar in the city. +15% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul. Needs no strategic resource.</German>
+		<Italian>Needs a Blasphemous Altar in the city. +15% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul. Needs no strategic resource.</Italian>
+		<Spanish>Needs a Blasphemous Altar in the city. +15% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul. Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWPIKE</Tag>
+		<English>Hallowpike</English>
+		<French>Hallowpike</French>
+		<German>Hallowpike</German>
+		<Italian>Hallowpike</Italian>
+		<Spanish>Hallowpike</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWPIKE_PEDIA</Tag>
+		<English>A spearman in pale, blessed armor, raised at the Holy Shrine. Each fight it wins pushes the darkness back a little.</English>
+		<French>A spearman in pale, blessed armor, raised at the Holy Shrine. Each fight it wins pushes the darkness back a little.</French>
+		<German>A spearman in pale, blessed armor, raised at the Holy Shrine. Each fight it wins pushes the darkness back a little.</German>
+		<Italian>A spearman in pale, blessed armor, raised at the Holy Shrine. Each fight it wins pushes the darkness back a little.</Italian>
+		<Spanish>A spearman in pale, blessed armor, raised at the Holy Shrine. Each fight it wins pushes the darkness back a little.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWPIKE_STRATEGY</Tag>
+		<English>The holy path's spearman. Keep it in your cities.</English>
+		<French>The Hallowpike is the good side's spearman. It defends cities 15% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul.</French>
+		<German>The Hallowpike is the good side's spearman. It defends cities 15% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul.</German>
+		<Italian>The Hallowpike is the good side's spearman. It defends cities 15% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul.</Italian>
+		<Spanish>The Hallowpike is the good side's spearman. It defends cities 15% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWPIKE_HELP</Tag>
+		<English>[ICON_BULLET]Each win lowers the Armageddon counter by 2[NEWLINE][ICON_BULLET]Upgrades to the Hallowmaul</English>
+		<French>Needs a Holy Shrine in the city. +15% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul. Needs no strategic resource.</French>
+		<German>Needs a Holy Shrine in the city. +15% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul. Needs no strategic resource.</German>
+		<Italian>Needs a Holy Shrine in the city. +15% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul. Needs no strategic resource.</Italian>
+		<Spanish>Needs a Holy Shrine in the city. +15% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul. Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL</Tag>
+		<English>Soulmaul</English>
+		<French>Soulmaul</French>
+		<German>Soulmaul</German>
+		<Italian>Soulmaul</Italian>
+		<Spanish>Soulmaul</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_PEDIA</Tag>
+		<English>A hulking soldier of the dark, whose iron maul is quenched in ash. It follows the Soulpike and strikes harder.</English>
+		<French>A hulking soldier of the dark, whose iron maul is quenched in ash. It follows the Soulpike and strikes harder.</French>
+		<German>A hulking soldier of the dark, whose iron maul is quenched in ash. It follows the Soulpike and strikes harder.</German>
+		<Italian>A hulking soldier of the dark, whose iron maul is quenched in ash. It follows the Soulpike and strikes harder.</Italian>
+		<Spanish>A hulking soldier of the dark, whose iron maul is quenched in ash. It follows the Soulpike and strikes harder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_STRATEGY</Tag>
+		<English>The dark path's city breaker.</English>
+		<French>The Soulmaul is the evil side's mace-bearer. It attacks cities 25% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul II once you know Sworn Muster.</French>
+		<German>The Soulmaul is the evil side's mace-bearer. It attacks cities 25% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul II once you know Sworn Muster.</German>
+		<Italian>The Soulmaul is the evil side's mace-bearer. It attacks cities 25% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul II once you know Sworn Muster.</Italian>
+		<Spanish>The Soulmaul is the evil side's mace-bearer. It attacks cities 25% harder, and gains you 2 mana whenever it wins a fight. It can only be built in a city with a Blasphemous Altar, and it upgrades into the Soulmaul II once you know Sworn Muster.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_HELP</Tag>
+		<English>[ICON_BULLET]A Soulpike can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]+2 mana when it wins a fight[NEWLINE][ICON_BULLET]Upgrades to the Soulmaul II (Sworn Muster)</English>
+		<French>Built in a city with a Blasphemous Altar; a Soulpike can be upgraded to it anywhere in your territory. +25% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul II (Sworn Muster). Needs no strategic resource.</French>
+		<German>Built in a city with a Blasphemous Altar; a Soulpike can be upgraded to it anywhere in your territory. +25% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul II (Sworn Muster). Needs no strategic resource.</German>
+		<Italian>Built in a city with a Blasphemous Altar; a Soulpike can be upgraded to it anywhere in your territory. +25% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul II (Sworn Muster). Needs no strategic resource.</Italian>
+		<Spanish>Built in a city with a Blasphemous Altar; a Soulpike can be upgraded to it anywhere in your territory. +25% strength when attacking a city. Gains 2 mana when it wins a fight. Upgrades to the Soulmaul II (Sworn Muster). Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL</Tag>
+		<English>Hallowmaul</English>
+		<French>Hallowmaul</French>
+		<German>Hallowmaul</German>
+		<Italian>Hallowmaul</Italian>
+		<Spanish>Hallowmaul</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_PEDIA</Tag>
+		<English>A soldier of the light in pale steel, whose maul rings like a bell. It follows the Hallowpike and holds the line.</English>
+		<French>A soldier of the light in pale steel, whose maul rings like a bell. It follows the Hallowpike and holds the line.</French>
+		<German>A soldier of the light in pale steel, whose maul rings like a bell. It follows the Hallowpike and holds the line.</German>
+		<Italian>A soldier of the light in pale steel, whose maul rings like a bell. It follows the Hallowpike and holds the line.</Italian>
+		<Spanish>A soldier of the light in pale steel, whose maul rings like a bell. It follows the Hallowpike and holds the line.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_STRATEGY</Tag>
+		<English>The holy path's city defender.</English>
+		<French>The Hallowmaul is the good side's mace-bearer. It defends cities 25% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul II once you know Sworn Muster.</French>
+		<German>The Hallowmaul is the good side's mace-bearer. It defends cities 25% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul II once you know Sworn Muster.</German>
+		<Italian>The Hallowmaul is the good side's mace-bearer. It defends cities 25% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul II once you know Sworn Muster.</Italian>
+		<Spanish>The Hallowmaul is the good side's mace-bearer. It defends cities 25% better, and every fight it wins lowers the Armageddon counter by 2. It can only be built in a city with a Holy Shrine, and it upgrades into the Hallowmaul II once you know Sworn Muster.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_HELP</Tag>
+		<English>[ICON_BULLET]A Hallowpike can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]Each win lowers the Armageddon counter by 2[NEWLINE][ICON_BULLET]Upgrades to the Hallowmaul II (Sworn Muster)</English>
+		<French>Built in a city with a Holy Shrine; a Hallowpike can be upgraded to it anywhere in your territory. +25% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul II (Sworn Muster). Needs no strategic resource.</French>
+		<German>Built in a city with a Holy Shrine; a Hallowpike can be upgraded to it anywhere in your territory. +25% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul II (Sworn Muster). Needs no strategic resource.</German>
+		<Italian>Built in a city with a Holy Shrine; a Hallowpike can be upgraded to it anywhere in your territory. +25% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul II (Sworn Muster). Needs no strategic resource.</Italian>
+		<Spanish>Built in a city with a Holy Shrine; a Hallowpike can be upgraded to it anywhere in your territory. +25% strength when defending in a city. Each win lowers the Armageddon counter by 2. Upgrades to the Hallowmaul II (Sworn Muster). Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DREAD_MARSHAL</Tag>
+		<English>Dread Marshal</English>
+		<French>Dread Marshal</French>
+		<German>Dread Marshal</German>
+		<Italian>Dread Marshal</Italian>
+		<Spanish>Dread Marshal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DREAD_MARSHAL_PEDIA</Tag>
+		<English>A champion in black iron, whom no oath binds. Where the Ashfall lies thick, none can stand against him, and he can turn a field to ash himself.</English>
+		<French>A champion in black iron, whom no oath binds. Where the Ashfall lies thick, none can stand against him, and he can turn a field to ash himself.</French>
+		<German>A champion in black iron, whom no oath binds. Where the Ashfall lies thick, none can stand against him, and he can turn a field to ash himself.</German>
+		<Italian>A champion in black iron, whom no oath binds. Where the Ashfall lies thick, none can stand against him, and he can turn a field to ash himself.</Italian>
+		<Spanish>A champion in black iron, whom no oath binds. Where the Ashfall lies thick, none can stand against him, and he can turn a field to ash himself.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DREAD_MARSHAL_STRATEGY</Tag>
+		<English>The dark hero. Fight on the ash, where he is strongest.</English>
+		<French>The Dread Marshal is the evil hero, built in the city with The Doomforge (one in the world). He fights at +50% strength when defending on Ashfall and when attacking into Ashfall, gains you 4 mana when he wins a fight, and can spend a turn spreading Ashfall on his tile, even outside your borders. Building him raises the Armageddon counter by 3. If he falls, the Rekindling can bring him back.</French>
+		<German>The Dread Marshal is the evil hero, built in the city with The Doomforge (one in the world). He fights at +50% strength when defending on Ashfall and when attacking into Ashfall, gains you 4 mana when he wins a fight, and can spend a turn spreading Ashfall on his tile, even outside your borders. Building him raises the Armageddon counter by 3. If he falls, the Rekindling can bring him back.</German>
+		<Italian>The Dread Marshal is the evil hero, built in the city with The Doomforge (one in the world). He fights at +50% strength when defending on Ashfall and when attacking into Ashfall, gains you 4 mana when he wins a fight, and can spend a turn spreading Ashfall on his tile, even outside your borders. Building him raises the Armageddon counter by 3. If he falls, the Rekindling can bring him back.</Italian>
+		<Spanish>The Dread Marshal is the evil hero, built in the city with The Doomforge (one in the world). He fights at +50% strength when defending on Ashfall and when attacking into Ashfall, gains you 4 mana when he wins a fight, and can spend a turn spreading Ashfall on his tile, even outside your borders. Building him raises the Armageddon counter by 3. If he falls, the Rekindling can bring him back.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DREAD_MARSHAL_HELP</Tag>
+		<English>[ICON_BULLET]+4 mana when he wins a fight[NEWLINE][ICON_BULLET]Can spread Ashfall on his tile (one turn), even outside your borders[NEWLINE][ICON_BULLET]When built: Armageddon counter +3[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
+		<French>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</French>
+		<German>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</German>
+		<Italian>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</Italian>
+		<Spanish>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EMBER_PRELATE</Tag>
+		<English>Ember Prelate</English>
+		<French>Ember Prelate</French>
+		<German>Ember Prelate</German>
+		<Italian>Ember Prelate</Italian>
+		<Spanish>Ember Prelate</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EMBER_PRELATE_PEDIA</Tag>
+		<English>A champion in silver and gold who carries the last of the Elders' flame. The ash falls back from his path, and the dark has an enemy.</English>
+		<French>A champion in silver and gold who carries the last of the Elders' flame. The ash falls back from his path, and the dark has an enemy.</French>
+		<German>A champion in silver and gold who carries the last of the Elders' flame. The ash falls back from his path, and the dark has an enemy.</German>
+		<Italian>A champion in silver and gold who carries the last of the Elders' flame. The ash falls back from his path, and the dark has an enemy.</Italian>
+		<Spanish>A champion in silver and gold who carries the last of the Elders' flame. The ash falls back from his path, and the dark has an enemy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EMBER_PRELATE_STRATEGY</Tag>
+		<English>The holy hero. Send him against the Hellspawn and the dark path's troops.</English>
+		<French>The Ember Prelate is the good hero, built in the city with The Hallowed Bastion (one in the world). He fights at +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Every fight he wins lowers the Armageddon counter by 3, and he cleans Ashfall from every tile he enters. Building him gives 20 mana. If he falls, the Rekindling can bring him back.</French>
+		<German>The Ember Prelate is the good hero, built in the city with The Hallowed Bastion (one in the world). He fights at +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Every fight he wins lowers the Armageddon counter by 3, and he cleans Ashfall from every tile he enters. Building him gives 20 mana. If he falls, the Rekindling can bring him back.</German>
+		<Italian>The Ember Prelate is the good hero, built in the city with The Hallowed Bastion (one in the world). He fights at +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Every fight he wins lowers the Armageddon counter by 3, and he cleans Ashfall from every tile he enters. Building him gives 20 mana. If he falls, the Rekindling can bring him back.</Italian>
+		<Spanish>The Ember Prelate is the good hero, built in the city with The Hallowed Bastion (one in the world). He fights at +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Every fight he wins lowers the Armageddon counter by 3, and he cleans Ashfall from every tile he enters. Building him gives 20 mana. If he falls, the Rekindling can bring him back.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EMBER_PRELATE_HELP</Tag>
+		<English>[ICON_BULLET]Each win lowers the Armageddon counter by 3[NEWLINE][ICON_BULLET]Cleans Ashfall from every tile he enters[NEWLINE][ICON_BULLET]When built: +20 mana[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
+		<French>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</French>
+		<German>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</German>
+		<Italian>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</Italian>
+		<Spanish>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_AXEMAN</Tag>
+		<English>Hellspawn Axebearer</English>
+		<French>Hellspawn Axebearer</French>
+		<German>Hellspawn Axebearer</German>
+		<Italian>Hellspawn Axebearer</Italian>
+		<Spanish>Hellspawn Axebearer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_AXEMAN_PEDIA</Tag>
+		<English>A Axebearer of the Hellspawn, twisted by the Veil.</English>
+		<French>A Axebearer of the Hellspawn, twisted by the Veil.</French>
+		<German>A Axebearer of the Hellspawn, twisted by the Veil.</German>
+		<Italian>A Axebearer of the Hellspawn, twisted by the Veil.</Italian>
+		<Spanish>A Axebearer of the Hellspawn, twisted by the Veil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_AXEMAN_STRATEGY</Tag>
+		<English>Hellspawn raiders cannot be built. They come through the Veil in raids.</English>
+		<French>Hellspawn raiders cannot be built. They come through the Veil in raids.</French>
+		<German>Hellspawn raiders cannot be built. They come through the Veil in raids.</German>
+		<Italian>Hellspawn raiders cannot be built. They come through the Veil in raids.</Italian>
+		<Spanish>Hellspawn raiders cannot be built. They come through the Veil in raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_AXEMAN_HELP</Tag>
+		<English>[ICON_BULLET]A Hellspawn raider; cannot be built</English>
+		<French>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</French>
+		<German>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</German>
+		<Italian>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Italian>
+		<Spanish>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MACEMAN</Tag>
+		<English>Hellspawn Maulbearer</English>
+		<French>Hellspawn Maulbearer</French>
+		<German>Hellspawn Maulbearer</German>
+		<Italian>Hellspawn Maulbearer</Italian>
+		<Spanish>Hellspawn Maulbearer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MACEMAN_PEDIA</Tag>
+		<English>A Maulbearer of the Hellspawn, twisted by the Veil.</English>
+		<French>A Maulbearer of the Hellspawn, twisted by the Veil.</French>
+		<German>A Maulbearer of the Hellspawn, twisted by the Veil.</German>
+		<Italian>A Maulbearer of the Hellspawn, twisted by the Veil.</Italian>
+		<Spanish>A Maulbearer of the Hellspawn, twisted by the Veil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MACEMAN_STRATEGY</Tag>
+		<English>Hellspawn raiders cannot be built. They come through the Veil in raids.</English>
+		<French>Hellspawn raiders cannot be built. They come through the Veil in raids.</French>
+		<German>Hellspawn raiders cannot be built. They come through the Veil in raids.</German>
+		<Italian>Hellspawn raiders cannot be built. They come through the Veil in raids.</Italian>
+		<Spanish>Hellspawn raiders cannot be built. They come through the Veil in raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MACEMAN_HELP</Tag>
+		<English>[ICON_BULLET]A Hellspawn raider; cannot be built</English>
+		<French>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</French>
+		<German>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</German>
+		<Italian>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Italian>
+		<Spanish>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MUSKETMAN</Tag>
+		<English>Hellspawn Powder Mage</English>
+		<French>Hellspawn Powder Mage</French>
+		<German>Hellspawn Powder Mage</German>
+		<Italian>Hellspawn Powder Mage</Italian>
+		<Spanish>Hellspawn Powder Mage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MUSKETMAN_PEDIA</Tag>
+		<English>A Powder Mage of the Hellspawn, twisted by the Veil.</English>
+		<French>A Powder Mage of the Hellspawn, twisted by the Veil.</French>
+		<German>A Powder Mage of the Hellspawn, twisted by the Veil.</German>
+		<Italian>A Powder Mage of the Hellspawn, twisted by the Veil.</Italian>
+		<Spanish>A Powder Mage of the Hellspawn, twisted by the Veil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MUSKETMAN_STRATEGY</Tag>
+		<English>Hellspawn raiders cannot be built. They come through the Veil in raids.</English>
+		<French>Hellspawn raiders cannot be built. They come through the Veil in raids.</French>
+		<German>Hellspawn raiders cannot be built. They come through the Veil in raids.</German>
+		<Italian>Hellspawn raiders cannot be built. They come through the Veil in raids.</Italian>
+		<Spanish>Hellspawn raiders cannot be built. They come through the Veil in raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_MUSKETMAN_HELP</Tag>
+		<English>[ICON_BULLET]A Hellspawn raider; cannot be built</English>
+		<French>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</French>
+		<German>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</German>
+		<Italian>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Italian>
+		<Spanish>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_RIFLEMAN</Tag>
+		<English>Hellspawn Stormshot</English>
+		<French>Hellspawn Stormshot</French>
+		<German>Hellspawn Stormshot</German>
+		<Italian>Hellspawn Stormshot</Italian>
+		<Spanish>Hellspawn Stormshot</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_RIFLEMAN_PEDIA</Tag>
+		<English>A Stormshot of the Hellspawn, twisted by the Veil.</English>
+		<French>A Stormshot of the Hellspawn, twisted by the Veil.</French>
+		<German>A Stormshot of the Hellspawn, twisted by the Veil.</German>
+		<Italian>A Stormshot of the Hellspawn, twisted by the Veil.</Italian>
+		<Spanish>A Stormshot of the Hellspawn, twisted by the Veil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_RIFLEMAN_STRATEGY</Tag>
+		<English>Hellspawn raiders cannot be built. They come through the Veil in raids.</English>
+		<French>Hellspawn raiders cannot be built. They come through the Veil in raids.</French>
+		<German>Hellspawn raiders cannot be built. They come through the Veil in raids.</German>
+		<Italian>Hellspawn raiders cannot be built. They come through the Veil in raids.</Italian>
+		<Spanish>Hellspawn raiders cannot be built. They come through the Veil in raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_RIFLEMAN_HELP</Tag>
+		<English>[ICON_BULLET]A Hellspawn raider; cannot be built</English>
+		<French>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</French>
+		<German>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</German>
+		<Italian>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Italian>
+		<Spanish>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_INFANTRY</Tag>
+		<English>Hellspawn Ironguard</English>
+		<French>Hellspawn Ironguard</French>
+		<German>Hellspawn Ironguard</German>
+		<Italian>Hellspawn Ironguard</Italian>
+		<Spanish>Hellspawn Ironguard</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_INFANTRY_PEDIA</Tag>
+		<English>A Ironguard of the Hellspawn, twisted by the Veil.</English>
+		<French>A Ironguard of the Hellspawn, twisted by the Veil.</French>
+		<German>A Ironguard of the Hellspawn, twisted by the Veil.</German>
+		<Italian>A Ironguard of the Hellspawn, twisted by the Veil.</Italian>
+		<Spanish>A Ironguard of the Hellspawn, twisted by the Veil.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_INFANTRY_STRATEGY</Tag>
+		<English>Hellspawn raiders cannot be built. They come through the Veil in raids.</English>
+		<French>Hellspawn raiders cannot be built. They come through the Veil in raids.</French>
+		<German>Hellspawn raiders cannot be built. They come through the Veil in raids.</German>
+		<Italian>Hellspawn raiders cannot be built. They come through the Veil in raids.</Italian>
+		<Spanish>Hellspawn raiders cannot be built. They come through the Veil in raids.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELLSPAWN_INFANTRY_HELP</Tag>
+		<English>[ICON_BULLET]A Hellspawn raider; cannot be built</English>
+		<French>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</French>
+		<German>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</German>
+		<Italian>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Italian>
+		<Spanish>A Hellspawn raider. The Ember Prelate fights at +2 strength against it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SCIENTIFIC_METHOD_AOA_HELP</Tag>
+		<English>+5% science in all your cities</English>
+		<French>+5% science in all your cities</French>
+		<German>+5% science in all your cities</German>
+		<Italian>+5% science in all your cities</Italian>
+		<Spanish>+5% science in all your cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_BLESSED</Tag>
+		<English>Blessed</English>
+		<French>Blessed</French>
+		<German>Blessed</German>
+		<Italian>Blessed</Italian>
+		<Spanish>Blessed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_ARMAGEDDON</Tag>
+		<English>Armageddon</English>
+		<French>Armageddon</French>
+		<German>Armageddon</German>
+		<Italian>Armageddon</Italian>
+		<Spanish>Armageddon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_BLESSED_PEDIA</Tag>
+		<English>Have the Ember Prelate walk all five sources, drive the Armageddon counter to 0, and cast the Final Rite.</English>
+		<French>Have the Ember Prelate walk all five sources, drive the Armageddon counter to 0, and cast the Final Rite.</French>
+		<German>Have the Ember Prelate walk all five sources, drive the Armageddon counter to 0, and cast the Final Rite.</German>
+		<Italian>Have the Ember Prelate walk all five sources, drive the Armageddon counter to 0, and cast the Final Rite.</Italian>
+		<Spanish>Have the Ember Prelate walk all five sources, drive the Armageddon counter to 0, and cast the Final Rite.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_ARMAGEDDON_PEDIA</Tag>
+		<English>Have the Dread Marshal walk all five sources, push the Armageddon counter past 200, and cast the Final Rite.</English>
+		<French>Have the Dread Marshal walk all five sources, push the Armageddon counter past 200, and cast the Final Rite.</French>
+		<German>Have the Dread Marshal walk all five sources, push the Armageddon counter past 200, and cast the Final Rite.</German>
+		<Italian>Have the Dread Marshal walk all five sources, push the Armageddon counter past 200, and cast the Final Rite.</Italian>
+		<Spanish>Have the Dread Marshal walk all five sources, push the Armageddon counter past 200, and cast the Final Rite.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AESTHETICS_AOA_QUOTE</Tag>
+		<English>"Beauty is the one thing the Veil cannot tear."  - Painters' Creed</English>
+		<French>"Beauty is the one thing the Veil cannot tear."  - Painters' Creed</French>
+		<German>"Beauty is the one thing the Veil cannot tear."  - Painters' Creed</German>
+		<Italian>"Beauty is the one thing the Veil cannot tear."  - Painters' Creed</Italian>
+		<Spanish>"Beauty is the one thing the Veil cannot tear."  - Painters' Creed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADVANCED_FLIGHT_AOA_QUOTE</Tag>
+		<English>"Higher than the eagle, higher than the cloud, higher than the roofs of the old gods."  - Skylords' Boast</English>
+		<French>"Higher than the eagle, higher than the cloud, higher than the roofs of the old gods."  - Skylords' Boast</French>
+		<German>"Higher than the eagle, higher than the cloud, higher than the roofs of the old gods."  - Skylords' Boast</German>
+		<Italian>"Higher than the eagle, higher than the cloud, higher than the roofs of the old gods."  - Skylords' Boast</Italian>
+		<Spanish>"Higher than the eagle, higher than the cloud, higher than the roofs of the old gods."  - Skylords' Boast</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_STEALTH_AOA_QUOTE</Tag>
+		<English>"The best blade is the one the enemy never knew was drawn."  - Veilwalkers' Creed</English>
+		<French>"The best blade is the one the enemy never knew was drawn."  - Veilwalkers' Creed</French>
+		<German>"The best blade is the one the enemy never knew was drawn."  - Veilwalkers' Creed</German>
+		<Italian>"The best blade is the one the enemy never knew was drawn."  - Veilwalkers' Creed</Italian>
+		<Spanish>"The best blade is the one the enemy never knew was drawn."  - Veilwalkers' Creed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MILITARY_SCIENCE_AOA_QUOTE</Tag>
+		<English>"Learn where they sleep, what they love, and the hour they stop watching the door. Then arrive."  - The Dread Marshal</English>
+		<French>"Learn where they sleep, what they love, and the hour they stop watching the door. Then arrive."  - The Dread Marshal</French>
+		<German>"Learn where they sleep, what they love, and the hour they stop watching the door. Then arrive."  - The Dread Marshal</German>
+		<Italian>"Learn where they sleep, what they love, and the hour they stop watching the door. Then arrive."  - The Dread Marshal</Italian>
+		<Spanish>"Learn where they sleep, what they love, and the hour they stop watching the door. Then arrive."  - The Dread Marshal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SUPERCONDUCTORS_AOA_QUOTE</Tag>
+		<English>"A current that never tires in a wire that never complains. The Elders would have called it a miracle."  - Treatise on Silent Lightning</English>
+		<French>"A current that never tires in a wire that never complains. The Elders would have called it a miracle."  - Treatise on Silent Lightning</French>
+		<German>"A current that never tires in a wire that never complains. The Elders would have called it a miracle."  - Treatise on Silent Lightning</German>
+		<Italian>"A current that never tires in a wire that never complains. The Elders would have called it a miracle."  - Treatise on Silent Lightning</Italian>
+		<Spanish>"A current that never tires in a wire that never complains. The Elders would have called it a miracle."  - Treatise on Silent Lightning</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LASER_AOA_QUOTE</Tag>
+		<English>"A line of light, thin as a thought and sharper than anything the smiths ever dreamed."  - Lightwrights' Notes</English>
+		<French>"A line of light, thin as a thought and sharper than anything the smiths ever dreamed."  - Lightwrights' Notes</French>
+		<German>"A line of light, thin as a thought and sharper than anything the smiths ever dreamed."  - Lightwrights' Notes</German>
+		<Italian>"A line of light, thin as a thought and sharper than anything the smiths ever dreamed."  - Lightwrights' Notes</Italian>
+		<Spanish>"A line of light, thin as a thought and sharper than anything the smiths ever dreamed."  - Lightwrights' Notes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_TWIN_PATHS_AOA_QUOTE</Tag>
+		<English>"Two roads leave the last crossing, one lit by a flame and one by its absence. Walk one, and the other walks away from you."  - The Crossing Verse</English>
+		<French>"Two roads leave the last crossing, one lit by a flame and one by its absence. Walk one, and the other walks away from you."  - The Crossing Verse</French>
+		<German>"Two roads leave the last crossing, one lit by a flame and one by its absence. Walk one, and the other walks away from you."  - The Crossing Verse</German>
+		<Italian>"Two roads leave the last crossing, one lit by a flame and one by its absence. Walk one, and the other walks away from you."  - The Crossing Verse</Italian>
+		<Spanish>"Two roads leave the last crossing, one lit by a flame and one by its absence. Walk one, and the other walks away from you."  - The Crossing Verse</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_STEEL_AOA_QUOTE</Tag>
+		<English>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</English>
+		<French>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</French>
+		<German>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</German>
+		<Italian>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</Italian>
+		<Spanish>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</Spanish>
+	</TEXT>
+</Civ4GameText>

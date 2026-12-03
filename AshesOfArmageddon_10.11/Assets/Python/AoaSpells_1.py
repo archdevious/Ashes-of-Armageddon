@@ -1,0 +1,1785 @@
+## AoaSpells_1.py - Ashes of Armageddon 9.6: unit spells, Clerics, Paladins and Mages.
+##
+## Python 2.4 (what BtS ships): no 'x if y else z', no 'with', no any()/all().
+##
+## Nothing here runs every turn for every unit. The spell buttons are worked out only for the selected unit,
+## when the bottom bar is redrawn. Turn-start work is limited to a few short lists (Insight cities and
+## Ancestor Spirits that are about to fade, the Harmonious Scroll Paladins' upkeep) and to AI casters.
+
+from CvPythonExtensions import *
+import CvUtil
+try:
+	import cPickle as pickle
+except:
+	import pickle
+
+gc = CyGlobalContext()
+
+def F():
+	"The main mod module (imported late: it imports this one)."
+	import FfhLite
+	return FfhLite
+
+def iid(name):
+	return F().iid(name)
+
+def logError(where):
+	try:
+		F().logError(where)
+	except:
+		pass
+
+# ---------------------------------------------------------------- the spells
+# Source numbers are the mod's mana source numbers: 0 Celestial, 1 Life, 2 Mind, 3 Spirit, 4 Primal.
+SOURCE_NAMES = ("Celestial", "Life", "Mind", "Spirit", "Primal")
+SOURCE_PROMOS = ("PROMOTION_SOURCE_CELESTIAL", "PROMOTION_SOURCE_LIFE", "PROMOTION_SOURCE_MIND", "PROMOTION_SOURCE_SPIRIT", "PROMOTION_SOURCE_PRIMAL")
+TIER_COST = (0, 50, 100, 300)
+COST_STEP = 10            # each cast raises that spell's price for that unit by this percent of its base price
+BTN_BASE = 7700           # button numbers: 7700 + spell, 7750 + faith action
+
+# (key, name, source, tier)
+SPELLS = [("mending", "Mending Light", 1, 1), ("harvest", "Bountiful Harvest", 1, 2), ("sanctuary", "Sanctuary of Life", 1, 3),
+          ("starchild", "Star Child", 0, 1), ("starfall", "Starfall", 0, 2), ("gate", "Celestial Gate", 0, 3),
+          ("mindshare", "Mind Share", 2, 1), ("insight", "Insight", 2, 2), ("dominate", "Dominate", 2, 3),
+          ("shift", "Spirit Shift", 3, 1), ("ghost", "Ghost Step", 3, 2), ("ancestors", "Call the Ancestors", 3, 3),
+          ("earthshake", "Earth Shake", 4, 1), ("flameball", "Flameball", 4, 2), ("worldbreaker", "Worldbreaker", 4, 3),
+          ("devotion", "Devotion", -1, 1), ("shadow", "Shadow", -1, 1)]     # 10.1: source -1 = needs no source promotion
+SPELL_INDEX = {}
+for _i in range(len(SPELLS)):
+	SPELL_INDEX[SPELLS[_i][0]] = _i
+SPELL_HELP = {
+	"mending": "Fully heals every unit of yours on this tile.",
+	"harvest": "The city this unit stands in gains 1 population.",
+	"sanctuary": "Fully heals every unit you own.",
+	"starchild": "Summons a Star Child on this tile: strength 4, 2 moves. It stays for good and costs upkeep like any unit.",
+	"starfall": "Every enemy unit on the strongest adjacent enemy stack loses 20% of its health (Gunpowder units 25%). Can kill.",
+	"gate": "Sends every unit of yours on this tile to a tile you have explored (land units to land, ships to water). Not into the lands of a civ you are at war with or have no Open Borders with, and not onto enemy units. They arrive unable to move or attack until your next turn.",
+	"mindshare": "+2 experience to every unit of yours on this tile.",
+	"insight": "The city this unit stands in gets +25% research for 5 turns. Casting it again there restarts the 5 turns.",
+	"dominate": "Takes control of one adjacent enemy unit (not heroes or units that cannot fight). Chance to fail: 5% + 1% per point of the target's strength, at most 40%. A unit can hold only one dominated unit at a time.",
+	"shift": "Every unit of yours on this tile gains Spirit Shift (+10% defense in cities, on hills and in forest and jungle). Once per unit.",
+	"ghost": "Every unit of yours on this tile gains Ghost Step (+1 move, for good). Once per unit.",
+	"ancestors": "Two Ancestor Spirits appear on this tile for 5 turns. Strength 10, +1 each time this unit has called them before, at most 30. Cannot be cast again while they remain.",
+	"earthshake": "Lowers the defenses of an adjacent enemy city by 12%. If two are adjacent, hits the one with the most defense left.",
+	"flameball": "Hits up to 8 units on an adjacent enemy stack you choose for 25% of their health each (Gunpowder units 31%). Can kill. The caster is not hurt.",
+	"worldbreaker": "Every adjacent enemy unit loses 30% of its health (Gunpowder units 37%; can kill), and every adjacent enemy city's defenses drop to 0.",
+	"devotion": "Every unit of yours on this tile gains Devoted (+5% strength). Once per unit.",
+	"shadow": "This Shadow Rider turns invisible: only Scouts and Explorers next to it can see it. It cannot attack or pillage while in shadow; Leave Shadow (free) makes it visible again."}
+GUN_MAGIC = 25            # 10.1: Starfall, Flameball and Worldbreaker do this much more damage to Gunpowder units
+DEVOTED = "PROMOTION_DEVOTED"
+STAR_WAND = "PROMOTION_STAR_WAND"
+FORGE = "BUILDING_SPANISH_CITADEL"       # the Artificer's Forge (Naldora)
+WAND_PCT = 15
+WAND_BTN = 7766
+LEARN_BASE = 7740           # 10.11: Learn-a-source buttons 7740 + source (Celestial, Life, Mind, Spirit, Primal)
+LEAVE_BTN = 7767
+SHADOW_UNIT = "UNIT_SPANISH_CONQUISTADOR"
+SHADOWED_UNIT = "UNIT_SHADOW_RIDER_SHADOWED"
+SPIRES = "BUILDINGCLASS_ANGKOR_WAT"     # The Thousand Spires: religious units' limited faith actions +1
+PAGODA = "BUILDING_SHWEDAGON_PAYA"      # The Gilded Pagoda
+PAGODA_CLASS = "BUILDINGCLASS_SHWEDAGON_PAYA"
+PAGODA_LEGACY = 2
+_swapping = []
+
+# which units cast what: unit type -> ('mage', max tier) / ('aegis', source, max tier) / ('list', [spell keys])
+CASTERS = {"UNIT_AOA_APPRENTICE": ('mage', 1), "UNIT_AOA_ADEPT": ('mage', 2), "UNIT_AOA_ARCHMAGE": ('mage', 3),
+           "UNIT_AOA_PALADIN_DAWN": ('list', ["mending", "devotion"]), "UNIT_AOA_PALADIN_HOLLOW": ('list', ["shift", "devotion"]),
+           "UNIT_AOA_PALADIN_WELL": ('list', ["mindshare", "insight", "devotion"]), "UNIT_AOA_PALADIN_WHEEL": ('list', ["earthshake", "devotion"]),
+           "UNIT_AOA_PALADIN_FLAME": ('list', ["earthshake", "devotion"]), "UNIT_AOA_PALADIN_SCROLL": ('list', ["starchild", "devotion"]),
+           "UNIT_AOA_PALADIN_TIDE": ('list', ["shift", "devotion"]), "UNIT_AOA_CLERIC_WELL": ('list', ["mindshare"]),
+           "UNIT_SPANISH_CONQUISTADOR": ('list', ["shadow"])}
+AEGIS_KINDS = ("CELESTIAL", "LIFE", "MIND", "SPIRIT", "PRIMAL")
+for _k in range(5):
+	CASTERS["UNIT_AEGIS_%s_3" % AEGIS_KINDS[_k]] = ('aegis', _k, 1)
+	CASTERS["UNIT_AEGIS_%s_4" % AEGIS_KINDS[_k]] = ('aegis', _k, 2)
+	CASTERS["UNIT_AEGIS_%s_5" % AEGIS_KINDS[_k]] = ('aegis', _k, 3)
+
+# the faiths: key -> (prefix, religion)
+FAITHS = {'DAWN': ("CHRISTIAN", "RELIGION_CHRISTIANITY"), 'HOLLOW': ("ISLAMIC", "RELIGION_ISLAM"), 'WELL': ("BUDDHIST", "RELIGION_BUDDHISM"),
+          'WHEEL': ("HINDU", "RELIGION_HINDUISM"), 'FLAME': ("JEWISH", "RELIGION_JUDAISM"), 'SCROLL': ("CONFUCIAN", "RELIGION_CONFUCIANISM"),
+          'TIDE': ("TAOIST", "RELIGION_TAOISM")}
+# faith actions: 0 clear Ashfall, 1 spread Ashfall, 2 raise temple, 3 raise monastery
+ACT_NAMES = ("Cleanse Ashfall", "Spread Ashfall", "Raise Temple", "Raise Monastery")
+STAR_CHILD = "UNIT_AOA_STAR_CHILD"
+ANCESTOR = "UNIT_AOA_ANCESTOR_SPIRIT"
+SPIRIT_SHIFT = "PROMOTION_SPIRIT_SHIFT"
+GHOST_STEP = "PROMOTION_GHOST_STEP"
+INSIGHT = "BUILDING_AOA_INSIGHT"
+INSIGHT_TURNS = 5
+ANCESTOR_TURNS = 5
+ANCESTOR_BASE = 10
+ANCESTOR_MAX = 30
+SCROLL_GIFT = 2            # Harmonious Scroll Cleric given away: that civ's attitude toward the giver
+SCROLL_GIFT_MAX = 4
+SCROLL_KILL_CROWNS = 5     # Harmonious Scroll Paladin: crowns for each enemy unit it kills
+MSG_CAST = 7701            # mod net message: cast (player, unit, button, plot index)
+BEAST_BASE = 7760         # 10.0: Beastmaster buttons 7760 + beast (wolf, lion, panther, bear, eagle, turtle)
+
+# ---------------------------------------------------------------- unit data (kept in the unit's own script data)
+UPREFIX = "AoA1:"
+
+def udata(pUnit):
+	try:
+		s = pUnit.getScriptData()
+		if s and s[:len(UPREFIX)] == UPREFIX:
+			return pickle.loads(s[len(UPREFIX):])
+	except:
+		pass
+	return {}
+
+def uput(pUnit, d):
+	pUnit.setScriptData(UPREFIX + pickle.dumps(d))
+
+def hasData(pUnit):
+	try:
+		s = pUnit.getScriptData()
+		return s and s[:len(UPREFIX)] == UPREFIX
+	except:
+		return False
+
+# ---------------------------------------------------------------- small helpers
+def typeName(pUnit):
+	try:
+		return gc.getUnitInfo(pUnit.getUnitType()).getType()
+	except:
+		return ""
+
+def faithOf(name):
+	"'DAWN' for UNIT_AOA_CLERIC_DAWN / UNIT_AOA_PALADIN_DAWN, else None."
+	for pre in ("UNIT_AOA_CLERIC_", "UNIT_AOA_PALADIN_"):
+		if name[:len(pre)] == pre:
+			return name[len(pre):]
+	return None
+
+def isCleric(name):
+	return name[:16] == "UNIT_AOA_CLERIC_"
+
+def isPaladin(name):
+	return name[:17] == "UNIT_AOA_PALADIN_"
+
+def mana(iPlayer):
+	st = F().peekState()
+	if st is None:
+		return 0
+	return st['mana'].get(iPlayer, 0)
+
+def atWar(iPlayer, iOther):
+	if iOther < 0 or iOther == iPlayer:
+		return False
+	try:
+		return gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isAtWar(gc.getPlayer(iOther).getTeam())
+	except:
+		return False
+
+def adjacent(pPlot):
+	out = []
+	pMap = CyMap()
+	x = pPlot.getX()
+	y = pPlot.getY()
+	for dx in (-1, 0, 1):
+		for dy in (-1, 0, 1):
+			if dx == 0 and dy == 0:
+				continue
+			p = pMap.plot(x + dx, y + dy)
+			if p is not None and not p.isNone():
+				out.append(p)
+	return out
+
+def plotUnits(p):
+	out = []
+	for i in range(p.getNumUnits()):
+		out.append(p.getUnit(i))
+	return out
+
+def ownUnits(p, iPlayer):
+	out = []
+	for u in plotUnits(p):
+		if u.getOwner() == iPlayer:
+			out.append(u)
+	return out
+
+def enemyUnits(p, iPlayer):
+	"Units on the tile this player is at war with and can see."
+	out = []
+	iTeam = gc.getPlayer(iPlayer).getTeam()
+	for u in plotUnits(p):
+		if atWar(iPlayer, u.getOwner()) and not u.isInvisible(iTeam, False):
+			out.append(u)
+	return out
+
+def unitStrength(u):
+	try:
+		return u.baseCombatStr() * (100 - u.getDamage()) / 100.0
+	except:
+		return 0.0
+
+def isHero(u):
+	n = typeName(u)
+	return n in ("UNIT_EMBER_PRELATE", "UNIT_DREAD_MARSHAL")
+
+def enemyCities(pPlot, iPlayer):
+	out = []
+	for p in adjacent(pPlot):
+		if p.isCity():
+			c = p.getPlotCity()
+			if atWar(iPlayer, c.getOwner()):
+				out.append(c)
+	return out
+
+def note(iPlayer, text, x=-1, y=-1):
+	try:
+		if gc.getPlayer(iPlayer).isHuman():
+			F().fadeMessage(iPlayer, text, x, y)
+	except:
+		pass
+
+# ---------------------------------------------------------------- what a unit may cast
+def unitSpells(pUnit):
+	"The spell numbers this unit can ever cast now (it has the source promotion). Cheap: only casters get past the first check."
+	name = typeName(pUnit)
+	rec = CASTERS.get(name)
+	if rec is None:
+		if isCleric(name) and hasData(pUnit) and udata(pUnit).get('devo'):
+			return [SPELL_INDEX["devotion"]]      # 10.1: Cleric trained in the Gilded Pagoda's city
+		return []
+	out = []
+	if rec[0] == 'list':
+		for key in rec[1]:
+			i = SPELL_INDEX[key]
+			if SPELLS[i][2] < 0 or pUnit.isHasPromotion(iid(SOURCE_PROMOS[SPELLS[i][2]])):
+				out.append(i)
+		if isCleric(name) and SPELL_INDEX["devotion"] not in out and hasData(pUnit) and udata(pUnit).get('devo'):
+			out.append(SPELL_INDEX["devotion"])
+		return out
+	if rec[0] == 'mage':
+		maxTier = rec[1]
+		for i in range(len(SPELLS)):
+			if SPELLS[i][2] >= 0 and SPELLS[i][3] <= maxTier and pUnit.isHasPromotion(iid(SOURCE_PROMOS[SPELLS[i][2]])):
+				out.append(i)
+		return out
+	src = rec[1]
+	maxTier = rec[2]
+	if not pUnit.isHasPromotion(iid(SOURCE_PROMOS[src])):
+		return []
+	for i in range(len(SPELLS)):
+		if SPELLS[i][2] == src and SPELLS[i][3] <= maxTier:
+			out.append(i)
+	return out
+
+def spellCost(pUnit, i, d=None):
+	if d is None:
+		d = udata(pUnit)
+	base = TIER_COST[SPELLS[i][3]]
+	n = d.get('n', {}).get(SPELLS[i][0], 0)
+	cost = base + base * COST_STEP * n / 100
+	if SPELLS[i][2] >= 0 and F().favoriteSource(pUnit.getOwner()) == SPELLS[i][2]:
+		cost = cost * (100 - FAVORITE_DISCOUNT) // 100     # 10.0: the civ's favorite source
+	return cost
+
+FAVORITE_DISCOUNT = 25
+CITADEL = "BUILDING_BYZANTINE_HIPPODROME"     # the Citadel of Truth (Galdanar)
+CITADEL_XP = 4
+
+def buttonName(iData1):
+	try:
+		if iData1 == WAND_BTN:
+			return "Star Wand"
+		if iData1 == LEAVE_BTN:
+			return "Leave Shadow"
+		if LEARN_BASE <= iData1 < LEARN_BASE + 5:
+			return "Learn " + SOURCE_NAMES[iData1 - LEARN_BASE]
+		if iData1 >= BEAST_BASE:
+			return "tame " + F().TAME_ORDER[iData1 - BEAST_BASE][len("BUILD_TAME_"):].lower()
+		if iData1 < BTN_BASE + 50:
+			return SPELLS[iData1 - BTN_BASE][1]
+		return ACT_NAMES[iData1 - BTN_BASE - 50]
+	except:
+		return str(iData1)
+
+def castWhy(pUnit, i, target):
+	"Why cast() refused (for the failure message)."
+	try:
+		if i not in unitSpells(pUnit):
+			return "this unit cannot cast it."
+		b = spellBlock(pUnit, i)
+		if b:
+			return b
+		if SPELLS[i][0] in ("gate", "flameball", "dominate"):
+			return "that tile cannot be targeted."
+		return "not enough mana."
+	except:
+		return "unknown reason."
+
+def actedThisTurn(pUnit, d=None):
+	if d is None:
+		d = udata(pUnit)
+	if d.get('t', -1) == gc.getGame().getGameTurn():
+		return True
+	try:
+		if pUnit.isMadeAttack():
+			return True
+	except:
+		pass
+	return False
+
+def unitAlive(iPlayer, uid, typeId):
+	try:
+		u = gc.getPlayer(iPlayer).getUnit(uid)
+		if u is None or u.isNone() or u.getUnitType() != typeId:
+			return None
+		return u
+	except:
+		return None
+
+def ancestorsAlive(pUnit, d):
+	tId = iid(ANCESTOR)
+	for uid in d.get('anc', []):
+		if unitAlive(pUnit.getOwner(), uid, tId) is not None:
+			return True
+	return False
+
+def dominatedAlive(pUnit, d):
+	rec = d.get('dom')
+	if rec is None:
+		return False
+	return unitAlive(pUnit.getOwner(), rec[0], rec[1]) is not None
+
+def spellBlock(pUnit, i, d=None):
+	"Why this unit cannot cast spell i right now ('' if it can)."
+	if d is None:
+		d = udata(pUnit)
+	iPlayer = pUnit.getOwner()
+	key = SPELLS[i][0]
+	if actedThisTurn(pUnit, d):
+		return "This unit has already cast a spell or attacked this turn."
+	if not pUnit.canMove():
+		return "This unit has no moves left."
+	if mana(iPlayer) < spellCost(pUnit, i, d):
+		return "Not enough mana."
+	p = pUnit.plot()
+	if key == "mending":
+		for u in ownUnits(p, iPlayer):
+			if u.getDamage() > 0:
+				return ""
+		return "No unit of yours on this tile is hurt."
+	if key in ("harvest", "insight"):
+		if not p.isCity() or p.getPlotCity().getOwner() != iPlayer:
+			return "Must stand in one of your cities."
+		return ""
+	if key in ("starchild", "ancestors"):
+		if p.isWater():
+			return "Must stand on land."
+		if key == "ancestors" and ancestorsAlive(pUnit, d):
+			return "This unit's Ancestor Spirits are still here."
+		return ""
+	if key == "starfall":
+		if bestEnemyStack(p, iPlayer) is None:
+			return "No enemy units next to this unit."
+		return ""
+	if key == "flameball":
+		if bestEnemyStack(p, iPlayer) is None:
+			return "No enemy units next to this unit."
+		return ""
+	if key == "dominate":
+		if dominatedAlive(pUnit, d):
+			return "This unit still holds the unit it dominated."
+		if not dominateTargets(pUnit):
+			return "No enemy unit next to this unit can be dominated."
+		return ""
+	if key == "shift":
+		return needsPromo(p, iPlayer, SPIRIT_SHIFT)
+	if key == "ghost":
+		return needsPromo(p, iPlayer, GHOST_STEP)
+	if key == "devotion":
+		return needsPromo(p, iPlayer, DEVOTED)
+	if key == "shadow":
+		return ""
+	if key == "earthshake":
+		for c in enemyCities(p, iPlayer):
+			if c.getDefenseModifier(False) > 0:
+				return ""
+		return "No enemy city with defenses left next to this unit."
+	if key == "worldbreaker":
+		for q in adjacent(p):
+			if enemyUnits(q, iPlayer):
+				return ""
+		if enemyCities(p, iPlayer):
+			return ""
+		return "No enemy units or cities next to this unit."
+	return ""
+
+def needsPromo(p, iPlayer, name):
+	pro = iid(name)
+	for u in ownUnits(p, iPlayer):
+		if not u.isHasPromotion(pro):
+			return ""
+	return "Every unit of yours on this tile already has it."
+
+def bestEnemyStack(pPlot, iPlayer):
+	"The adjacent tile whose visible enemy units are strongest in all."
+	best = None
+	bestV = 0.0
+	for q in adjacent(pPlot):
+		v = 0.0
+		for u in enemyUnits(q, iPlayer):
+			v = v + max(1.0, unitStrength(u))
+		if v > bestV:
+			bestV = v
+			best = q
+	return best
+
+def dominateTargets(pUnit):
+	"Adjacent enemy units that can be dominated (not heroes, must be able to fight, must be able to stand on the caster's tile)."
+	out = []
+	p = pUnit.plot()
+	for q in adjacent(p):
+		for u in enemyUnits(q, pUnit.getOwner()):
+			if isHero(u) or u.baseCombatStr() <= 0:
+				continue
+			if (u.getDomainType() == DomainTypes.DOMAIN_SEA) != p.isWater():
+				continue
+			out.append(u)
+	return out
+
+# ---------------------------------------------------------------- faith actions (no mana)
+def faithActions(pUnit):
+	"Faith actions this unit could use now: list of (action number, can use?, reason)."
+	name = typeName(pUnit)
+	f = faithOf(name)
+	if f is None:
+		return []
+	d = udata(pUnit)
+	out = []
+	pal = isPaladin(name)
+	p = pUnit.plot()
+	iPlayer = pUnit.getOwner()
+	acted = actedThisTurn(pUnit, d) or not pUnit.canMove()
+	lim = actLimit(iPlayer)     # 10.1: 2 while the team owns The Thousand Spires
+	if f == 'DAWN' and (pal or d.get('ash', 0) < lim):
+		out.append((0, why(acted, ashClearBlock(p, iPlayer))))
+	if f == 'HOLLOW' and (pal or d.get('ash', 0) < lim):
+		out.append((1, why(acted, ashSpreadBlock(p))))
+	if pal and d.get('temple', 0) < lim:
+		out.append((2, why(acted, templeBlock(p, iPlayer, f, True))))
+	if f == 'FLAME' and d.get('mon', 0) < lim:
+		out.append((3, why(acted, monasteryBlock(p, iPlayer, f, pal))))
+	return out
+
+def why(acted, block):
+	if acted:
+		return "This unit has already acted this turn."
+	return block
+
+def ashClearBlock(p, iPlayer):
+	iFall = F().fallout()
+	if iFall == -1 or p.getFeatureType() != iFall:
+		return "No Ashfall on this tile."
+	o = p.getOwner()
+	if o != -1 and gc.getPlayer(o).getTeam() != gc.getPlayer(iPlayer).getTeam():
+		return "Not in another realm's lands."
+	return ""
+
+def ashSpreadBlock(p):
+	iFall = F().fallout()
+	if iFall == -1:
+		return "Ashfall is not available."
+	if p.getFeatureType() == iFall:
+		return "This tile already has Ashfall."
+	if p.isWater() or p.isCity() or p.isPeak():
+		return "Not on water, peaks or cities."
+	return ""
+
+def cityHere(p, iPlayer):
+	if not p.isCity():
+		return None
+	c = p.getPlotCity()
+	if c.getOwner() != iPlayer:
+		return None
+	return c
+
+def templeBlock(p, iPlayer, f, pal):
+	c = cityHere(p, iPlayer)
+	if c is None:
+		return "Must stand in one of your cities."
+	b = iid("BUILDING_%s_TEMPLE" % FAITHS[f][0])
+	if b == -1 or c.getNumRealBuilding(b) > 0:
+		return "This city already has that temple."
+	return ""
+
+def monasteryBlock(p, iPlayer, f, pal):
+	c = cityHere(p, iPlayer)
+	if c is None:
+		return "Must stand in one of your cities."
+	b = iid("BUILDING_%s_MONASTERY" % FAITHS[f][0])
+	if b == -1 or c.getNumRealBuilding(b) > 0:
+		return "This city already has that monastery."
+	if not pal and not c.isHasReligion(iid(FAITHS[f][1])):
+		return "The city must already follow the Flamebound Covenant."
+	return ""
+
+# ---------------------------------------------------------------- the bottom bar (called by CvMainInterface)
+# ---------------------------------------------------------------- 10.11: learning a source with a button
+# Sources are no longer picked from the game's own promotion list (the engine kept refusing them). When a caster has a
+# level-up waiting, a Learn button for each source it may take appears beside its spells; learning uses that level-up.
+def learnSources(pUnit):
+	"The sources this unit may ever learn and does not have yet (a Mage any of the five; an attuned unit only its own)."
+	rec = CASTERS.get(typeName(pUnit))
+	if rec is None:
+		return []
+	out = []
+	for k in range(5):
+		e = iid(SOURCE_PROMOS[k])
+		if e == -1 or pUnit.isHasPromotion(e):
+			continue
+		if rec[0] == 'mage':
+			out.append(k)
+		else:
+			a = iid(ATTUNE_PROMOS[k])
+			if a != -1 and pUnit.isHasPromotion(a):
+				out.append(k)
+	return out
+
+def levelReady(pUnit):
+	"True if the unit has a level-up waiting."
+	try:
+		return pUnit.isPromotionReady()
+	except:
+		pass
+	try:
+		return pUnit.getExperience() >= pUnit.experienceNeeded()
+	except:
+		return False
+
+def learnBlock(pUnit, k, links=None):
+	"Why this unit cannot learn source k right now, or '' if it can."
+	if k not in learnSources(pUnit):
+		return "This unit cannot learn that source."
+	if not levelReady(pUnit):
+		return "Needs a level-up waiting (more experience) first."
+	if links is None:
+		links = linkNow(pUnit.getOwner())
+	if not links[k]:
+		return "Needs a Ley Well on a %s joined to your capital (by road, river or coast). The Mana Advisor shows what is missing." % F().SOURCE_TYPES[k][0]
+	return ""
+
+def learnSource(pUnit, k):
+	"Give the source and use up the level-up, as picking a promotion would. Returns True if it was learned."
+	if learnBlock(pUnit, k):
+		return False
+	pUnit.setHasPromotion(iid(SOURCE_PROMOS[k]), True)
+	pUnit.setLevel(pUnit.getLevel() + 1)
+	try:
+		pUnit.setDamage(pUnit.getDamage() // 2, -1)    # a level-up heals half the damage, as the game's own does
+	except:
+		pass
+	try:
+		pUnit.setExperience(pUnit.getExperience(), -1)   # lets the game look again for the next level-up
+	except:
+		pass
+	return True
+
+def learnHelp(pUnit, k):
+	names = []
+	rec = CASTERS.get(typeName(pUnit))
+	top = 3
+	if rec is not None and rec[0] == 'mage':
+		top = rec[1]
+	elif rec is not None and rec[0] == 'aegis':
+		top = rec[2]
+	for i in range(len(SPELLS)):
+		if SPELLS[i][2] == k and SPELLS[i][3] <= top:
+			names.append(SPELLS[i][1])
+	return u"<color=255,215,120>Learn %s</color>\nThis unit learns the %s source and can then cast: %s. Uses its waiting level-up." % (SOURCE_NAMES[k], SOURCE_NAMES[k], ", ".join(names))
+
+def aiLearn(iPlayer, links):
+	"Computer players: casters with a level-up waiting learn a joined source (their favorite first)."
+	if not (links[0] or links[1] or links[2] or links[3] or links[4]):
+		return
+	fav = F().favoriteSource(iPlayer)
+	pPlayer = gc.getPlayer(iPlayer)
+	(u, it) = pPlayer.firstUnit(False)
+	while u:
+		if CASTERS.get(typeName(u)) is not None and levelReady(u):
+			opts = [k for k in learnSources(u) if links[k]]
+			if opts:
+				k = opts[0]
+				if fav in opts:
+					k = fav
+				learnSource(u, k)
+		(u, it) = pPlayer.nextUnit(it, False)
+
+def addButtons(screen, pUnit, iCount):
+	"Append this unit's spell and faith buttons to the bottom bar. Returns the new button count."
+	try:
+		if pUnit is None or pUnit.isNone():
+			return iCount
+		if typeName(pUnit) == F().BEASTMASTER:
+			for b in range(len(F().TAME_ORDER)):
+				btn = gc.getBuildInfo(iid(F().TAME_ORDER[b])).getButton()
+				screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, BEAST_BASE + b, pUnit.getID(), False)
+				screen.show("BottomButtonContainer")
+				if F().beastBlock(pUnit, b):
+					screen.disableMultiListButton("BottomButtonContainer", 0, iCount, btn)
+				iCount = iCount + 1
+			return iCount
+		if typeName(pUnit) == SHADOWED_UNIT:
+			btn = spellButton(SPELL_INDEX["shadow"])
+			screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, LEAVE_BTN, pUnit.getID(), False)
+			screen.show("BottomButtonContainer")
+			iCount = iCount + 1
+		if pUnit.isHasPromotion(iid(STAR_WAND)):
+			btn = "Art/Interface/Buttons/Promotions/AoaStarWand_1.dds"
+			screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, WAND_BTN, pUnit.getID(), False)
+			screen.show("BottomButtonContainer")
+			if wandBlock(pUnit):
+				screen.disableMultiListButton("BottomButtonContainer", 0, iCount, btn)
+			iCount = iCount + 1
+		if CASTERS.get(typeName(pUnit)) is not None and levelReady(pUnit):
+			links = linkNow(pUnit.getOwner())
+			for k in learnSources(pUnit):
+				btn = "Art/Interface/Buttons/Promotions/AoaSource%s_1.dds" % SOURCE_NAMES[k]
+				screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, LEARN_BASE + k, pUnit.getID(), False)
+				screen.show("BottomButtonContainer")
+				if learnBlock(pUnit, k, links):
+					screen.disableMultiListButton("BottomButtonContainer", 0, iCount, btn)
+				iCount = iCount + 1
+		spells = unitSpells(pUnit)
+		acts = faithActions(pUnit)
+		if not spells and not acts:
+			return iCount
+		d = udata(pUnit)
+		for i in spells:
+			btn = spellButton(i)
+			screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, BTN_BASE + i, pUnit.getID(), False)
+			screen.show("BottomButtonContainer")
+			if spellBlock(pUnit, i, d):
+				screen.disableMultiListButton("BottomButtonContainer", 0, iCount, btn)
+			iCount = iCount + 1
+		for (a, block) in acts:
+			btn = actionButton(a, pUnit)
+			screen.appendMultiListButton("BottomButtonContainer", btn, 0, WidgetTypes.WIDGET_PYTHON, BTN_BASE + 50 + a, pUnit.getID(), False)
+			screen.show("BottomButtonContainer")
+			if block:
+				screen.disableMultiListButton("BottomButtonContainer", 0, iCount, btn)
+			iCount = iCount + 1
+	except:
+		logError("spell buttons")
+	return iCount
+
+def spellButton(i):
+	if SPELLS[i][2] < 0:
+		if SPELLS[i][0] == "shadow":
+			return "Art/Interface/Buttons/Spells/AoaSpellShadow_2.dds"    # 10.2: redrawn icon
+		return "Art/Interface/Buttons/Spells/AoaSpell%s_1.dds" % SPELLS[i][1].replace(" ", "")
+	return "Art/Interface/Buttons/Spells/AoaSpell%s%d_1.dds" % (SOURCE_NAMES[SPELLS[i][2]], SPELLS[i][3])
+
+def sourceLabel(i):
+	if SPELLS[i][2] < 0:
+		return "no source needed"
+	return "%s %s" % (SOURCE_NAMES[SPELLS[i][2]], "I" * SPELLS[i][3])
+
+def actionButton(a, pUnit):
+	try:
+		if a == 0:
+			return gc.getBuildInfo(iid("BUILD_SCRUB_ASHFALL")).getButton()
+		if a == 1:
+			return gc.getBuildInfo(iid("BUILD_SPREAD_ASHFALL")).getButton()
+		f = faithOf(typeName(pUnit))
+		kind = "TEMPLE"
+		if a == 3:
+			kind = "MONASTERY"
+		return gc.getBuildingInfo(iid("BUILDING_%s_%s" % (FAITHS[f][0], kind))).getButton()
+	except:
+		return "Art/Interface/Buttons/Promotions/AoaArcane_1.dds"
+
+def widgetHelp(iData1, iData2):
+	"Hover text for a spell or faith button (CvGameUtils.getWidgetHelp)."
+	try:
+		if iData1 < BTN_BASE or iData1 >= BTN_BASE + 70:
+			return u""
+		iPlayer = gc.getGame().getActivePlayer()
+		pUnit = gc.getPlayer(iPlayer).getUnit(iData2)
+		if pUnit is None or pUnit.isNone():
+			return u""
+		if iData1 == WAND_BTN:
+			s = u"<color=255,215,120>Star Wand</color>\nThe strongest enemy unit on an adjacent tile you choose loses %d%% of its health. Can kill. One use; counts as this unit's attack." % WAND_PCT
+			b = wandBlock(pUnit)
+			if b:
+				s = s + u"\n<color=255,90,90>" + b + u"</color>"
+			return s
+		if iData1 == LEAVE_BTN:
+			return u"<color=255,215,120>Leave Shadow</color>\nThe Shadow Rider becomes visible again and can attack and pillage. Free."
+		if LEARN_BASE <= iData1 < LEARN_BASE + 5:
+			s = learnHelp(pUnit, iData1 - LEARN_BASE)
+			b = learnBlock(pUnit, iData1 - LEARN_BASE)
+			if b:
+				s = s + u"\n<color=255,90,90>" + b + u"</color>"
+			return s
+		if iData1 >= BEAST_BASE:
+			return F().beastHelp(pUnit, iData1 - BEAST_BASE)
+		if iData1 < BTN_BASE + 50:
+			i = iData1 - BTN_BASE
+			d = udata(pUnit)
+			s = u"<color=255,215,120>%s</color> (%s)\n%s\nCost: %d mana (you have %d)" % (
+				SPELLS[i][1], sourceLabel(i), SPELL_HELP[SPELLS[i][0]], spellCost(pUnit, i, d), mana(iPlayer))
+			b = spellBlock(pUnit, i, d)
+			if b:
+				s = s + u"\n<color=255,90,90>" + b + u"</color>"
+			return s
+		a = iData1 - BTN_BASE - 50
+		s = u"<color=255,215,120>%s</color>\n%s" % (ACT_NAMES[a], actionHelp(a, pUnit))
+		for (aa, block) in faithActions(pUnit):
+			if aa == a and block:
+				s = s + u"\n<color=255,90,90>" + block + u"</color>"
+		return s
+	except:
+		logError("widgetHelp")
+	return u""
+
+def actionHelp(a, pUnit):
+	pal = isPaladin(typeName(pUnit))
+	if a == 0:
+		if pal:
+			return "Removes the Ashfall on this tile (not in another realm's lands). Uses this unit's turn."
+		return "Removes the Ashfall on this tile (not in another realm's lands). Once per Cleric."
+	if a == 1:
+		if pal:
+			return "Puts Ashfall on this tile. Uses this unit's turn."
+		return "Puts Ashfall on this tile. Once per Cleric."
+	if a == 2:
+		return "Builds this faith's temple in the city it stands in, and brings the faith there if it is missing. Once per Paladin."
+	if pal:
+		return "Builds a Flamebound Monastery in the city it stands in, and brings the faith there if it is missing. Once per Paladin."
+	return "Builds a Flamebound Monastery in the city it stands in (the city must already follow the faith). The Cleric is used up."
+
+# ---------------------------------------------------------------- clicks and plot picking
+_pick = {}
+_lastClick = [None, 0.0]
+
+def buttonClicked(iData1, iData2):
+	"A spell or faith button was clicked (CvMainInterface.handleInput). Returns 1 if it was ours."
+	if iData1 < BTN_BASE or iData1 >= BTN_BASE + 70:
+		return 0
+	# 10.4: one click can reach us as two events (list select and click); act on it once
+	import time
+	now = time.clock()
+	if _lastClick[0] == (iData1, iData2) and now - _lastClick[1] < 0.5:
+		return 1
+	_lastClick[0] = (iData1, iData2)
+	_lastClick[1] = now
+	try:
+		iPlayer = gc.getGame().getActivePlayer()
+		pUnit = gc.getPlayer(iPlayer).getUnit(iData2)
+		if pUnit is None or pUnit.isNone():
+			return 1
+		if iData1 == WAND_BTN:
+			why = wandBlock(pUnit)
+			if why:
+				note(iPlayer, why)
+				return 1
+			_pick['unit'] = iData2
+			_pick['button'] = iData1
+			CyInterface().setInterfaceMode(InterfaceModeTypes.INTERFACEMODE_PYTHON_PICK_PLOT)
+			return 1
+		if iData1 == LEAVE_BTN:
+			CyMessageControl().sendModNetMessage(MSG_CAST, iPlayer, iData2, iData1, -1)
+			return 1
+		if LEARN_BASE <= iData1 < LEARN_BASE + 5:
+			why = learnBlock(pUnit, iData1 - LEARN_BASE)
+			if why:
+				note(iPlayer, why)
+				return 1
+			CyMessageControl().sendModNetMessage(MSG_CAST, iPlayer, iData2, iData1, -1)
+			return 1
+		if iData1 >= BEAST_BASE:
+			why = F().beastBlock(pUnit, iData1 - BEAST_BASE)
+			if why:
+				note(iPlayer, why)
+				return 1
+			CyMessageControl().sendModNetMessage(MSG_CAST, iPlayer, iData2, iData1, -1)
+			return 1
+		if iData1 < BTN_BASE + 50:
+			i = iData1 - BTN_BASE
+			why = spellBlock(pUnit, i)
+			if why:
+				note(iPlayer, why)
+				return 1
+			key = SPELLS[i][0]
+			if key in ("gate", "flameball", "dominate"):
+				_pick['unit'] = iData2
+				_pick['button'] = iData1
+				CyInterface().setInterfaceMode(InterfaceModeTypes.INTERFACEMODE_PYTHON_PICK_PLOT)
+				return 1
+		CyMessageControl().sendModNetMessage(MSG_CAST, iPlayer, iData2, iData1, -1)
+	except:
+		logError("buttonClicked")
+	return 1
+
+def canPickPlot(pPlot):
+	"Highlight check while choosing a tile for Celestial Gate, Flameball or Dominate."
+	try:
+		if not _pick:
+			return True
+		iPlayer = gc.getGame().getActivePlayer()
+		pUnit = gc.getPlayer(iPlayer).getUnit(_pick['unit'])
+		if pUnit is None or pUnit.isNone():
+			return False
+		if _pick['button'] == WAND_BTN:
+			near = abs(pPlot.getX() - pUnit.getX()) <= 1 and abs(pPlot.getY() - pUnit.getY()) <= 1
+			return near and wandTarget(pPlot, iPlayer) is not None
+		return pickOk(pUnit, _pick['button'] - BTN_BASE, pPlot)
+	except:
+		return False
+
+def pickOk(pUnit, i, pPlot):
+	key = SPELLS[i][0]
+	iPlayer = pUnit.getOwner()
+	p = pUnit.plot()
+	near = abs(pPlot.getX() - p.getX()) <= 1 and abs(pPlot.getY() - p.getY()) <= 1 and not (pPlot.getX() == p.getX() and pPlot.getY() == p.getY())
+	if key == "flameball":
+		return near and len(enemyUnits(pPlot, iPlayer)) > 0
+	if key == "dominate":
+		if not near:
+			return False
+		for u in dominateTargets(pUnit):
+			if u.getX() == pPlot.getX() and u.getY() == pPlot.getY():
+				return True
+		return False
+	if key == "gate":
+		return gateBlock(pUnit, pPlot) == ""
+	return False
+
+def gateBlock(pUnit, pPlot):
+	iPlayer = pUnit.getOwner()
+	pPlayer = gc.getPlayer(iPlayer)
+	iTeam = pPlayer.getTeam()
+	if not pPlot.isRevealed(iTeam, False):
+		return "You have not explored that tile."
+	if pPlot.isImpassable() or pPlot.isPeak():
+		return "Nothing can stand there."
+	if pPlot.getX() == pUnit.getX() and pPlot.getY() == pUnit.getY():
+		return "Already here."
+	o = pPlot.getOwner()
+	if o != -1 and gc.getPlayer(o).getTeam() != iTeam:
+		if atWar(iPlayer, o):
+			return "Not into the lands of a civ you are at war with."
+		if not gc.getTeam(iTeam).isOpenBorders(gc.getPlayer(o).getTeam()):
+			return "Not into the lands of a civ you have no Open Borders with."
+		if pPlot.isCity():
+			return "Not into another civ's city."
+	for u in plotUnits(pPlot):
+		if u.getOwner() != iPlayer and gc.getPlayer(u.getOwner()).getTeam() != iTeam:
+			if atWar(iPlayer, u.getOwner()) or not u.isInvisible(iTeam, False):
+				return "Not onto other civs' units."
+	if not gateMovers(pUnit, pPlot):
+		return "None of your units here can go there."
+	return ""
+
+def gateMovers(pUnit, pPlot):
+	out = []
+	water = pPlot.isWater()
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		if u.isCargo():
+			continue
+		isSea = (u.getDomainType() == DomainTypes.DOMAIN_SEA)
+		if isSea == water and u.getDomainType() != DomainTypes.DOMAIN_AIR:
+			out.append(u)
+	return out
+
+def plotPicked(pPlot):
+	"onPlotPicked: send the chosen tile with the cast."
+	try:
+		if not _pick:
+			return
+		iUnit = _pick['unit']
+		iBtn = _pick['button']
+		_pick.clear()
+		iPlayer = gc.getGame().getActivePlayer()
+		CyMessageControl().sendModNetMessage(MSG_CAST, iPlayer, iUnit, iBtn, CyMap().plotNum(pPlot.getX(), pPlot.getY()))
+	except:
+		logError("plotPicked")
+
+def netMessage(iData1, iData2, iData3, iData4, iData5):
+	"onModNetMessage: every computer in the game runs the cast the same way."
+	if iData1 != MSG_CAST:
+		return
+	try:
+		pUnit = gc.getPlayer(iData2).getUnit(iData3)
+		if pUnit is None or pUnit.isNone():
+			return
+		target = None
+		if iData5 >= 0:
+			target = CyMap().plotByIndex(iData5)
+		if iData4 == WAND_BTN:
+			if target is None or not useWand(pUnit, target):
+				note(iData2, "The Star Wand was not used: " + (wandBlock(pUnit) or "that tile cannot be targeted."))
+		elif iData4 == LEAVE_BTN:
+			leaveShadow(pUnit)
+		elif LEARN_BASE <= iData4 < LEARN_BASE + 5:
+			k = iData4 - LEARN_BASE
+			if learnSource(pUnit, k):
+				note(iData2, "%s has learned the %s source." % (gc.getUnitInfo(pUnit.getUnitType()).getDescription(), SOURCE_NAMES[k]), pUnit.getX(), pUnit.getY())
+			else:
+				note(iData2, "The %s source was not learned: %s" % (SOURCE_NAMES[k], learnBlock(pUnit, k)))
+		elif iData4 >= BEAST_BASE:
+			why = F().beastTame(pUnit, iData4 - BEAST_BASE)
+			if why:
+				note(iData2, "Taming failed: " + why)
+		elif iData4 < BTN_BASE + 50:
+			if not cast(pUnit, iData4 - BTN_BASE, target):
+				note(iData2, "%s was not cast: %s" % (SPELLS[iData4 - BTN_BASE][1], castWhy(pUnit, iData4 - BTN_BASE, target)))
+		else:
+			faithAct(pUnit, iData4 - BTN_BASE - 50)
+		refresh(iData2)
+	except:
+		logError("netMessage")
+
+def refresh(iPlayer):
+	try:
+		if iPlayer == gc.getGame().getActivePlayer():
+			F().updateHud()
+			import CvMainInterface
+			CvMainInterface.g_pSelectedUnit = 0
+			CyInterface().setDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT, True)
+			CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
+	except:
+		pass
+
+# ---------------------------------------------------------------- 10.1: Shadow Rider swap, Star Wand, Thousand Spires, Gilded Pagoda
+def swapUnit(pUnit, newType, d):
+	"Replace a unit with another type on the same tile, keeping promotions, experience, level, damage, moves, name and spell data."
+	iPlayer = pUnit.getOwner()
+	x = pUnit.getX()
+	y = pUnit.getY()
+	n = gc.getPlayer(iPlayer).initUnit(iid(newType), x, y, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	if n is None or n.isNone():
+		return None
+	for k in range(gc.getNumPromotionInfos()):
+		if pUnit.isHasPromotion(k) != n.isHasPromotion(k):
+			n.setHasPromotion(k, pUnit.isHasPromotion(k))
+	n.setLevel(pUnit.getLevel())
+	n.setExperience(pUnit.getExperience(), -1)
+	n.setDamage(pUnit.getDamage(), -1)
+	try:
+		n.setMoves(pUnit.getMoves())
+		if pUnit.isMadeAttack():
+			n.setMadeAttack(True)
+	except:
+		pass
+	try:
+		if pUnit.getNameNoDesc():
+			n.setName(pUnit.getNameNoDesc())
+	except:
+		pass
+	uput(n, d)
+	_swapping.append(pUnit.getID())
+	try:
+		pUnit.kill(False, -1)
+	finally:
+		_swapping.remove(pUnit.getID())
+	try:
+		if iPlayer == gc.getGame().getActivePlayer():
+			CyInterface().selectUnit(n, True, False, False)
+	except:
+		pass
+	return n
+
+def isSwapping(pUnit):
+	return pUnit.getID() in _swapping
+
+def leaveShadow(pUnit):
+	if typeName(pUnit) != SHADOWED_UNIT:
+		return
+	n = swapUnit(pUnit, SHADOW_UNIT, udata(pUnit))
+	if n is not None:
+		note(n.getOwner(), "The Shadow Rider steps out of the shadow.", n.getX(), n.getY())
+
+def wandBlock(pUnit):
+	if not pUnit.isHasPromotion(iid(STAR_WAND)):
+		return "This unit has no Star Wand."
+	if typeName(pUnit) == SHADOWED_UNIT:
+		return "Leave Shadow first."
+	if pUnit.isMadeAttack() or actedThisTurn(pUnit):
+		return "This unit has already attacked or cast this turn."
+	if not pUnit.canMove():
+		return "This unit has no moves left."
+	if bestEnemyStack(pUnit.plot(), pUnit.getOwner()) is None:
+		return "No enemy units next to this unit."
+	return ""
+
+def wandTarget(pPlot, iPlayer):
+	best = None
+	for u in enemyUnits(pPlot, iPlayer):
+		if best is None or unitStrength(u) > unitStrength(best):
+			best = u
+	return best
+
+def useWand(pUnit, pPlot):
+	"Star Wand: the strongest enemy unit on an adjacent tile loses 15% of its health (can kill). One use; counts as the attack."
+	if wandBlock(pUnit):
+		return False
+	near = abs(pPlot.getX() - pUnit.getX()) <= 1 and abs(pPlot.getY() - pUnit.getY()) <= 1
+	if not near:
+		return False
+	t = wandTarget(pPlot, pUnit.getOwner())
+	if t is None:
+		return False
+	name = gc.getUnitInfo(t.getUnitType()).getDescription()
+	hurt(t, WAND_PCT, pUnit.getOwner())
+	if typeName(pUnit) != "UNIT_AOA_ARCHMAGE":
+		pUnit.setHasPromotion(iid(STAR_WAND), False)    # 10.6: an Archmage's wand never burns out
+	try:
+		pUnit.setMadeAttack(True)
+	except:
+		pass
+	d = udata(pUnit)
+	d['t'] = gc.getGame().getGameTurn()
+	uput(pUnit, d)
+	note(pUnit.getOwner(), "The Star Wand flares and strikes the enemy %s." % name, pPlot.getX(), pPlot.getY())
+	return True
+
+def actLimit(iPlayer):
+	"How many times a religious unit may use each limited faith action: 1, or 2 while its team owns The Thousand Spires."
+	try:
+		c = iid(SPIRES)
+		if c != -1 and gc.getTeam(gc.getPlayer(iPlayer).getTeam()).getBuildingClassCount(c) > 0:
+			return 2
+	except:
+		pass
+	return 1
+
+def isMissionary(name):
+	return name.endswith("_MISSIONARY")
+
+PAGODA_KINDS = ("TEMPLE", "MONASTERY", "CATHEDRAL", "SHRINE")
+PAGODA_TAG = "AoAP"
+
+def pagodaSync(iPlayer):
+	"Gilded Pagoda: +2 Legacy from every faith building in every city of the player who owns it (only on events)."
+	try:
+		if iPlayer < 0 or iPlayer == gc.getBARBARIAN_PLAYER():
+			return
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isAlive():
+			return
+		c = iid(PAGODA_CLASS)
+		want = (c != -1 and pPlayer.getBuildingClassCount(c) > 0)
+		classes = []
+		for f in FAITHS.keys():
+			for k in PAGODA_KINDS:
+				e = iid("BUILDINGCLASS_%s_%s" % (FAITHS[f][0], k))
+				if e != -1:
+					classes.append(e)
+		ec = CommerceTypes.COMMERCE_CULTURE
+		(city, it) = pPlayer.firstCity(False)
+		while city:
+			has = (city.getScriptData() == PAGODA_TAG)
+			if has != want:
+				step = PAGODA_LEGACY
+				if not want:
+					step = -PAGODA_LEGACY
+				for e in classes:
+					city.setBuildingCommerceChange(e, ec, city.getBuildingCommerceChange(e, ec) + step)
+				if want:
+					city.setScriptData(PAGODA_TAG)
+				else:
+					city.setScriptData("")
+			(city, it) = pPlayer.nextCity(it, False)
+	except:
+		logError("pagodaSync")
+
+# ---------------------------------------------------------------- casting
+def cast(pUnit, i, target=None):
+	"Cast spell i. Checks everything again (the click may be old). Returns True if mana was spent."
+	if i < 0 or i >= len(SPELLS) or i not in unitSpells(pUnit):
+		return False
+	d = udata(pUnit)
+	if spellBlock(pUnit, i, d):
+		return False
+	key = SPELLS[i][0]
+	if key in ("gate", "flameball", "dominate"):
+		if target is None or not pickOk(pUnit, i, target):
+			return False
+	iPlayer = pUnit.getOwner()
+	cost = spellCost(pUnit, i, d)
+	st = F().getState()
+	if st['mana'].get(iPlayer, 0) < cost:
+		return False
+	st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) - cost
+	n = d.get('n', {})
+	n[key] = n.get(key, 0) + 1
+	d['n'] = n
+	d['t'] = gc.getGame().getGameTurn()
+	if key == "shadow":
+		F().putState(st)
+		n2 = swapUnit(pUnit, SHADOWED_UNIT, d)
+		if n2 is not None:
+			try:
+				n2.setMadeAttack(True)
+			except:
+				pass
+			note(iPlayer, "The Shadow Rider slips into shadow.", n2.getX(), n2.getY())
+		return True
+	text = ""
+	try:
+		text = SPELL_DO[key](pUnit, d, st, target)
+	except:
+		logError("cast " + key)
+	F().putState(st)
+	uput(pUnit, d)
+	try:
+		pUnit.setMadeAttack(True)
+	except:
+		pass
+	if text:
+		note(iPlayer, text, pUnit.getX(), pUnit.getY())
+	return True
+
+def doMending(pUnit, d, st, target):
+	n = 0
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		if u.getDamage() > 0:
+			u.setDamage(0, -1)
+			n = n + 1
+	return "Mending Light heals %d unit(s)." % n
+
+def doHarvest(pUnit, d, st, target):
+	c = pUnit.plot().getPlotCity()
+	c.changePopulation(1)
+	return "Bountiful Harvest: %s grows to %d." % (c.getName(), c.getPopulation())
+
+def doSanctuary(pUnit, d, st, target):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	n = 0
+	(u, it) = pPlayer.firstUnit(False)
+	while u:
+		if u.getDamage() > 0:
+			u.setDamage(0, -1)
+			n = n + 1
+		(u, it) = pPlayer.nextUnit(it, False)
+	return "Sanctuary of Life heals %d unit(s)." % n
+
+def newUnit(iPlayer, name, x, y):
+	return gc.getPlayer(iPlayer).initUnit(iid(name), x, y, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+def doStarChild(pUnit, d, st, target):
+	u = newUnit(pUnit.getOwner(), STAR_CHILD, pUnit.getX(), pUnit.getY())
+	u.finishMoves()
+	return "A Star Child answers the call."
+
+def hurt(u, pct, iBy):
+	"Take pct of a unit's full health; it dies at 0."
+	u.changeDamage(pct * u.maxHitPoints() / 100, iBy)
+
+def hurtMagic(u, pct, iBy):
+	"A damage spell: Gunpowder units take GUN_MAGIC% more (20 -> 25, 25 -> 31, 30 -> 37)."
+	try:
+		if u.getUnitCombatType() == iid("UNITCOMBAT_GUN"):
+			pct = pct * (100 + GUN_MAGIC) / 100
+	except:
+		pass
+	hurt(u, pct, iBy)
+
+def doStarfall(pUnit, d, st, target):
+	iPlayer = pUnit.getOwner()
+	q = bestEnemyStack(pUnit.plot(), iPlayer)
+	if q is None:
+		return ""
+	us = enemyUnits(q, iPlayer)
+	for u in us:
+		hurtMagic(u, 20, iPlayer)
+	return "Starfall strikes %d enemy unit(s)." % len(us)
+
+def doGate(pUnit, d, st, target):
+	movers = gateMovers(pUnit, target)
+	for u in movers:
+		u.setXY(target.getX(), target.getY(), False, True, True)
+	for u in movers:
+		try:
+			u.finishMoves()
+			u.setMadeAttack(True)
+		except:
+			pass
+	return "The Celestial Gate opens: %d unit(s) cross." % len(movers)
+
+def doMindShare(pUnit, d, st, target):
+	n = 0
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		u.changeExperience(2, -1, False, False, False)
+		n = n + 1
+	return "Mind Share: +2 experience for %d unit(s)." % n
+
+def doInsight(pUnit, d, st, target):
+	c = pUnit.plot().getPlotCity()
+	b = iid(INSIGHT)
+	if b != -1:
+		c.setNumRealBuilding(b, 1)
+	ins = st.setdefault('insight', {})
+	ins[(c.getOwner(), c.getID())] = gc.getGame().getGameTurn() + INSIGHT_TURNS
+	return "Insight: %s researches 25%% faster for %d turns." % (c.getName(), INSIGHT_TURNS)
+
+def doDominate(pUnit, d, st, target):
+	iPlayer = pUnit.getOwner()
+	best = None
+	for u in dominateTargets(pUnit):
+		if u.getX() == target.getX() and u.getY() == target.getY():
+			if best is None or unitStrength(u) > unitStrength(best):
+				best = u
+	if best is None:
+		return ""
+	fail = 5 + best.baseCombatStr()
+	if fail > 40:
+		fail = 40
+	if gc.getGame().getSorenRandNum(100, "AoA Dominate") < fail:
+		return "Dominate fails: the %s resists." % gc.getUnitInfo(best.getUnitType()).getDescription()
+	u = gc.getPlayer(iPlayer).initUnit(best.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	for k in range(gc.getNumPromotionInfos()):
+		if best.isHasPromotion(k) and not u.isHasPromotion(k):
+			u.setHasPromotion(k, True)
+	u.setLevel(best.getLevel())
+	u.setExperience(best.getExperience(), -1)
+	u.setDamage(best.getDamage(), -1)
+	u.finishMoves()
+	name = gc.getUnitInfo(best.getUnitType()).getDescription()
+	best.kill(False, -1)
+	d['dom'] = (u.getID(), u.getUnitType())
+	return "Dominate: the %s now fights for you." % name
+
+def doShift(pUnit, d, st, target):
+	pro = iid(SPIRIT_SHIFT)
+	n = 0
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		if not u.isHasPromotion(pro):
+			u.setHasPromotion(pro, True)
+			n = n + 1
+	return "Spirit Shift settles over %d unit(s)." % n
+
+def doGhost(pUnit, d, st, target):
+	pro = iid(GHOST_STEP)
+	n = 0
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		if not u.isHasPromotion(pro):
+			u.setHasPromotion(pro, True)
+			n = n + 1
+	return "Ghost Step: %d unit(s) gain a move." % n
+
+def doAncestors(pUnit, d, st, target):
+	iPlayer = pUnit.getOwner()
+	k = d.get('ancN', 0)
+	stren = ANCESTOR_BASE + k
+	if stren > ANCESTOR_MAX:
+		stren = ANCESTOR_MAX
+	ids = []
+	anc = st.setdefault('anc', [])
+	until = gc.getGame().getGameTurn() + ANCESTOR_TURNS
+	for j in range(2):
+		u = newUnit(iPlayer, ANCESTOR, pUnit.getX(), pUnit.getY())
+		u.setBaseCombatStr(stren)
+		u.finishMoves()
+		ids.append(u.getID())
+		anc.append((iPlayer, u.getID(), until))
+	d['anc'] = ids
+	d['ancN'] = k + 1
+	return "Two Ancestor Spirits (strength %d) answer for %d turns." % (stren, ANCESTOR_TURNS)
+
+def defensePoints(c, pct):
+	"Defense damage that takes pct points off this city's defense, like a bombard."
+	total = 0
+	try:
+		total = c.getTotalDefense(False)
+	except:
+		total = 0
+	maxD = 100
+	try:
+		maxD = gc.getMAX_CITY_DEFENSE_DAMAGE()
+	except:
+		pass
+	if total <= 0:
+		return maxD
+	return (pct * maxD + total - 1) / total
+
+def doEarthShake(pUnit, d, st, target):
+	best = None
+	for c in enemyCities(pUnit.plot(), pUnit.getOwner()):
+		if best is None or c.getDefenseModifier(False) > best.getDefenseModifier(False):
+			best = c
+	if best is None:
+		return ""
+	best.changeDefenseDamage(defensePoints(best, 12))
+	return "Earth Shake: the walls of %s crack (defense %d%%)." % (best.getName(), best.getDefenseModifier(False))
+
+def doFlameball(pUnit, d, st, target):
+	iPlayer = pUnit.getOwner()
+	us = enemyUnits(target, iPlayer)
+	us.sort(lambda a, b: cmp(unitStrength(b), unitStrength(a)))
+	us = us[:8]
+	for u in us:
+		hurtMagic(u, 25, iPlayer)
+	return "Flameball strikes %d enemy unit(s)." % len(us)
+
+def doWorldbreaker(pUnit, d, st, target):
+	iPlayer = pUnit.getOwner()
+	n = 0
+	for q in adjacent(pUnit.plot()):
+		for u in enemyUnits(q, iPlayer):
+			hurtMagic(u, 30, iPlayer)
+			n = n + 1
+	maxD = 100
+	try:
+		maxD = gc.getMAX_CITY_DEFENSE_DAMAGE()
+	except:
+		pass
+	cs = enemyCities(pUnit.plot(), iPlayer)
+	for c in cs:
+		c.changeDefenseDamage(maxD - c.getDefenseDamage())
+	return "Worldbreaker: %d enemy unit(s) struck, %d city wall(s) broken." % (n, len(cs))
+
+def doDevotion(pUnit, d, st, target):
+	e = iid(DEVOTED)
+	n = 0
+	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
+		if not u.isHasPromotion(e) and u.canFight():
+			u.setHasPromotion(e, True)
+			n = n + 1
+	return "Devotion: %d unit(s) are now Devoted." % n
+
+def doShadow(pUnit, d, st, target):
+	return ""     # done in cast(): the unit is swapped for its shadowed twin
+
+SPELL_DO = {"devotion": doDevotion, "shadow": doShadow, "mending": doMending, "harvest": doHarvest, "sanctuary": doSanctuary, "starchild": doStarChild, "starfall": doStarfall,
+            "gate": doGate, "mindshare": doMindShare, "insight": doInsight, "dominate": doDominate, "shift": doShift, "ghost": doGhost,
+            "ancestors": doAncestors, "earthshake": doEarthShake, "flameball": doFlameball, "worldbreaker": doWorldbreaker}
+
+# ---------------------------------------------------------------- faith actions
+def faithAct(pUnit, a):
+	ok = False
+	for (aa, block) in faithActions(pUnit):
+		if aa == a and not block:
+			ok = True
+	if not ok:
+		return
+	name = typeName(pUnit)
+	f = faithOf(name)
+	pal = isPaladin(name)
+	d = udata(pUnit)
+	p = pUnit.plot()
+	iPlayer = pUnit.getOwner()
+	st = F().getState()
+	if a == 0:
+		F().setFeature(p, -1)
+		F().restoreAfterAshfall(st, p)
+		if not pal:
+			d['ash'] = d.get('ash', 0) + 1
+		text = "The Ashfall here is cleansed."
+	elif a == 1:
+		F().placeAshfall(st, p)
+		if not pal:
+			d['ash'] = d.get('ash', 0) + 1
+		text = "Ashfall settles on the land."
+	else:
+		c = p.getPlotCity()
+		rel = iid(FAITHS[f][1])
+		if not c.isHasReligion(rel):
+			c.setHasReligion(rel, True, True, False)
+		kind = "TEMPLE"
+		if a == 3:
+			kind = "MONASTERY"
+		c.setNumRealBuilding(iid("BUILDING_%s_%s" % (FAITHS[f][0], kind)), 1)
+		if a == 2:
+			d['temple'] = d.get('temple', 0) + 1
+		else:
+			d['mon'] = d.get('mon', 0) + 1
+		text = "%s raises a %s in %s." % (gc.getUnitInfo(pUnit.getUnitType()).getDescription(), kind.lower(), c.getName())
+	F().putState(st)
+	d['t'] = gc.getGame().getGameTurn()
+	if a == 3 and not pal and d.get('mon', 0) >= actLimit(iPlayer):
+		note(iPlayer, text, p.getX(), p.getY())
+		pUnit.kill(False, -1)
+		return
+	uput(pUnit, d)
+	pUnit.finishMoves()
+	note(iPlayer, text, p.getX(), p.getY())
+
+# ---------------------------------------------------------------- source promotions: the Ley Well check
+def unitPromoted(pUnit, iPromotion):
+	"A unit took a source promotion as a level-up: it needs a Ley Well of that source connected to its owner's capital."
+	try:
+		src = -1
+		for k in range(5):
+			if iPromotion == iid(SOURCE_PROMOS[k]):
+				src = k
+		if src < 0:
+			return
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		if not pPlayer.isHuman():
+			return    # the computer players are not checked (a refused pick could make them pick it again forever)
+		cap = pPlayer.getCapitalCity()
+		if cap is not None and not cap.isNone() and F().wellConnected(cap, src):
+			return
+		pUnit.setHasPromotion(iPromotion, False)
+		pUnit.setLevel(pUnit.getLevel() - 1)
+		note(pUnit.getOwner(), "The %s promotion needs a Ley Well on a %s connected to your capital. Pick another promotion, or connect a well first." % (SOURCE_NAMES[src], F().SOURCE_TYPES[src][0]))
+	except:
+		logError("unitPromoted")
+
+# ---------------------------------------------------------------- Ley Link markers (10.0)
+# A source promotion can only be picked while the unit has that source's Ley Link marker (XML PromotionPrereq). Casters carry the
+# marker while their owner's capital is connected to a Ley Well of that source. Worked out at the start of each player's turn
+# (5 connection checks); units are only touched when the set changed, plus each new caster when it is created.
+LINK_PROMOS = ("PROMOTION_LEYLINK_CELESTIAL", "PROMOTION_LEYLINK_LIFE", "PROMOTION_LEYLINK_MIND", "PROMOTION_LEYLINK_SPIRIT", "PROMOTION_LEYLINK_PRIMAL")
+_linkSet = {}       # player -> tuple of 5 flags (not saved: a loaded game works it out again on the first turn)
+
+def linkNow(iPlayer):
+	out = [0, 0, 0, 0, 0]
+	try:
+		cap = gc.getPlayer(iPlayer).getCapitalCity()
+		if cap is not None and not cap.isNone():
+			for k in range(5):
+				if F().wellConnected(cap, k):
+					out[k] = 1
+	except:
+		logError("linkNow")
+	return tuple(out)
+
+def isCaster(pUnit):
+	"Units that can learn a source promotion (and so carry Ley Link markers)."
+	rec = CASTERS.get(typeName(pUnit))
+	if rec is None:
+		return False
+	if rec[0] != 'list':
+		return True
+	for key in rec[1]:
+		if SPELLS[SPELL_INDEX[key]][2] >= 0:
+			return True
+	return False
+
+ATTUNE_PROMOS = ("PROMOTION_ATTUNE_CELESTIAL", "PROMOTION_ATTUNE_LIFE", "PROMOTION_ATTUNE_MIND", "PROMOTION_ATTUNE_SPIRIT", "PROMOTION_ATTUNE_PRIMAL")
+ALL_LINKS = (1, 1, 1, 1, 1)
+NO_LINKS = (0, 0, 0, 0, 0)
+
+def linkMask(pUnit):
+	"""10.4: which Ley Link markers a unit may carry: a Mage (Arcane) all five; a unit attuned to one source
+	(Aegis III to V, most Paladins) only that one; anything else none (e.g. the Wellspring Cleric, which starts with Mind)."""
+	rec = CASTERS.get(typeName(pUnit))
+	if rec is None:
+		return NO_LINKS
+	if rec[0] == 'mage':
+		return ALL_LINKS
+	out = [0, 0, 0, 0, 0]
+	for k in range(5):
+		e = iid(ATTUNE_PROMOS[k])
+		if e != -1 and pUnit.isHasPromotion(e):
+			out[k] = 1
+	return tuple(out)
+
+def maskLinks(links, mask):
+	return (links[0] and mask[0], links[1] and mask[1], links[2] and mask[2], links[3] and mask[3], links[4] and mask[4])
+
+def applyLinks(pUnit, links):
+	for k in range(5):
+		e = iid(LINK_PROMOS[k])
+		if e == -1:
+			continue
+		want = (links[k] == 1)
+		if pUnit.isHasPromotion(e) != want:
+			pUnit.setHasPromotion(e, want)
+
+def leyLinkTurn(iPlayer):
+	"Start of a player's turn: refresh the markers on that player's casters when the connected sources changed."
+	links = linkNow(iPlayer)
+	try:
+		if not gc.getPlayer(iPlayer).isHuman():
+			aiLearn(iPlayer, links)
+	except:
+		logError("aiLearn")
+	if _linkSet.get(iPlayer) == links:
+		return
+	_linkSet[iPlayer] = links
+	pPlayer = gc.getPlayer(iPlayer)
+	(u, it) = pPlayer.firstUnit(False)
+	while u:
+		if isCaster(u):
+			applyLinks(u, maskLinks(links, linkMask(u)))    # 10.4: also clears markers older versions gave that the unit can't use
+		(u, it) = pPlayer.nextUnit(it, False)
+
+def leyLinkUnit(pUnit):
+	"A unit was created: it gets the markers its owner holds now that it can use (10.4)."
+	if not isCaster(pUnit):
+		return
+	iPlayer = pUnit.getOwner()
+	links = _linkSet.get(iPlayer)
+	if links is None:
+		links = linkNow(iPlayer)
+		_linkSet[iPlayer] = links
+	applyLinks(pUnit, maskLinks(links, linkMask(pUnit)))
+
+# ---------------------------------------------------------------- built, lost, killed, gifted
+def unitBuilt(pCity, pUnit):
+	name = typeName(pUnit)
+	try:
+		e = iid(FORGE)
+		if e != -1 and pCity.getNumActiveBuilding(e) > 0 and pUnit.canFight():
+			pUnit.setHasPromotion(iid(STAR_WAND), True)     # 10.1: Artificer's Forge
+		elif CASTERS.get(name, ('',))[0] == 'mage':
+			pUnit.setHasPromotion(iid(STAR_WAND), True)     # 10.5: every Mage is trained with a Star Wand (not on upgrade)
+	except:
+		logError("star wand")
+	if isPaladin(name):
+		try:
+			e = iid(CITADEL)
+			if e != -1 and pCity.getNumActiveBuilding(e) > 0:
+				pUnit.changeExperience(CITADEL_XP, -1, False, False, False)    # 10.0: Citadel of Truth
+		except:
+			logError("citadel xp")
+	if isCleric(name) or isPaladin(name):
+		d = udata(pUnit)
+		d['home'] = (pCity.getX(), pCity.getY())
+		if isCleric(name):
+			try:
+				e = iid(PAGODA)
+				if e != -1 and pCity.getNumActiveBuilding(e) > 0:
+					d['devo'] = 1      # 10.1: Clerics trained in the Gilded Pagoda's city can cast Devotion
+			except:
+				logError("pagoda cleric")
+		uput(pUnit, d)
+	elif name == "UNIT_AOA_APPRENTICE":
+		try:
+			need = pUnit.experienceNeeded()
+		except:
+			need = 2
+		if pUnit.getExperience() < need:
+			pUnit.setExperience(need, -1)
+
+def spreadAttempt(pUnit, iReligion, bSuccess):
+	"""A Cleric spread its faith: the game uses it up, so put an identical Cleric back. Only a success uses one of its spreads.
+	10.1: with The Thousand Spires a Missionary's first successful spread puts it back too (its second uses it up)."""
+	name = typeName(pUnit)
+	if isMissionary(name):
+		if not bSuccess or actLimit(pUnit.getOwner()) < 2:
+			return
+		d = {}
+		if hasData(pUnit):
+			d = udata(pUnit)
+		if d.get('spent', 0) >= 1:
+			return
+		d['spent'] = d.get('spent', 0) + 1
+	elif not isCleric(name):
+		return
+	else:
+		d = udata(pUnit)
+		if d.get('spent', 0) >= actLimit(pUnit.getOwner()):
+			return      # 10.11: it had no spread left (the block was missed): the game uses it up, no copy comes back
+		if bSuccess:
+			d['spent'] = d.get('spent', 0) + 1
+	u = gc.getPlayer(pUnit.getOwner()).initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	for k in range(gc.getNumPromotionInfos()):
+		if pUnit.isHasPromotion(k) and not u.isHasPromotion(k):
+			u.setHasPromotion(k, True)
+	u.setLevel(pUnit.getLevel())
+	u.setExperience(pUnit.getExperience(), -1)
+	u.setDamage(pUnit.getDamage(), -1)
+	u.finishMoves()
+	uput(u, d)
+
+def cannotSpread(iOwner, iUnitID):
+	"Cleric that already spread its faith once (CvGameUtils.cannotSpreadReligion)."
+	try:
+		u = gc.getPlayer(iOwner).getUnit(iUnitID)
+		if u is None or u.isNone():
+			return False
+		if not isCleric(typeName(u)):
+			return False
+		return udata(u).get('spent', 0) >= actLimit(iOwner)
+	except:
+		return False
+
+def homeCity(pUnit, d):
+	h = d.get('home')
+	if h is None:
+		return None
+	p = CyMap().plot(h[0], h[1])
+	if p.isNone() or not p.isCity():
+		return None
+	c = p.getPlotCity()
+	if c.getOwner() != pUnit.getOwner():
+		return None
+	return c
+
+def unitKilled(pUnit, iAttacker):
+	"An Eternal Wheel Cleric leaves a Missionary in its home city, an Eternal Wheel Paladin leaves a Cleric."
+	name = typeName(pUnit)
+	if name not in ("UNIT_AOA_CLERIC_WHEEL", "UNIT_AOA_PALADIN_WHEEL"):
+		return
+	d = udata(pUnit)
+	c = homeCity(pUnit, d)
+	if c is None:
+		return
+	if name == "UNIT_AOA_CLERIC_WHEEL":
+		newUnit(pUnit.getOwner(), "UNIT_HINDU_MISSIONARY", c.getX(), c.getY())
+		note(pUnit.getOwner(), "The Wheel turns: a missionary of the Eternal Wheel rises in %s." % c.getName(), c.getX(), c.getY())
+	else:
+		u = newUnit(pUnit.getOwner(), "UNIT_AOA_CLERIC_WHEEL", c.getX(), c.getY())
+		uput(u, {'home': (c.getX(), c.getY())})
+		note(pUnit.getOwner(), "The Wheel turns: a Cleric of the Eternal Wheel rises in %s." % c.getName(), c.getX(), c.getY())
+
+def unitLost(pUnit):
+	"""A caster with spell data was upgraded: the game made a new unit and removed the old one, without its data.
+	Find the new unit (same owner, made this turn, same level and experience, one of the old unit's upgrades) and copy the data."""
+	if not hasData(pUnit) or isSwapping(pUnit):
+		return
+	try:
+		d = udata(pUnit)
+		old = gc.getUnitInfo(pUnit.getUnitType())
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		turn = gc.getGame().getGameTurn()
+		(u, it) = pPlayer.firstUnit(False)
+		while u:
+			if u.getID() != pUnit.getID() and u.getGameTurnCreated() == turn and not hasData(u) and u.getLevel() == pUnit.getLevel():
+				cls = gc.getUnitInfo(u.getUnitType()).getUnitClassType()
+				if old.getUpgradeUnitClass(cls) and u.getExperience() == pUnit.getExperience():
+					if isPaladin(typeName(u)):
+						# a Cleric that became a Paladin keeps its home and costs, not its Cleric charges
+						for k in ('spent', 'ash', 'mon'):
+							if k in d:
+								del d[k]
+					uput(u, d)
+					return
+			(u, it) = pPlayer.nextUnit(it, False)
+	except:
+		logError("spells unitLost")
+
+def unitGifted(pUnit, iGiver):
+	"A Harmonious Scroll Cleric given to another civ: that civ thinks better of the giver (+2, at most +4 from one civ)."
+	if typeName(pUnit) != "UNIT_AOA_CLERIC_SCROLL":
+		return
+	iTaker = pUnit.getOwner()
+	if iTaker == iGiver or iTaker < 0:
+		return
+	st = F().getState()
+	g = st.setdefault('scrollgift', {})
+	have = g.get((iTaker, iGiver), 0)
+	if have >= SCROLL_GIFT_MAX:
+		return
+	add = min(SCROLL_GIFT, SCROLL_GIFT_MAX - have)
+	gc.getPlayer(iTaker).AI_changeAttitudeExtra(iGiver, add)
+	g[(iTaker, iGiver)] = have + add
+	F().putState(st)
+	note(iGiver, "%s welcomes the Cleric of the Harmonious Scroll (+%d attitude toward you)." % (gc.getPlayer(iTaker).getCivilizationShortDescription(0), add))
+
+def combatWon(pWinner):
+	if typeName(pWinner) == "UNIT_AOA_PALADIN_SCROLL":
+		gc.getPlayer(pWinner.getOwner()).changeGold(SCROLL_KILL_CROWNS)
+
+# ---------------------------------------------------------------- start of a player's turn
+def playerTurn(st, iPlayer):
+	"Insight ends, Ancestor Spirits fade, Harmonious Scroll Paladins' upkeep is paid back, the computer casts. Only short lists are looked at."
+	turn = gc.getGame().getGameTurn()
+	pPlayer = gc.getPlayer(iPlayer)
+	ins = st.get('insight')
+	if ins:
+		b = iid(INSIGHT)
+		for key in list(ins.keys()):
+			if key[0] == iPlayer and ins[key] <= turn:
+				c = pPlayer.getCity(key[1])
+				if c is not None and not c.isNone() and b != -1:
+					c.setNumRealBuilding(b, 0)
+				del ins[key]
+	anc = st.get('anc')
+	if anc:
+		keep = []
+		tId = iid(ANCESTOR)
+		for (o, uid, until) in anc:
+			if o == iPlayer and until <= turn:
+				u = unitAlive(o, uid, tId)
+				if u is not None:
+					u.kill(False, -1)
+			else:
+				keep.append((o, uid, until))
+		st['anc'] = keep
+	try:
+		iCls = iid("UNITCLASS_AOA_PALADIN_SCROLL")
+		n = 0
+		if iCls != -1:
+			n = pPlayer.getUnitClassCount(iCls)
+		if n > 0:
+			cost = pPlayer.calculateUnitCost()
+			units = pPlayer.getNumUnits()
+			if cost > 0 and units > 0:
+				back = cost * n / units
+				if back < 1:
+					back = 1
+				if back > cost:
+					back = cost
+				pPlayer.changeGold(back)
+	except:
+		logError("scroll upkeep")
+	if not pPlayer.isHuman():
+		try:
+			aiCast(st, iPlayer)
+		except:
+			logError("aiCast")
+
+# ---------------------------------------------------------------- the computer's casting (simple: once per caster per turn)
+AI_ORDER = ["worldbreaker", "earthshake", "flameball", "starfall", "mending", "mindshare", "insight", "shift", "devotion"]
+
+def aiCast(st, iPlayer):
+	pPlayer = gc.getPlayer(iPlayer)
+	casters = []
+	wands = []
+	eWand = iid(STAR_WAND)
+	(u, it) = pPlayer.firstUnit(False)
+	while u:
+		if typeName(u) in CASTERS:
+			casters.append(u)
+		if eWand != -1 and u.isHasPromotion(eWand):
+			wands.append(u)
+		(u, it) = pPlayer.nextUnit(it, False)
+	for u in wands:
+		try:
+			if not wandBlock(u):
+				q = bestEnemyStack(u.plot(), iPlayer)
+				if q is not None:
+					useWand(u, q)
+		except:
+			logError("ai wand")
+	if st['mana'].get(iPlayer, 0) < TIER_COST[1]:
+		return
+	for u in casters:
+		spells = unitSpells(u)
+		if not spells:
+			continue
+		for key in AI_ORDER:
+			i = SPELL_INDEX[key]
+			if i not in spells:
+				continue
+			if key == "mindshare" and len(ownUnits(u.plot(), iPlayer)) < 4:
+				continue
+			if key == "devotion":
+				lack = 0
+				for v in ownUnits(u.plot(), iPlayer):
+					if not v.isHasPromotion(iid(DEVOTED)):
+						lack = lack + 1
+				if lack < 2:
+					continue
+			if key == "mending":
+				hurtN = 0
+				for v in ownUnits(u.plot(), iPlayer):
+					if v.getDamage() >= 20:
+						hurtN = hurtN + 1
+				if hurtN == 0:
+					continue
+			if key == "shift":
+				p = u.plot()
+				if not (p.isCity() or p.isHills() or p.getFeatureType() in (iid("FEATURE_FOREST"), iid("FEATURE_JUNGLE"))):
+					continue
+			if spellBlock(u, i):
+				continue
+			target = None
+			if key == "flameball":
+				target = bestEnemyStack(u.plot(), iPlayer)
+			# cast() reads the state with getState(), which hands back this same object once it is saved
+			F().putState(st)
+			if cast(u, i, target):
+				break
+		if st['mana'].get(iPlayer, 0) < TIER_COST[1]:
+			return

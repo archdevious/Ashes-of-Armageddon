@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 10.2 -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAGICAL</Tag>
+		<English>Magical</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAGICAL_SHORT</Tag>
+		<English>Mag</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MAGICAL_HELP</Tag>
+		<English>[ICON_BULLET]Mages and every Aegis start with +2 experience[NEWLINE][ICON_BULLET]+25% mana income</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ORCISH</Tag>
+		<English>Orcish</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ORCISH_SHORT</Tag>
+		<English>Orc</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ORCISH_HELP</Tag>
+		<English>[ICON_BULLET]Teeming Growth: a growing city keeps 25% of its food box[NEWLINE][ICON_BULLET]Spawning Pits: 25% chance that a growing city gets a free copy of the strongest melee unit it can train</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HUMAN</Tag>
+		<English>Human</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_HUMAN_SHORT</Tag>
+		<English>Hum</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ELVEN</Tag>
+		<English>Elven</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ELVEN_SHORT</Tag>
+		<English>Elf</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_ELVEN_HELP</Tag>
+		<English>[ICON_BULLET]Forest Kin: +1 [ICON_GOLD] on Forest and Jungle tiles around your cities[NEWLINE][ICON_BULLET]Few in Number: a growing city loses its leftover food (Granaries still keep their share)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DWARVEN</Tag>
+		<English>Dwarven</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DWARVEN_SHORT</Tag>
+		<English>Dwa</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DWARVEN_HELP</Tag>
+		<English>[ICON_BULLET]Stubborn: anarchy lasts 25% longer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MULTIRACIAL</Tag>
+		<English>Multiracial</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MULTIRACIAL_SHORT</Tag>
+		<English>Mul</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MULTIRACIAL_HELP</Tag>
+		<English>[ICON_BULLET]Many Peoples: +1 [ICON_HAPPY] in a city for each faith present there[NEWLINE][ICON_BULLET]Open Gates: +1 trade route in your capital[NEWLINE][ICON_BULLET]Strained Accord: +10% city upkeep</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_AOA_26</Tag>
+		<English>25. Races and Traits</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_AOA_26_PEDIA</Tag>
+		<English>Every leader has two personality traits, and every civilization a racial trait. Personality traits only help; racial traits carry one drawback each.[NEWLINE][NEWLINE][BOLD]PERSONALITY TRAITS[\BOLD][NEWLINE][NEWLINE][BOLD]Magical[\BOLD]: Mages and every Aegis start with +2 experience; Mage Guilds, Starwatch Towers (and the Lily Salon) and the Binding Circle are built twice as fast; +25% mana income.[NEWLINE][BOLD]Religious[\BOLD]: no anarchy; Temples and Monasteries of every faith built twice as fast; Clerics and Paladins start with +2 experience.[NEWLINE][BOLD]Radiant[\BOLD]: Holy Shrines and the Hallowed Bastion built twice as fast; Hallowpikes and Hallowmauls start with +2 experience; Ward of the Veil and Seal the Veil cost 25% less.[NEWLINE][BOLD]Malefic[\BOLD]: Blasphemous Altars and the Doomforge built twice as fast; Soulpikes and Soulmauls start with +2 experience; +2 mana for each enemy unit you kill.[NEWLINE][BOLD]Warlike[\BOLD]: Melee and Gunpowder units start with Combat I; Warhalls built twice as fast; +25% Warlord points.[NEWLINE][BOLD]Warded[\BOLD]: Archery and Gunpowder units start with Garrison I; Ramparts and Ashward Vaults built twice as fast; +25% Warlord points inside your borders.[NEWLINE][BOLD]Mercantile[\BOLD]: +1 [ICON_GOLD] on tiles already making 2 or more; Market Squares and Tidehavens built twice as fast; -25% civic upkeep.[NEWLINE][BOLD]Scholarly[\BOLD]: +1 [ICON_RESEARCH] in every city and +10% research; Lorehalls and Mage Colleges built twice as fast.[NEWLINE][BOLD]Builder[\BOLD]: +25% production of world and national wonders; Emberforges and Emberfurnaces built twice as fast.[NEWLINE][BOLD]Imperial[\BOLD]: Settlers and Workers (and Ash workers) +25% production; Grain Holds and Judgement Halls built twice as fast.[NEWLINE][BOLD]Inspiring[\BOLD]: units need 25% less experience to promote; Bardstages and Bloodsand Arenas built twice as fast; +1 [ICON_HAPPY] from Rune Pillars.[NEWLINE][BOLD]Bardic[\BOLD]: +2 Legacy in every city and +10% Legacy; Rune Pillars built twice as fast.[NEWLINE][NEWLINE][BOLD]RACIAL TRAITS[\BOLD][NEWLINE][NEWLINE][BOLD]Human[\BOLD] (Celestial Jade, Crane Peaks, Ember Maw, Eternal Flame, Galdanar, Iron Laurel, Olyndros, Ravenmoor, Sianyun)[NEWLINE][ICON_BULLET]Adaptable: +1 [ICON_HAPPY] in every city.[NEWLINE][ICON_BULLET]Ambitious: +25% Great Person birth rate.[NEWLINE][ICON_BULLET]Devout Folk: +25% production of Missionaries, Clerics and Paladins.[NEWLINE][ICON_BULLET]Short-Lived: units need 10% more experience for each promotion.[NEWLINE][NEWLINE][BOLD]Elven[\BOLD] (Ashkar, Naldora, Sandglass, Silver Lily, Starcount, Sylvalon, Verdant Spire)[NEWLINE][ICON_BULLET]Long Memory: +25% Legacy.[NEWLINE][ICON_BULLET]Forest Kin: +1 [ICON_GOLD] on Forest and Jungle tiles around your cities (added when a city is founded or taken and every 10 turns; lost at once when the trees are cut).[NEWLINE][ICON_BULLET]Keen Eyes: archery units start with Drill I.[NEWLINE][ICON_BULLET]Few in Number: a growing city loses its leftover food, but Granaries still keep their share.[NEWLINE][NEWLINE][BOLD]Dwarven[\BOLD] (Clay Crown, Hrimvald, Irengoth, Lion Crown, Sky Terraces, Tidewall)[NEWLINE][ICON_BULLET]Stoneworkers: Strongholds (and the Artificer's Forge) and Redoubts are built twice as fast.[NEWLINE][ICON_BULLET]Hardy Folk: +1 [ICON_HEALTHY] in every city.[NEWLINE][ICON_BULLET]Hill Wardens: melee units start with Hillstalker I.[NEWLINE][ICON_BULLET]Stubborn: anarchy lasts 25% longer (rounded, so a 2-turn anarchy becomes 3).[NEWLINE][NEWLINE][BOLD]Multiracial[\BOLD] (Eshmoril, Golden Caravans, Radiant Concordat, Saltmarch, Westwind Fleet)[NEWLINE][ICON_BULLET]Many Peoples: +1 [ICON_HAPPY] in a city for each faith present there.[NEWLINE][ICON_BULLET]Open Gates: +1 trade route in your capital (it moves with the Palace).[NEWLINE][ICON_BULLET]Shared Arcana: +25% production of Mages and every Aegis.[NEWLINE][ICON_BULLET]Strained Accord: your cities cost 10% more upkeep, paid in crowns at the start of your turn (counted in the gold per turn at the top of the screen).[NEWLINE][NEWLINE][BOLD]Orcish[\BOLD] (Emberthrone, Frostmarch, Grukhar, Thunderplain, Thunderspear)[NEWLINE][ICON_BULLET]Teeming Growth: a growing city keeps 25% of its food box.[NEWLINE][ICON_BULLET]Horde Upkeep: -25% civic upkeep.[NEWLINE][ICON_BULLET]Spawning Pits: when a city grows, a 25% chance of a free copy of the strongest melee unit it can train.[NEWLINE][ICON_BULLET]Unenlightened: -10% research.</English>
+	</TEXT>
+</Civ4GameText>

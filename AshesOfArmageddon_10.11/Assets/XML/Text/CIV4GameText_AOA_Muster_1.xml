@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 6.5: Sworn Muster, Lightforged Oath, Maul II/III, Ash Engineer -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_MUSTER</Tag>
+		<English>Sworn Muster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_MUSTER_PEDIA</Tag>
+		<English>Armies bound by oath and ley-craft stand in ranks no levy could hold. Requires Ley Binding and Democracy (Voice of the People).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_MUSTER_STRATEGY</Tag>
+		<English>Unlocks the Hallowmaul II and Soulmaul II (17 strength, 140 hammers) and the Ash Engineer. Each still needs a Holy Shrine or Blasphemous Altar in the city. Maul upgrades and Ash Speaker upgrades become available.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_MUSTER_QUOTE</Tag>
+		<English>"Every voice swore, and the line held."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SWORN_MUSTER_HELP</Tag>
+		<English>Unlocks the units: Hallowmaul II, Soulmaul II (17 strength, 140 hammers, +40% in cities, Soulmaul II gains 10 mana per win, Hallowmaul II lowers the Armageddon counter by 3 per win), Ash Engineer[NEWLINE]Hallowmauls, Soulmauls and Ash Speakers can upgrade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH</Tag>
+		<English>Lightforged Oath</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH_PEDIA</Tag>
+		<English>The oath, carried on threads of light, binds the muster as one. Requires Fiber Optics (Lightthreads) and Sworn Muster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH_STRATEGY</Tag>
+		<English>Unlocks the Hallowmaul III and Soulmaul III (27 strength, 200 hammers). Built to meet mechanized infantry and modern armor. Each still needs a Holy Shrine or Blasphemous Altar in the city.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH_QUOTE</Tag>
+		<English>"Forged in light, sworn in blood."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH_HELP</Tag>
+		<English>Unlocks the units: Hallowmaul III, Soulmaul III (27 strength, 200 hammers, +50% in cities, Soulmaul III gains 20 mana per win, Hallowmaul III lowers the Armageddon counter by 4 per win)[NEWLINE]Mauls II can upgrade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_2</Tag>
+		<English>Hallowmaul II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_2_PEDIA</Tag>
+		<English>The light-sworn line, drilled by oath into an unbroken wall.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_2_STRATEGY</Tag>
+		<English>A stronger holy defender. Every win pushes the darkness back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_2_HELP</Tag>
+		<English>[ICON_BULLET]A Hallowmaul or Hallowpike can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]Each win lowers the Armageddon counter by 3[NEWLINE][ICON_BULLET]Upgrades to the Hallowmaul III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_3</Tag>
+		<English>Hallowmaul III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_3_PEDIA</Tag>
+		<English>Lightforged and tireless, the last wall against steel and fire.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_3_STRATEGY</Tag>
+		<English>The last holy defender.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALLOWMAUL_3_HELP</Tag>
+		<English>[ICON_BULLET]A Hallowmaul II can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]Each win lowers the Armageddon counter by 4</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_2</Tag>
+		<English>Soulmaul II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_2_PEDIA</Tag>
+		<English>The dark-sworn host, bound to the ley by blood and ash.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_2_STRATEGY</Tag>
+		<English>A stronger city breaker that feeds your mana.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_2_HELP</Tag>
+		<English>[ICON_BULLET]A Soulmaul or Soulpike can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]+10 mana when it wins a fight[NEWLINE][ICON_BULLET]Upgrades to the Soulmaul III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_3</Tag>
+		<English>Soulmaul III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_3_PEDIA</Tag>
+		<English>Shadow poured into armor, hungry for the ley.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_3_STRATEGY</Tag>
+		<English>The last dark city breaker.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOULMAUL_3_HELP</Tag>
+		<English>[ICON_BULLET]A Soulmaul II can be upgraded to it anywhere in your territory[NEWLINE][ICON_BULLET]+20 mana when it wins a fight</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASH_ENGINEER</Tag>
+		<English>Ash Engineer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASH_ENGINEER_PEDIA</Tag>
+		<English>An ash-speaker trained to the road and the ley-line, building as well as cleansing.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASH_ENGINEER_STRATEGY</Tag>
+		<English>The last of the Ash workers, and a road builder as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASH_ENGINEER_HELP</Tag>
+		<English>[ICON_BULLET]Scrubs Ashfall, builds Ley Wells, paths and ironroads</English>
+	</TEXT>
+</Civ4GameText>

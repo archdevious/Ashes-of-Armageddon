@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 4.0: Ley Binding, the Aegis, the Binding Circle and The Standing Oath -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_BINDING</Tag>
+		<English>Ley Binding</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_BINDING_PEDIA</Tag>
+		<English>Smiths who have sworn their steel learn that the Ley Wells can answer them, and that a shield forged beside a well carries the well's mark. The binding of steel to source is the work of a lifetime, and the soldiers it makes are called Aegis.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_BINDING_STRATEGY</Tag>
+		<English>Ley Binding unlocks the Aegis, a 10-strength line soldier (100 hammers) that needs a connected Ley Well of any kind. From War Doctrine on, the Aegis splits into five kinds (Life, Celestial, Mind, Spirit, Primal), each needing a connected Ley Well of its own kind; Aegis III and later can learn their own source's spells. All Aegis move 2 while you own a Ley Well on all five kinds of source (Ley Mastery). It also unlocks the Binding Circle and the wonder The Standing Oath.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_BINDING_HELP</Tag>
+		<English>Unlocks the Aegis (10 strength, 100 hammers; needs a connected Ley Well of any kind)[NEWLINE]All Aegis move 2 while you own a Ley Well on all five kinds of source (Ley Mastery)[NEWLINE]Unlocks the Binding Circle (new Aegis built there start with +2 experience)[NEWLINE]Unlocks the wonder The Standing Oath</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_BINDING_QUOTE</Tag>
+		<English>"Steel remembers the hand that swore it. Bind it to the well, and it remembers the well as well."  - Smiths' Oath, the second verse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS</Tag>
+		<English>Aegis</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PEDIA</Tag>
+		<English>The first Aegis: a 10-strength line soldier in white steel. It needs a Ley Well of any kind connected to the city. When it is upgraded you choose which of the five kinds of Aegis II it becomes (each needs a connected Ley Well of its own kind).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_STRATEGY</Tag>
+		<English>Your first Aegis. Choose its kind when you upgrade it, based on the Ley Wells you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_HELP</Tag>
+		<English>[ICON_BULLET]Needs a connected Ley Well (any kind)[NEWLINE][ICON_BULLET]Upgrades to the Aegis II of the kind you choose[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE</Tag>
+		<English>Life Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_PEDIA</Tag>
+		<English>Life Aegis II is a 12-strength line soldier (120 hammers, War Doctrine). It starts with Mender I (heals 10% more on the same tile) and needs a Ley Well on a Life Fountain connected to the city, to be built or upgraded to. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_STRATEGY</Tag>
+		<English>A Life line soldier that heals faster. Train it in a Binding Circle city after the Art of War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Life Fountain connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Upgrades to Life Aegis III[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL</Tag>
+		<English>Celestial Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_PEDIA</Tag>
+		<English>Celestial Aegis II is a 12-strength line soldier (120 hammers, War Doctrine). It starts with Watchful (+1 vision) and needs a Ley Well on a Celestial Nexus connected to the city, to be built or upgraded to. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_STRATEGY</Tag>
+		<English>A Celestial line soldier that sees farther. Train it in a Binding Circle city after the Art of War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Celestial Nexus connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Upgrades to Celestial Aegis III[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND</Tag>
+		<English>Mind Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_PEDIA</Tag>
+		<English>Mind Aegis II is a 12-strength line soldier (120 hammers, War Doctrine). It starts with Discipline I (+1 first-strike chance) and needs a Ley Well on a Mind Mirror connected to the city, to be built or upgraded to. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_STRATEGY</Tag>
+		<English>A Mind line soldier that strikes first. Train it in a Binding Circle city after the Art of War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Mind Mirror connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Upgrades to Mind Aegis III[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT</Tag>
+		<English>Spirit Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_PEDIA</Tag>
+		<English>Spirit Aegis II is a 12-strength line soldier (120 hammers, War Doctrine). It starts with Ironmarch (heals even after moving or fighting) and needs a Ley Well on a Spirit Gate connected to the city, to be built or upgraded to. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_STRATEGY</Tag>
+		<English>A Spirit line soldier that heals on the march. Train it in a Binding Circle city after the Art of War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Spirit Gate connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Upgrades to Spirit Aegis III[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL</Tag>
+		<English>Primal Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_PEDIA</Tag>
+		<English>Primal Aegis II is a 12-strength line soldier (120 hammers, War Doctrine). It starts with Woodwalker I (+20% defense in forest and jungle) and needs a Ley Well on a Primal Convergence connected to the city, to be built or upgraded to. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_STRATEGY</Tag>
+		<English>A Primal line soldier that holds forests and jungles. Train it in a Binding Circle city after the Art of War.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Primal Convergence connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Upgrades to Primal Aegis III[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BINDING_CIRCLE</Tag>
+		<English>Binding Circle</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BINDING_CIRCLE_PEDIA</Tag>
+		<English>A ring of standing stones raised where the wells run strong. Its keepers draw on every Ley Well within reach, and the smiths of the city work harder for it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BINDING_CIRCLE_STRATEGY</Tag>
+		<English>Build it where several Ley Wells fall in the city's radius, and train your Aegis there. Two cities that share a well both get the bonus.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BINDING_CIRCLE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana and +2 [ICON_PRODUCTION] for each of your Ley Wells in this city's radius[NEWLINE][ICON_BULLET]Aegis built here start with +2 experience, and gain +20% strength once you know the Art of War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STANDING_OATH</Tag>
+		<English>The Standing Oath</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STANDING_OATH_PEDIA</Tag>
+		<English>A figure on a tall pedestal, hand raised, sworn to remember every vow made in its shadow. Priests who pass beneath it find the old words come easier, and the debts of earlier rites are forgiven.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STANDING_OATH_STRATEGY</Tag>
+		<English>Wait until your rituals have grown expensive, but not so long that a rival builds it first.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STANDING_OATH_HELP</Tag>
+		<English>[ICON_BULLET]+4 mana per turn (2 more than other wonders)[NEWLINE][ICON_BULLET]Rituals can be cast every 3 turns instead of 5[NEWLINE][ICON_BULLET]When built: every ritual's mana cost goes back to its starting price</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEY_MASTERY</Tag>
+		<English>Ley Mastery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_LEY_BINDER</Tag>
+		<English>Ley Binder</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_LEY_BINDER_STRATEGY</Tag>
+		<English>Given free by a Binding Circle for each Ley Well in range. Each produces 2 hammers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_2</Tag>
+		<English>Aegis II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_2_PEDIA</Tag>
+		<English>A line soldier in steel that has been sworn, bound and tempered again. The old Aegis falls back before him, but even he can only be raised where a well is near.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_2_STRATEGY</Tag>
+		<English>Aegis II is a 12-strength line soldier (120 hammers). Like every Aegis, it needs a Ley Well (any kind) connected to the city by the trade network. It replaces the plain Aegis at War Doctrine, and Fascism brings the next one. Built in a Binding Circle city after the Art of War, he gains +20% strength for good. After Common Hearth, each new Aegis takes a free promotion for every kind of source its city is connected to. Moves 2 with a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_2_HELP</Tag>
+		<English>12 strength. Needs a connected Ley Well (any kind). Replaces the Aegis, and cannot be built once you know Fascism. Built in a Binding Circle city after the Art of War: +20% strength. Upgrades to Aegis III or later. Moves 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_3</Tag>
+		<English>Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_3_PEDIA</Tag>
+		<English>The third working of the binding. Its smiths no longer ask the wells for a promotion, but for their weight, and what they are given is carried into the steel for good.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_3_STRATEGY</Tag>
+		<English>Aegis III is a 12-strength line soldier (120 hammers) that needs a connected Ley Well (any kind). When it is built, the game counts the intact Ley Wells you own: +4% strength for each one, up to 25 wells (+100%, 24 strength). The bonus is fixed when it is built and never changes, and an upgraded Aegis is not counted again. Replaces Aegis II at Fascism. Built in a Binding Circle city after the Art of War: another +20%.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_3_HELP</Tag>
+		<English>12 strength, plus 4% for each intact Ley Well you own when it is built (up to 25). Needs a connected Ley Well (any kind). Replaces Aegis II, and cannot be built once you know Mass Media. Built in a Binding Circle city after the Art of War: +20% strength. Upgrades to Aegis IV or later.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_4</Tag>
+		<English>Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_4_PEDIA</Tag>
+		<English>A tall soldier in dark, bright-edged steel, who fights as if every well in the realm were looking over his shoulder. What he wins, the wells receive.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_4_STRATEGY</Tag>
+		<English>Aegis IV is a 14-strength line soldier (140 hammers) that needs a connected Ley Well (any kind). Each fight he wins gives you +15 mana. When he is built the game counts the intact Ley Wells you own: +4% strength for each one, up to 25 wells (+100%, 28 strength), fixed for good. Replaces Aegis III at Mass Media. Built in a Binding Circle city after the Art of War: another +20%.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_4_HELP</Tag>
+		<English>14 strength, plus 4% for each intact Ley Well you own when it is built (up to 25). +15 mana for each fight it wins. Needs a connected Ley Well (any kind). Replaces Aegis III, and cannot be built once you know Ecology. Built in a Binding Circle city after the Art of War: +20% strength. Upgrades to Aegis V.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_5</Tag>
+		<English>Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_5_PEDIA</Tag>
+		<English>The last working: a soldier whose shield hums faintly and turns the flying things of the new age from the ground he stands on. The wells are neither light nor dark, and neither is he.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_5_STRATEGY</Tag>
+		<English>Aegis V is a 16-strength line soldier (160 hammers) that needs a connected Ley Well (any kind). When he is built the game counts the intact Ley Wells you own: +4% strength for each one, up to 25 wells (+100%, 32 strength), fixed for good. He has a 40% chance to intercept enemy air missions within 1 tile, and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: another +20%.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_5_HELP</Tag>
+		<English>16 strength, plus 4% for each intact Ley Well you own when it is built (up to 25). 40% chance to intercept air missions within 1 tile. +75% vs helicopters. Needs a connected Ley Well (any kind). Built in a Binding Circle city after the Art of War: +20% strength.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LINK</Tag>
+		<English>Aegis (Unavailable)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LINK_PEDIA</Tag>
+		<English>A placeholder that keeps the source Aegis buildable until Common Hearth. It can never be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LINK_STRATEGY</Tag>
+		<English>This unit cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LINK_HELP</Tag>
+		<English>Cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_1</Tag>
+		<English>Mana Bound (+4%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_2</Tag>
+		<English>Mana Bound (+8%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_3</Tag>
+		<English>Mana Bound (+16%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_4</Tag>
+		<English>Mana Bound (+32%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_5</Tag>
+		<English>Mana Bound (+64%)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CIRCLE_BOUND</Tag>
+		<English>Circle Bound</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MILITARY_TRADITION_AEGIS_HELP</Tag>
+		<English>Unlocks the five kinds of Aegis II: Life, Celestial, Mind, Spirit and Primal (12 strength, 120 hammers). Each needs a connected Ley Well of its own kind and starts with its kind's promotion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MILITARY_SCIENCE_AEGIS_HELP</Tag>
+		<English>Aegis built in a Binding Circle city from now on get +20% strength</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FASCISM_AEGIS_HELP</Tag>
+		<English>Unlocks Aegis III of each kind (12 strength, 120 hammers), which can learn their own source's promotion and cast its tier 1 spell[NEWLINE]Aegis III, IV and V built from now on get +4% strength for each intact Ley Well you own (up to +100%), fixed when built</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_UTOPIA_AEGIS_HELP</Tag>
+		<English>Every Aegis built from now on gets a free promotion for each kind of source its city is connected to</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MASS_MEDIA_AEGIS_HELP</Tag>
+		<English>Unlocks Aegis IV of each kind (14 strength, 140 hammers): +15 mana for each fight it wins, spells of tiers 1 and 2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ECOLOGY_AEGIS_HELP</Tag>
+		<English>Unlocks Aegis V of each kind (16 strength, 160 hammers): spells of tiers 1 to 3, 40% chance to intercept air missions within 1 tile, +75% against helicopters</English>
+	</TEXT>
+</Civ4GameText>

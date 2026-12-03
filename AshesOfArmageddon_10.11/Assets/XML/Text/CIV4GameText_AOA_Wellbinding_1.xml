@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 10.5 -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WELLBINDING</Tag>
+		<English>Wellbinding</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WELLBINDING_PEDIA</Tag>
+		<English>Arcane Lore taught the mystics that mana pools where the land is thin. Wellbinding teaches them to hold it there: a ring of carved stone over a mana source, sealed with runes, keeps the power from bleeding back into the earth. From these first Ley Wells grew the Mage Guilds, halls where the young are taught to draw on a bound source and turn it into spells.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WELLBINDING_STRATEGY</Tag>
+		<English>The door to magic. Build Ley Wells on your mana sources, then a Mage Guild to train Mages.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_WELLBINDING_QUOTE</Tag>
+		<English>"Mana is a river with no banks. Give it a well, and it will wait for you."  - First lesson of the Mage Guilds</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MAGE_GUILD</Tag>
+		<English>Mage Guild</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MAGE_GUILD_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn[NEWLINE][ICON_BULLET]Mages (Apprentice, Adept) can only be trained in a city with a Mage Guild; the Archmage also needs a Mage College</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MAGE_GUILD_STRATEGY</Tag>
+		<English>Build it in one or two cities and train all your Mages there.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MAGE_GUILD_PEDIA</Tag>
+		<English>Where a Lorehall keeps knowledge, a Mage Guild keeps power. Apprentices sleep in narrow cells around a courtyard where the masters test them on the city's bound mana, and none leaves without a Star Wand, a sliver of starlit glass that holds one spell's worth of fire. Few cities can afford to raise one, so a realm's Mages tend to come from the same few halls.</English>
+	</TEXT>
+</Civ4GameText>

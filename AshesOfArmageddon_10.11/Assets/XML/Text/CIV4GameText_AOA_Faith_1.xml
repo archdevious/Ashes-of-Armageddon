@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 9.1: the reworked faiths -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ASHBORN</Tag>
+		<English>Ashborn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_JEWISH_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] if the city has an Emberforge</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_CHRISTIAN_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] while the Armageddon counter is under 20</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_CHRISTIAN_SHRINE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Each Holy Shrine you own gives +1 mana and +2 [ICON_GOLD][NEWLINE][ICON_BULLET]When built: Armageddon counter -10</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] for every 100 on the Armageddon counter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_MONASTERY_HELP</Tag>
+		<English>[ICON_BULLET]Units built here get Ashborn (+25% strength in Ashfall, attacking and defending)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_CATHEDRAL_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn[NEWLINE][ICON_BULLET]+2 [ICON_PRODUCTION] for each unhappy citizen (counted every 5 turns)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_SHRINE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]+10 [ICON_GOLD] for each enemy unit your units kill[NEWLINE][ICON_BULLET]When built: Armageddon counter +10</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_BUDDHIST_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] for each mana source inside the city's borders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_BUDDHIST_MONASTERY_HELP</Tag>
+		<English>[ICON_BULLET]Every Aegis built here starts with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_BUDDHIST_SHRINE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Aegis III to V built here count 5 extra Ley Wells (+20% strength, still at most +100%)[NEWLINE][ICON_BULLET]When built: a mana source of a random kind appears near the city</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_HINDU_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] for every 4 citizens</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_HINDU_SHRINE_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]The Rekindling ritual costs you 25% less[NEWLINE][ICON_BULLET]While the Eternal Wheel is your State religion, fighting units trained here (not heroes) get the Mark of the Wheel: the first time one is killed in battle, it returns here, whole, without the mark</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_CONFUCIAN_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] if the city has a Judgement Hall</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_TAOIST_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] for each Fishing Skiff, Whale Skiff or Tide Rig in the city's area</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WHEEL_MARK</Tag>
+		<English>Mark of the Wheel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WHEEL_MARK_HELP</Tag>
+		<English>[ICON_BULLET]Killed in battle, this unit returns once in the Hall of Heroes city, whole, with its experience and promotions (without this mark)</English>
+	</TEXT>
+</Civ4GameText>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 9.2: the Devotion civics -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS</Tag>
+		<English>Old Ways</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_PEDIA</Tag>
+		<English>The faith of your fathers, kept without ceremony. Old Ways has no effect and costs little, and you can always return to it. Every realm begins here. A faith's own civic opens once its founding technology is known and that faith is your State religion.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_STRATEGY</Tag>
+		<English>Old Ways is where every realm begins. When a faith becomes your State religion, take its own civic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN</Tag>
+		<English>Vigil of Dawn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_PEDIA</Tag>
+		<English>The civic of Dawnlight Communion, open only while it is your State religion. Each Holy Shrine gives +1 [ICON_HAPPY] in its city. Every city has +1 [ICON_HAPPY] while the Armageddon counter is under 20. The Armageddon counter rises 25% slower.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_STRATEGY</Tag>
+		<English>The Vigil keeps the lamps lit and the dark at bay. It buys you time, and the happiness fades once the counter reaches 20.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS</Tag>
+		<English>Rule of Cinders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_PEDIA</Tag>
+		<English>The civic of the Cult of the Hollow Sun, open only while it is your State religion. You can hurry production by sacrificing population. Each Blasphemous Altar gives +1 [ICON_HAPPY] in its city. The Armageddon counter rises 25% faster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_STRATEGY</Tag>
+		<English>The Rule of Cinders spends people and time freely. The faster the counter climbs, the sooner the Hellspawn come.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD</Tag>
+		<English>Ley Concord</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_PEDIA</Tag>
+		<English>The civic of the Keepers of the Wellspring, open only while it is your State religion. Each Ley Well gives +4 mana, for 10 in all, and +5 [ICON_GOLD] a turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_STRATEGY</Tag>
+		<English>The Concord pays best to a realm with many Ley Wells, and its upkeep is high.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES</Tag>
+		<English>Cycle of Ages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_PEDIA</Tag>
+		<English>The civic of the Eternal Wheel, open only while it is your State religion. Every city gets +10% culture (Legacy), +10% Great Person births and +1 [ICON_HEALTHY].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_STRATEGY</Tag>
+		<English>The Cycle turns slowly but brings great minds back again and again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL</Tag>
+		<English>Oath of the Anvil</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_PEDIA</Tag>
+		<English>The civic of the Flamebound Covenant, open only while it is your State religion. Mines and Quarries give +1 [ICON_PRODUCTION].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_STRATEGY</Tag>
+		<English>The Oath rewards a realm with many Mines and Quarries.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY</Tag>
+		<English>Edict of Harmony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_PEDIA</Tag>
+		<English>The civic of the Order of the Harmonious Scroll, open only while it is your State religion. City maintenance is 25% lower (both the distance and the number-of-cities costs). Every other civilization's attitude toward you is +2 while this civic is active.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_STRATEGY</Tag>
+		<English>The Edict makes a wide realm cheaper to hold, and it costs little to keep.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES</Tag>
+		<English>Covenant of Tides</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_PEDIA</Tag>
+		<English>The civic of the Way of the Hidden Current, open only while it is your State religion. Every city has +1 trade route. Each Tidehaven gives +1 [ICON_HAPPY] in its city.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_STRATEGY</Tag>
+		<English>The Covenant favors coasts and rivers where trade flows freely.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_THEOCRACY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs Dawnlight Communion as your State religion[NEWLINE][ICON_BULLET]+1 [ICON_HAPPY] in every city while the Armageddon counter is under 20[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% slower</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Cult of the Hollow Sun as your State religion[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% faster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Keepers of the Wellspring as your State religion[NEWLINE][ICON_BULLET]Each Ley Well gives +4 mana (10 in all) and +5 [ICON_GOLD] a turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Eternal Wheel as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Flamebound Covenant as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Order of the Harmonious Scroll as your State religion[NEWLINE][ICON_BULLET]Every other civilization's attitude toward you +2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACIFISM_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Way of the Hidden Current as your State religion</English>
+	</TEXT>
+</Civ4GameText>

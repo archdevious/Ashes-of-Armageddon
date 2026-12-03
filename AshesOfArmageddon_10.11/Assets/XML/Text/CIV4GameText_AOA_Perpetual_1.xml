@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 6.7: the repeating techs of the last column -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FUTURE_TECH_AOA_HELP</Tag>
+		<English>+1 happiness and +1 health in all your cities[NEWLINE]Can only be researched once[NEWLINE]Unlocks Perpetual Harmony and Perpetual Vitality</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_HARMONY</Tag>
+		<English>Perpetual Harmony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_HARMONY_PEDIA</Tag>
+		<English>Peace kept as a craft, practiced until it needs no guard.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_HARMONY_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Perpetual Harmony[COLOR_REVERT] gives +1 happiness in all your cities every time you research it. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Future Tech.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_HARMONY_HELP</Tag>
+		<English>+1 happiness in all cities per level[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_VITALITY</Tag>
+		<English>Perpetual Vitality</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_VITALITY_PEDIA</Tag>
+		<English>The body mended faster than it is worn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_VITALITY_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Perpetual Vitality[COLOR_REVERT] gives +1 health in all your cities every time you research it. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Future Tech.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_VITALITY_HELP</Tag>
+		<English>+1 health in all cities per level[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION</Tag>
+		<English>Perpetual Legion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_PEDIA</Tag>
+		<English>An army that is fed, paid and seasoned without end.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Perpetual Legion[COLOR_REVERT] makes every new unit start with +2 experience and pays the upkeep of 3 more of your units, for every level. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Stealth.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_HELP</Tag>
+		<English>New units start with +2 experience per level[NEWLINE]The upkeep of 3 more units is paid per level[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_INDUSTRY</Tag>
+		<English>Perpetual Industry</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_INDUSTRY_PEDIA</Tag>
+		<English>Every forge and study lit a little brighter, every year.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_INDUSTRY_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Perpetual Industry[COLOR_REVERT] gives every city +2 hammers each turn and your research +5 beakers per city each turn, for every level. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Starfire Binding.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_INDUSTRY_HELP</Tag>
+		<English>+2 hammers and +5 beakers per city per turn, per level[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_COMMERCE</Tag>
+		<English>Perpetual Commerce</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_COMMERCE_PEDIA</Tag>
+		<English>The servants never tire, and the counting-houses never close.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_COMMERCE_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Perpetual Commerce[COLOR_REVERT] gives every city +3 crowns each turn, for every level. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Golem Servants.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_COMMERCE_HELP</Tag>
+		<English>+3 crowns per city per turn, per level[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_LEGACY</Tag>
+		<English>Ley Legacy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_LEGACY_PEDIA</Tag>
+		<English>What the oath bound is passed on, and the line grows deeper with each age.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_LEGACY_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Ley Legacy[COLOR_REVERT] adds +1 mana to the base of every city and +1 culture to every city each turn, for every level. The culture helps your borders grow. Each level also improves your throne room, or once it is complete brings pilgrims and 500 crowns. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Lightforged Oath.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_LEGACY_HELP</Tag>
+		<English>+1 mana and +1 culture per city per turn, per level[NEWLINE]Each level improves your throne room (or brings pilgrims and 500 crowns once it is complete)[NEWLINE]Can be researched again and again; each level costs 2000 more than the one before, and the effects stack.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_HARMONY_QUOTE</Tag>
+		<English>"Quiet is not the absence of war. It is what is built after."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_VITALITY_QUOTE</Tag>
+		<English>"Heal the hand, and the hand will heal the rest."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_QUOTE</Tag>
+		<English>"Count them again. There are always more."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_INDUSTRY_QUOTE</Tag>
+		<English>"Another day, another hour of light at the forge."</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PERPETUAL_COMMERCE_QUOTE</Tag>
+		<English>"What is one crown, set against ten thousand days?"</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LEY_LEGACY_QUOTE</Tag>
+		<English>"The line does not end. It only learns to wait."</English>
+	</TEXT>
+</Civ4GameText>

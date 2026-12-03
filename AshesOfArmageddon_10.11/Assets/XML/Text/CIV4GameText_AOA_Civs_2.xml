@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 10.1 -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_JAPAN_PEDIA</Tag>
+		<English>For centuries, the monastic orders of Sianyun kept to their own mountains. Each order guarded its own path to Enlightenment, and each believed its path was the only true one. They had little to do with one another, and less with the world below.[NEWLINE][NEWLINE]Then came the day the Elders vanished. In the same hour that the Veil began to fail, the Hellspawn poured through and fell upon the monasteries, as if they had been waiting for that very moment. The orders learned at once that no wall could hold alone. They united to survive, and in fighting side by side they found something they had never expected: each order held a piece of the truth that the others lacked. When the invasion was finally broken, they chose to stay together, teaching and learning from one another. Now the Sianyun Monks leave their monasteries to seek the hidden truths of the wider world, truths that may hold the key to the transcendence of the Spirit, and perhaps to why the Hellspawn struck them first.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SPAIN_PEDIA</Tag>
+		<English>The Elves of Naldora are unlike their forest kin. Where other elves sing to the trees, the Naldorans sing to the anvil. They love to create, to smith and to forge, and they work the light of the stars into everything they make: blades that never dull, lanterns that never dim, crowns that hum with quiet power. Their cities sprawl across the hills in pale, elegant stone, graceful in their way, yet built to last rather than to blend into the wild.[NEWLINE][NEWLINE]When the Elders vanished, Naldora saw the world's greatest works left unfinished. The Elders had raised the Veil and bound the mana sources, and now no one remained who could tend them. The Naldoran artificers resolved that they would be the ones to finish what the Elders began. They turned their forges toward the Celestial Nexus, determined to craft artifacts powerful enough to mend a breaking world. They believe that through their creations they can transform the land into a realm of eternal wonders, though some whisper that the greatest artifact they truly seek is one with the power to reshape the world entirely.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ASOKA_PEDIA</Tag>
+		<English>No one knows who leads the Eshmoril Coven. Its ruler is known only as the Veiled One, and the true face behind the veil is a secret kept even from the Coven's highest ranks. Orders arrive sealed and unsigned, and they are obeyed.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JAPAN_SAMURAI_PEDIA</Tag>
+		<English>Shaolin Monks are the fighting arm of the Sianyun orders: warriors who train body and spirit as one, and who learned on the day the Elders vanished that a monastery must be able to defend itself.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INDIAN_FAST_WORKER_PEDIA</Tag>
+		<English>Naldoran Craftsmen shape stone and timber as carefully as their smiths shape steel, and they work far faster than common laborers.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPANISH_CONQUISTADOR_PEDIA</Tag>
+		<English>The Shadow Riders carry the Coven's will where its agents cannot walk openly. Wrapped in shadow, a Rider passes unseen by all but the sharpest scouts, and it is seen only when it chooses to strike.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SHADOW_RIDER_SHADOWED</Tag>
+		<English>Shadow Rider (in shadow)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INVISIBLE_SHADOW</Tag>
+		<English>Shadow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANGKOR_WAT_AOA_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Your and your team's Missionaries, Clerics and Paladins can use each limited faith action one more time (spread the faith, cleanse or spread Ashfall, raise a temple or a Flamebound Monastery)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SHWEDAGON_PAYA_AOA_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]+2 Legacy from every faith temple, monastery, great temple and shrine in your cities[NEWLINE][ICON_BULLET]Clerics trained in this city can cast Devotion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SPANISH_CITADEL_HELP</Tag>
+		<English>[ICON_BULLET]Combat units trained here get a Star Wand: one use, the strongest enemy unit on an adjacent tile loses 15% of its health</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEVOTED</Tag>
+		<English>Devoted</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEVOTED_HELP</Tag>
+		<English>[ICON_BULLET]Given by the Devotion spell, once per unit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STAR_WAND</Tag>
+		<English>Star Wand</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STAR_WAND_HELP</Tag>
+		<English>[ICON_BULLET]One use: the strongest enemy unit on an adjacent tile loses 15% of its health (can kill). Counts as the unit's attack; the wand is then gone (an Archmage's never burns out)[NEWLINE][ICON_BULLET]Every Mage is trained with one; so is every fighting unit trained in a city with the Artificer's Forge</English>
+	</TEXT>
+</Civ4GameText>

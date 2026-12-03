@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 8.15: the Emberfall buildings -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ELDER_ARTIFACT</Tag>
+		<English>Elder Artifact</English>
+		<French>Elder Artifact</French>
+		<German>Elder Artifact</German>
+		<Italian>Elder Artifact</Italian>
+		<Spanish>Elder Artifact</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ELDER_ARTIFACT_PEDIA</Tag>
+		<English>[TAB]The Elders left little behind, but they did not leave nothing. In the cold halls where their council once sat, relics were kept: stones that hummed, tablets nobody could read, a lamp that burned without oil. Whoever keeps one learns to ask better questions, and the old games of the firelight, Emberfall among them, give up another secret to those who keep the relic well.</English>
+		<French>[TAB]The Elders left little behind, but they did not leave nothing. In the cold halls where their council once sat, relics were kept: stones that hummed, tablets nobody could read, a lamp that burned without oil. Whoever keeps one learns to ask better questions, and the old games of the firelight, Emberfall among them, give up another secret to those who keep the relic well.</French>
+		<German>[TAB]The Elders left little behind, but they did not leave nothing. In the cold halls where their council once sat, relics were kept: stones that hummed, tablets nobody could read, a lamp that burned without oil. Whoever keeps one learns to ask better questions, and the old games of the firelight, Emberfall among them, give up another secret to those who keep the relic well.</German>
+		<Italian>[TAB]The Elders left little behind, but they did not leave nothing. In the cold halls where their council once sat, relics were kept: stones that hummed, tablets nobody could read, a lamp that burned without oil. Whoever keeps one learns to ask better questions, and the old games of the firelight, Emberfall among them, give up another secret to those who keep the relic well.</Italian>
+		<Spanish>[TAB]The Elders left little behind, but they did not leave nothing. In the cold halls where their council once sat, relics were kept: stones that hummed, tablets nobody could read, a lamp that burned without oil. Whoever keeps one learns to ask better questions, and the old games of the firelight, Emberfall among them, give up another secret to those who keep the relic well.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ELDER_ARTIFACT_STRATEGY</Tag>
+		<English>Cheap, and worth building for the Emberfall upgrade alone.</English>
+		<French>[COLOR_BUILDING_TEXT]Elder Artifacts[COLOR_REVERT] add a little research to a city. Each one you build upgrades one of your Emberfall cards.</French>
+		<German>[COLOR_BUILDING_TEXT]Elder Artifacts[COLOR_REVERT] add a little research to a city. Each one you build upgrades one of your Emberfall cards.</German>
+		<Italian>[COLOR_BUILDING_TEXT]Elder Artifacts[COLOR_REVERT] add a little research to a city. Each one you build upgrades one of your Emberfall cards.</Italian>
+		<Spanish>[COLOR_BUILDING_TEXT]Elder Artifacts[COLOR_REVERT] add a little research to a city. Each one you build upgrades one of your Emberfall cards.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ELDER_ARTIFACT_HELP</Tag>
+		<English>[ICON_BULLET]When built: one of your Emberfall cards is upgraded</English>
+		<French>Grants one Emberfall card upgrade when built.</French>
+		<German>Grants one Emberfall card upgrade when built.</German>
+		<Italian>Grants one Emberfall card upgrade when built.</Italian>
+		<Spanish>Grants one Emberfall card upgrade when built.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MUDDERS_HUT</Tag>
+		<English>Mudder's Hut</English>
+		<French>Mudder's Hut</French>
+		<German>Mudder's Hut</German>
+		<Italian>Mudder's Hut</Italian>
+		<Spanish>Mudder's Hut</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MUDDERS_HUT_PEDIA</Tag>
+		<English>[TAB]A hut of baked mud and straw, round and windowless but for a few holes. The mudders who raise them are not proud of the craft, only of the result: a dry floor, a warm hearth and a place for the day's work to be done. Where a Mudder's Hut stands the work goes faster, and in the long evenings someone always brings out a worn deck of cards.</English>
+		<French>[TAB]A hut of baked mud and straw, round and windowless but for a few holes. The mudders who raise them are not proud of the craft, only of the result: a dry floor, a warm hearth and a place for the day's work to be done. Where a Mudder's Hut stands the work goes faster, and in the long evenings someone always brings out a worn deck of cards.</French>
+		<German>[TAB]A hut of baked mud and straw, round and windowless but for a few holes. The mudders who raise them are not proud of the craft, only of the result: a dry floor, a warm hearth and a place for the day's work to be done. Where a Mudder's Hut stands the work goes faster, and in the long evenings someone always brings out a worn deck of cards.</German>
+		<Italian>[TAB]A hut of baked mud and straw, round and windowless but for a few holes. The mudders who raise them are not proud of the craft, only of the result: a dry floor, a warm hearth and a place for the day's work to be done. Where a Mudder's Hut stands the work goes faster, and in the long evenings someone always brings out a worn deck of cards.</Italian>
+		<Spanish>[TAB]A hut of baked mud and straw, round and windowless but for a few holes. The mudders who raise them are not proud of the craft, only of the result: a dry floor, a warm hearth and a place for the day's work to be done. Where a Mudder's Hut stands the work goes faster, and in the long evenings someone always brings out a worn deck of cards.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MUDDERS_HUT_STRATEGY</Tag>
+		<English>Cheap, and worth building for the Emberfall upgrade alone.</English>
+		<French>[COLOR_BUILDING_TEXT]Mudder's Huts[COLOR_REVERT] add 2 hammers to a city. Each one you build upgrades one of your Emberfall cards.</French>
+		<German>[COLOR_BUILDING_TEXT]Mudder's Huts[COLOR_REVERT] add 2 hammers to a city. Each one you build upgrades one of your Emberfall cards.</German>
+		<Italian>[COLOR_BUILDING_TEXT]Mudder's Huts[COLOR_REVERT] add 2 hammers to a city. Each one you build upgrades one of your Emberfall cards.</Italian>
+		<Spanish>[COLOR_BUILDING_TEXT]Mudder's Huts[COLOR_REVERT] add 2 hammers to a city. Each one you build upgrades one of your Emberfall cards.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MUDDERS_HUT_HELP</Tag>
+		<English>[ICON_BULLET]When built: one of your Emberfall cards is upgraded</English>
+		<French>Grants one Emberfall card upgrade when built.</French>
+		<German>Grants one Emberfall card upgrade when built.</German>
+		<Italian>Grants one Emberfall card upgrade when built.</Italian>
+		<Spanish>Grants one Emberfall card upgrade when built.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TITHE_POST</Tag>
+		<English>Tithe Post</English>
+		<French>Tithe Post</French>
+		<German>Tithe Post</German>
+		<Italian>Tithe Post</Italian>
+		<Spanish>Tithe Post</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TITHE_POST_PEDIA</Tag>
+		<English>[TAB]A table, a scale and a clerk with a long memory. The Tithe Post asks a little from every cart that passes, and the realm is richer for it, though the carters would not say so. The clerks are known to play Emberfall for the coin in the till, and to lose on purpose now and then to the right traveler.</English>
+		<French>[TAB]A table, a scale and a clerk with a long memory. The Tithe Post asks a little from every cart that passes, and the realm is richer for it, though the carters would not say so. The clerks are known to play Emberfall for the coin in the till, and to lose on purpose now and then to the right traveler.</French>
+		<German>[TAB]A table, a scale and a clerk with a long memory. The Tithe Post asks a little from every cart that passes, and the realm is richer for it, though the carters would not say so. The clerks are known to play Emberfall for the coin in the till, and to lose on purpose now and then to the right traveler.</German>
+		<Italian>[TAB]A table, a scale and a clerk with a long memory. The Tithe Post asks a little from every cart that passes, and the realm is richer for it, though the carters would not say so. The clerks are known to play Emberfall for the coin in the till, and to lose on purpose now and then to the right traveler.</Italian>
+		<Spanish>[TAB]A table, a scale and a clerk with a long memory. The Tithe Post asks a little from every cart that passes, and the realm is richer for it, though the carters would not say so. The clerks are known to play Emberfall for the coin in the till, and to lose on purpose now and then to the right traveler.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TITHE_POST_STRATEGY</Tag>
+		<English>Cheap, and worth building for the Emberfall upgrade alone.</English>
+		<French>[COLOR_BUILDING_TEXT]Tithe Posts[COLOR_REVERT] add 1 crown to a city. Each one you build upgrades one of your Emberfall cards.</French>
+		<German>[COLOR_BUILDING_TEXT]Tithe Posts[COLOR_REVERT] add 1 crown to a city. Each one you build upgrades one of your Emberfall cards.</German>
+		<Italian>[COLOR_BUILDING_TEXT]Tithe Posts[COLOR_REVERT] add 1 crown to a city. Each one you build upgrades one of your Emberfall cards.</Italian>
+		<Spanish>[COLOR_BUILDING_TEXT]Tithe Posts[COLOR_REVERT] add 1 crown to a city. Each one you build upgrades one of your Emberfall cards.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TITHE_POST_HELP</Tag>
+		<English>[ICON_BULLET]When built: one of your Emberfall cards is upgraded</English>
+		<French>Grants one Emberfall card upgrade when built.</French>
+		<German>Grants one Emberfall card upgrade when built.</German>
+		<Italian>Grants one Emberfall card upgrade when built.</Italian>
+		<Spanish>Grants one Emberfall card upgrade when built.</Spanish>
+	</TEXT>
+</Civ4GameText>
