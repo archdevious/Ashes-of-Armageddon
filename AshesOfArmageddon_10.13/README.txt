@@ -5,6 +5,9 @@ Folder name: "AshesOfArmageddon_10.12". Steam launch option, if you use one:
 mod= "AshesOfArmageddon_10.12"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
 
+NEW IN 10.13
+- Main menu: one background, the Ashes of Armageddon one, with Baba Yetu playing.
+
 NEW IN 10.12
 - Music player on the main screen (top right): the song playing and how long it has played, Skip, volume - and +, and a
   minimize button (minimized, a small "Music" button opens it again). The mod now plays the soundtrack itself, shuffled:
