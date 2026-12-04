@@ -11,7 +11,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SWORN_MUSTER_STRATEGY</Tag>
-		<English>Unlocks the Hallowmaul II and Soulmaul II (17 strength, 140 hammers) and the Ash Engineer. Each still needs a Holy Shrine or Blasphemous Altar in the city. Maul upgrades and Ash Speaker upgrades become available.</English>
+		<English>Unlocks the Hallowmaul II and Soulmaul II (17 strength, 140 hammers) and the Ash Engineer. Each still needs a Holy Shrine or Blasphemous Altar in the city.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SWORN_MUSTER_QUOTE</Tag>
@@ -19,7 +19,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SWORN_MUSTER_HELP</Tag>
-		<English>Unlocks the units: Hallowmaul II, Soulmaul II (17 strength, 140 hammers, +40% in cities, Soulmaul II gains 10 mana per win, Hallowmaul II lowers the Armageddon counter by 3 per win), Ash Engineer[NEWLINE]Hallowmauls, Soulmauls and Ash Speakers can upgrade</English>
+		<English>Unlocks the units: Hallowmaul II, Soulmaul II (17 strength, 140 hammers, +40% in cities, Soulmaul II gains 10 mana per win, Hallowmaul II lowers the Armageddon counter by 3 per win), Ash Engineer</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH</Tag>
@@ -39,7 +39,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_LIGHTFORGED_OATH_HELP</Tag>
-		<English>Unlocks the units: Hallowmaul III, Soulmaul III (27 strength, 200 hammers, +50% in cities, Soulmaul III gains 20 mana per win, Hallowmaul III lowers the Armageddon counter by 4 per win)[NEWLINE]Mauls II can upgrade</English>
+		<English>Unlocks the units: Hallowmaul III, Soulmaul III (27 strength, 200 hammers, +50% in cities, Soulmaul III gains 20 mana per win, Hallowmaul III lowers the Armageddon counter by 4 per win)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HALLOWMAUL_2</Tag>

@@ -2,10 +2,6 @@
 <!-- Ashes of Armageddon 9.1: the reworked faiths -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_ASHBORN</Tag>
-		<English>Ashborn</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_AOA_FAITH_JEWISH_TEMPLE_HELP</Tag>
 		<English>[ICON_BULLET]+1 [ICON_HAPPY] if the city has an Emberforge</English>
 	</TEXT>
@@ -23,7 +19,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_MONASTERY_HELP</Tag>
-		<English>[ICON_BULLET]Units built here get Ashborn (+25% strength in Ashfall, attacking and defending)</English>
+		<English>[ICON_BULLET]Fighting units built here get Ash Fighter (+25% strength in Ashfall)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AOA_FAITH_ISLAMIC_CATHEDRAL_HELP</Tag>

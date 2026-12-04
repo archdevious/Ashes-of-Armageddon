@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 10.16  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.17  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.16". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.16"
+Folder name: "AshesOfArmageddon_10.17". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.17"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.17
+- Sundered Realm is first on the map list and no longer starts civs near the map's edges. Smugglers_Maw.py is now The_Smugglers_Maw.py; delete the old file if you copy over an old folder.
+- The music follows your era: each era adds its songs to the playlist. Songs move on by their real length, and the panel shows elapsed and total time.
+- Ashborn and Sea Flight promotions removed; Hollow Sun monastery units get Ash Fighter instead.
+- New icons: Eagle Carry, Circle Bound, Mana Bound, Upgrade Discount, and Ley Mastery.
+- Tech text: no more "can upgrade" lines; The One Light mentions Clerics and Sworn Steel mentions Paladins.
 
 NEW IN 10.16
 - Unit types: Magical (Mage), Magical (Combat), Religious (Support), Religious (Combat), each Religious one also in Holy and Unholy, and Hellspawn. Each has its own promotion list.

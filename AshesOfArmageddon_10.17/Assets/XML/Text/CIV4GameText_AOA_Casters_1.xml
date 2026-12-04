@@ -690,16 +690,8 @@
 		<English>[ICON_BULLET]Aegis built in a Binding Circle city once you know the Art of War</English>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_ASHBORN_HELP</Tag>
-		<English>[ICON_BULLET]Fighting units built in a city with a Hollow Sun Monastery</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_EAGLE_CARRY_HELP</Tag>
 		<English>[ICON_BULLET]Tamed Eagles, once you know Farsight Lenses</English>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_EAGLE_SEA_HELP</Tag>
-		<English>[ICON_BULLET]Meant to let an Eagle fly over water; the base game may ignore it</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WAIN_DISCOUNT_HELP</Tag>

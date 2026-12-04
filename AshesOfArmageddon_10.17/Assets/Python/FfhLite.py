@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "10.16"
+MOD_VERSION        = "10.17"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -2496,7 +2496,6 @@ TAME_ORDER = ("BUILD_TAME_WOLF", "BUILD_TAME_LION", "BUILD_TAME_PANTHER", "BUILD
 BEAST_TAG = "AoAB:"     # 10.0: a tamed beast's script data names its Beastmaster (unit numbers can be reused)
 EAGLE_UNIT = "UNIT_TAMED_EAGLE"
 EAGLE_CARRY = "PROMOTION_EAGLE_CARRY"
-EAGLE_SEA = "PROMOTION_EAGLE_SEA"       # the Fall from Heaven water-walking flag: an experiment, the stock game is expected to ignore it
 CARRY_TECH = "TECH_OPTICS"
 _tameBuild = {}
 _tameImp = {}
@@ -6970,7 +6969,7 @@ FAITH_OSSUARY_HAMMERS = 2    # per unhappy citizen
 FAITH_EVERY = 5              # Ossuaries, Eternal Wheel and Wellspring temples are looked at every this many turns
 FAITH_AEGIS_XP = 2           # Wellspring Monastery
 FAITH_FONT_WELLS = 5         # Font of the Five Sources: Aegis III-V built there count this many more wells
-FAITH_ASHBORN = "PROMOTION_ASHBORN"
+FAITH_ASHBORN = "PROMOTION_ASH_FIGHTER"       # 10.17: Ashborn retired; the monastery gives Ash Fighter
 FAITH_SEA = ("IMPROVEMENT_FISHING_BOATS", "IMPROVEMENT_WHALING_BOATS", "IMPROVEMENT_OFFSHORE_PLATFORM")
 
 def faithOwns(iPlayer, name):
@@ -7732,7 +7731,7 @@ def faithKill(pWinner):
 		gc.getPlayer(iOwner).changeGold(FAITH_KILL_CROWNS)
 
 def faithUnitBuilt(pCity, pUnit):
-	"A Hollow Sun Monastery: fighting units built there get Ashborn."
+	"A Hollow Sun Monastery: fighting units built there get Ash Fighter (10.17; Ashborn was the same bonus)."
 	if hasBuilding(pCity, FAITH_HOLLOW_MONASTERY) and pUnit.baseCombatStr() > 0:
 		givePromotion(pUnit, FAITH_ASHBORN)
 

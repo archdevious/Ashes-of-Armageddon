@@ -19,11 +19,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PRIESTHOOD_AOA_HELP</Tag>
-		<English>Unlocks the ritual: Ward of the Veil[NEWLINE]Unlocks the unit: Ash Reader</English>
-		<French>Unlocks the ritual: Ward of the Veil[NEWLINE]Unlocks the unit: Ash Reader</French>
-		<German>Unlocks the ritual: Ward of the Veil[NEWLINE]Unlocks the unit: Ash Reader</German>
-		<Italian>Unlocks the ritual: Ward of the Veil[NEWLINE]Unlocks the unit: Ash Reader</Italian>
-		<Spanish>Unlocks the ritual: Ward of the Veil[NEWLINE]Unlocks the unit: Ash Reader</Spanish>
+		<English>Unlocks the ritual: Ward of the Veil</English>
+		<French>Unlocks the ritual: Ward of the Veil</French>
+		<German>Unlocks the ritual: Ward of the Veil</German>
+		<Italian>Unlocks the ritual: Ward of the Veil</Italian>
+		<Spanish>Unlocks the ritual: Ward of the Veil</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_LITERATURE_AOA_HELP</Tag>
@@ -40,14 +40,6 @@
 		<German>Ash Readers can build Ley Wells on mana sources</German>
 		<Italian>Ash Readers can build Ley Wells on mana sources</Italian>
 		<Spanish>Ash Readers can build Ley Wells on mana sources</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_DIVINE_RIGHT_AOA_HELP</Tag>
-		<English>Unlocks the unit: Ash Speaker[NEWLINE]Ash Readers can upgrade to Ash Speakers</English>
-		<French>Unlocks the unit: Ash Speaker[NEWLINE]Ash Readers can upgrade to Ash Speakers</French>
-		<German>Unlocks the unit: Ash Speaker[NEWLINE]Ash Readers can upgrade to Ash Speakers</German>
-		<Italian>Unlocks the unit: Ash Speaker[NEWLINE]Ash Readers can upgrade to Ash Speakers</Italian>
-		<Spanish>Unlocks the unit: Ash Speaker[NEWLINE]Ash Readers can upgrade to Ash Speakers</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALPHABET_AOA_HELP</Tag>
