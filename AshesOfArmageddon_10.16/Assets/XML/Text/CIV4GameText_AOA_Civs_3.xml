@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 10.6 -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_AZTEC_JAGUAR_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana for each enemy unit it kills</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_CHINA_CHOKONU_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana for each enemy unit it kills</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_KOREAN_HWACHA_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana for each enemy unit it kills</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_MALI_SKIRMISHER_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_GOLD] for each enemy unit it kills</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_AZTEC_SACRIFICIAL_ALTAR_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_EGYPTIAN_OBELISK_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_KHMER_BARAY_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_MAYA_BALL_COURT_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_NATIVE_AMERICA_TOTEM_HELP</Tag>
+		<English>[ICON_BULLET]+2 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_PERSIAN_APOTHECARY_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_RUSSIAN_RESEARCH_INSTITUTE_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA106_HOLY_ROMAN_RATHAUS_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] for each faith present in the city</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RELIGIOUS</Tag>
+		<English>Religious</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RELIGIOUS_SHORT</Tag>
+		<English>Rel</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RADIANT</Tag>
+		<English>Radiant</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RADIANT_SHORT</Tag>
+		<English>Rad</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MALEFIC</Tag>
+		<English>Malefic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MALEFIC_SHORT</Tag>
+		<English>Mal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WARLIKE</Tag>
+		<English>Warlike</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WARLIKE_SHORT</Tag>
+		<English>War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WARDED</Tag>
+		<English>Warded</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WARDED_SHORT</Tag>
+		<English>Wrd</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MERCANTILE</Tag>
+		<English>Mercantile</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MERCANTILE_SHORT</Tag>
+		<English>Mer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SCHOLARLY</Tag>
+		<English>Scholarly</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SCHOLARLY_SHORT</Tag>
+		<English>Sch</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUILDER</Tag>
+		<English>Builder</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BUILDER_SHORT</Tag>
+		<English>Bui</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL</Tag>
+		<English>Imperial</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IMPERIAL_SHORT</Tag>
+		<English>Imp</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INSPIRING</Tag>
+		<English>Inspiring</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INSPIRING_SHORT</Tag>
+		<English>Ins</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARDIC</Tag>
+		<English>Bardic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BARDIC_SHORT</Tag>
+		<English>Bar</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RELIGIOUS_HELP</Tag>
+		<English>[ICON_BULLET]Religious units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_RADIANT_HELP</Tag>
+		<English>[ICON_BULLET]Holy units start with +2 experience[NEWLINE][ICON_BULLET]Ward of the Veil and Seal the Veil cost 25% less</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_MALEFIC_HELP</Tag>
+		<English>[ICON_BULLET]Unholy units start with +2 experience[NEWLINE][ICON_BULLET]+3 mana for each enemy unit you kill</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA</Tag>
+		<English>Grukhar means to ride until the land runs out.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_KUBLAI_KHAN_PEDIA</Tag>
+		<English>The first orc to build a city that stayed put; he taxes the roads his brother's riders raid.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MONGOL_PEDIA</Tag>
+		<English>When the Elders vanished, the wastes beyond the eastern ranges stopped being a wall and became a road. The orc tribes had waited centuries behind the Elders' wards; the morning those wards guttered out, Grukhar's grandfather led the first warg packs through the passes and found the old kingdoms too busy mourning to fight.[NEWLINE][NEWLINE]Three generations later the Horde is no longer a raid but a nation that moves. Its cities are camps that never fold up, its laws are the will of whoever rides at the front, and its shamans read the Primal currents the way farmers read rain. Grukhar means to ride until the land runs out.[NEWLINE][NEWLINE][BOLD]Favorite source: Primal.[\BOLD] Primal spells cost their casters 25% less mana, and each Primal Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Orcish.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MONTEZUMA_PEDIA</Tag>
+		<English>Xochiva speaks of the day the world is burned clean and only the faithful walk out of the smoke.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AZTEC_PEDIA</Tag>
+		<English>Where others saw the Elders' disappearance as a wound, the priests of the Ember Maw saw a door. The Hellspawn that came through it, they taught, were not invaders but a cleansing fire, sent to burn away an age that had grown fat and faithless under the Elders' care.[NEWLINE][NEWLINE]The Cult feeds the fire willingly: with ash, with prayer, and with blood. Its cities stand in the worst of the Ashfall without fear, and its zealots drink the mana of the fallen. Xochiva speaks of the day the world is burned clean and only the faithful walk out of the smoke.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HANNIBAL_PEDIA</Tag>
+		<English>Half-elf and wholly practical, she has held the Admiralty for twenty years by making every member richer.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CARTHAGE_PEDIA</Tag>
+		<English>The salt marshes of the coast belonged to no one when the Elders left; that was their attraction. Humans fleeing burned farms, elves cut off from their forests, dwarves whose mines had flooded: they built on stilts and reeds and traded with anyone who rowed in.[NEWLINE][NEWLINE]The League has no king. Its cities elect an Admiral to speak for them, and Qerra Vaun, half-elf and wholly practical, has held the post for twenty years by making every member richer. The League fights when it must, but it would much rather sell you the sword.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Multiracial.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HATSHEPSUT_PEDIA</Tag>
+		<English>She woke first, the night the stars shifted.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_RAMESSES_II_PEDIA</Tag>
+		<English>Nefrael's consort, who raises the old temples while she reads the stars.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SALADIN_PEDIA</Tag>
+		<English>She funds every scholar who claims to have read a line of the Elders' hidden message.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ARABIA_PEDIA</Tag>
+		<English>Desert elves who measure time by the sand that falls through glass, the Sandglass counted the hours the Elders were gone before anyone else noticed. Their scholars believe the Elders left a message hidden in the stars and the dunes.[NEWLINE][NEWLINE]Ilarae funds every scholar who claims to have read a line of it. None agree, which keeps the academies very busy.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_QIN_SHI_HUANG_PEDIA</Tag>
+		<English>He believes any disaster can be survived with enough granaries and enough forms.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CHINA_PEDIA</Tag>
+		<English>The Jade Emperors claimed the Elders' mandate the week the Elders vanished, and had the paperwork drawn up to prove it. Their walls, roads and records are the oldest unbroken ones in the world.[NEWLINE][NEWLINE]Wu Shen rules a realm of ten thousand clerks and believes any disaster can be survived with enough granaries and enough forms.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ELIZABETH_PEDIA</Tag>
+		<English>Her court knows more secrets than any in the world, and sells them at a fair price.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ENGLAND_PEDIA</Tag>
+		<English>The moors were cursed long before the Elders left; the ravens that live there were the Elders' messengers. When their masters vanished the birds stayed, and the people of Ravenmoor learned to read what they carried.[NEWLINE][NEWLINE]Morwenna's court knows more secrets than any in the world, and sells them at a fair price.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ZARA_YAQOB_PEDIA</Tag>
+		<English>He guards the high plateau and its sunken temples; no conqueror has climbed it yet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ETHIOPIA_PEDIA</Tag>
+		<English>Highland dwarves who carved churches straight down into the rock, the Lion Crown never lost faith when the Elders vanished: they had always believed the Elders were only servants of something higher.[NEWLINE][NEWLINE]Dagmar guards the high plateau and its sunken temples, and no conqueror has climbed it yet.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Dwarven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_LOUISXIV_PEDIA</Tag>
+		<English>He believes beauty is the only answer worth giving to the end of the world.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_FRANCE_PEDIA</Tag>
+		<English>The Silver Lily's courts were the Elders' favorite playground, and the elves there still dress, dance and duel as if the Elders might walk in at any moment.[NEWLINE][NEWLINE]Aurelien believes beauty is the only answer worth giving to the end of the world, and he fields an army just as handsome.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PERICLES_PEDIA</Tag>
+		<English>The orator who rebuilt the theaters and harbors between Kallias's wars.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_GREECE_PEDIA</Tag>
+		<English>The city-states of Olyndros quarrel about everything, and on the day the Elders vanished they quarreled about whose fault it was. They have been arguing philosophy and fighting wars about it ever since.[NEWLINE][NEWLINE]Kallias has united them twice. He means to make it stick this time.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CHARLEMAGNE_PEDIA</Tag>
+		<English>He presides over endless councils, but when the counter rises the Concordat marches as one.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_HOLY_ROMAN_PEDIA</Tag>
+		<English>After the Elders vanished, a hundred princedoms of every race swore one oath: to hold the light against the dark together. The Concordat is that oath made into a state.[NEWLINE][NEWLINE]Theodric presides over endless councils, but when the counter rises the Concordat marches as one.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Multiracial.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_HUAYNA_CAPAC_PEDIA</Tag>
+		<English>His roads run along every ridge, and his storehouses could feed his people through a hundred winters.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_INCA_PEDIA</Tag>
+		<English>Mountain dwarves who farm stairs cut into the peaks, the Sky Terraces heard the Elders' silence first, because they live closest to the sky.[NEWLINE][NEWLINE]Khundar's roads run along every ridge, and his storehouses could feed his people through a hundred winters.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Dwarven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SURYAVARMAN_PEDIA</Tag>
+		<English>She rules from the tallest spire, where the Primal currents run strongest.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_KHMER_PEDIA</Tag>
+		<English>The jungle elves built their spires around the Elders' groves and bound the beasts of the forest to their service. When the Elders vanished, the groves kept growing, and the elves took that as the Elders' blessing.[NEWLINE][NEWLINE]Vessaly rules from the tallest spire, where the Primal currents run strongest.[NEWLINE][NEWLINE][BOLD]Favorite source: Primal.[\BOLD] Primal spells cost their casters 25% less mana, and each Primal Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WANG_KON_PEDIA</Tag>
+		<English>He rules by the book, literally.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_KOREA_PEDIA</Tag>
+		<English>The Crane Peaks scholars wrote down everything the Elders ever said to them; when the Elders vanished, they had the only complete record. They have guarded it ever since, behind mountain walls and fire carts.[NEWLINE][NEWLINE]Seong-Ho rules by the book, literally.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MANSA_MUSA_PEDIA</Tag>
+		<English>The richest ruler alive, who spends it on pilgrims, temples and very good guards.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MALI_PEDIA</Tag>
+		<English>The caravan roads across the desert carried the Elders' trade, and when the Elders vanished the caravan folk simply kept walking. Humans, dwarves and elves of the road share one law: the caravan comes first.[NEWLINE][NEWLINE]Kaedor is the richest ruler alive, and he spends it on pilgrims, mosques and very good guards.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Multiracial.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PACAL_PEDIA</Tag>
+		<English>She has a new prediction, and her people are building toward it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MAYA_PEDIA</Tag>
+		<English>The Starcount priests track the heavens to the minute. They had predicted the Elders' disappearance on their calendar, and were insulted that no one listened.[NEWLINE][NEWLINE]Itzeli has a new prediction, and her people are building toward it.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SITTING_BULL_PEDIA</Tag>
+		<English>He has never lost a battle on open ground.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NATIVE_AMERICA_PEDIA</Tag>
+		<English>The plains orcs follow the thunder herds and the spirits that ride the storms. When the Elders vanished, the spirits told them the land was theirs to run again.[NEWLINE][NEWLINE]Ogra Thunderhide has never lost a battle on open ground.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Orcish.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_WILLEM_VAN_ORANJE_PEDIA</Tag>
+		<English>He trades with everyone and owes no one.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NETHERLANDS_PEDIA</Tag>
+		<English>Dwarves who left the mountains to wall off the sea, the Tidewall won their land from the waves one dike at a time. The Elders' disappearance raised the tides; the dwarves raised the walls.[NEWLINE][NEWLINE]Brannoc trades with everyone and owes no one.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Dwarven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_MEHMED_II_PEDIA</Tag>
+		<English>He means to take the rest of the old empire's lands back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SULEIMAN_PEDIA</Tag>
+		<English>He wrote down the conquered empire's laws and made his warbands keep them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CYRUS_PEDIA</Tag>
+		<English>He believes his realm is the last lamp against the dark, and acts like it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_DARIUS_PEDIA</Tag>
+		<English>Keeper of the royal roads that carry the Flame's light to every province.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_PERSIA_PEDIA</Tag>
+		<English>The priests of the Eternal Flame kept a fire burning that the Elders lit, and when the Elders vanished it did not go out. The Shahs rule in its light.[NEWLINE][NEWLINE]Daryun believes his realm is the last lamp against the dark, and acts like it.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_JOAO_PEDIA</Tag>
+		<English>He has charted more coastline than anyone alive.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_PORTUGAL_PEDIA</Tag>
+		<English>Sailors of every race who refused to wait for the Elders to come back, the Westwind Fleet sailed off the edge of the known maps to find them. They found new lands instead.[NEWLINE][NEWLINE]Ondrel Vey has charted more coastline than anyone alive.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Multiracial.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_JULIUS_CAESAR_PEDIA</Tag>
+		<English>He intends the laurel to cover the world.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ROME_PEDIA</Tag>
+		<English>The Iron Laurel legions held the Elders' borders for them, and when the Elders vanished, the legions simply kept the borders, and the lands inside them.[NEWLINE][NEWLINE]Varrus intends the laurel to cover the world.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PETER_PEDIA</Tag>
+		<English>He wants iron, roads and the warm seas to the south, in that order.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CATHERINE_PEDIA</Tag>
+		<English>A snow-witch who married into the throne and now rules it, with frost-mages at her side.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_RUSSIA_PEDIA</Tag>
+		<English>Snow orcs of the endless north, the Frostmarch survived the Elders' winters long before the Elders vanished. When the warmth went out of the world, they were already used to it.[NEWLINE][NEWLINE]Borgrim wants iron, roads and the warm seas to the south, in that order.[NEWLINE][NEWLINE][BOLD]Favorite source: Primal.[\BOLD] Primal spells cost their casters 25% less mana, and each Primal Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Orcish.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_GILGAMESH_PEDIA</Tag>
+		<English>He thinks the Elders were just another dynasty, and that his will outlast theirs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SUMERIA_PEDIA</Tag>
+		<English>The oldest dwarven city still standing, the Clay Crown raised its ziggurats before the Elders came and kept them after the Elders left. Its kings keep lists of everything, including the Elders.[NEWLINE][NEWLINE]Uruk Claybeard thinks the Elders were just another dynasty, and that his will outlast theirs.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Dwarven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_SHAKA_PEDIA</Tag>
+		<English>He has never retreated, and has no word for it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ZULU_PEDIA</Tag>
+		<English>The savanna orcs were scattered tribes until the Elders vanished and Mkhaz's father forged them into regiments. Now they run faster and hit harder than any army on the plains.[NEWLINE][NEWLINE]Mkhaz Thunderspear has never retreated, and has no word for it.[NEWLINE][NEWLINE][BOLD]Favorite source: Spirit.[\BOLD] Spirit spells cost their casters 25% less mana, and each Spirit Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Orcish.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+</Civ4GameText>

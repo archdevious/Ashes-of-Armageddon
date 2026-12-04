@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 9.6: Aegis III-V of the five kinds, Clerics, Paladins, Mages, summons, spell promotions -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_3</Tag>
+		<English>Celestial Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_3_PEDIA</Tag>
+		<English>Celestial Aegis III is a 12-strength line soldier (120 hammers, Iron Creed). It starts with Watchful (+1 vision) and needs a Ley Well on a Celestial Nexus connected to the city, to be built or upgraded to. When it levels up it can learn the Celestial promotion (only that source, and only while a Celestial Ley Well is connected to your capital); after that it casts Star Child, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_3_STRATEGY</Tag>
+		<English>Your first spellcasting Celestial Aegis. Build it once you hold many Ley Wells: its strength bonus is fixed when it is built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_3_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Celestial Nexus connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Celestial promotion when it levels up (needs a connected Celestial Ley Well), then casts: Star Child[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Upgrades to Celestial Aegis IV[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_4</Tag>
+		<English>Celestial Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_4_PEDIA</Tag>
+		<English>Celestial Aegis IV is a 14-strength line soldier (140 hammers, Crier Networks). It starts with Watchful (+1 vision) and needs a Ley Well on a Celestial Nexus connected to the city, to be built or upgraded to. When it levels up it can learn the Celestial promotion (only that source, and only while a Celestial Ley Well is connected to your capital); after that it casts Star Child and Starfall, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Each fight it wins gives you +15 mana. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_4_STRATEGY</Tag>
+		<English>A Celestial Aegis that feeds your mana with every win. Keep it fighting.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_4_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Celestial Nexus connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Celestial promotion when it levels up (needs a connected Celestial Ley Well), then casts: Star Child, Starfall[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]+15 mana for each fight it wins[NEWLINE][ICON_BULLET]Upgrades to Celestial Aegis V[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_5</Tag>
+		<English>Celestial Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_5_PEDIA</Tag>
+		<English>Celestial Aegis V is a 16-strength line soldier (160 hammers, Greenwarding). It starts with Watchful (+1 vision) and needs a Ley Well on a Celestial Nexus connected to the city, to be built or upgraded to. When it levels up it can learn the Celestial promotion (only that source, and only while a Celestial Ley Well is connected to your capital); after that it casts Star Child, Starfall and Celestial Gate, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. It has a 40% chance to intercept air missions within 1 tile and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_5_STRATEGY</Tag>
+		<English>The last Celestial Aegis, and a guard against air attack as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_CELESTIAL_5_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Celestial Nexus connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Celestial promotion when it levels up (needs a connected Celestial Ley Well), then casts: Star Child, Starfall, Celestial Gate[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_3</Tag>
+		<English>Life Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_3_PEDIA</Tag>
+		<English>Life Aegis III is a 12-strength line soldier (120 hammers, Iron Creed). It starts with Mender I (heals 10% more on the same tile) and needs a Ley Well on a Life Fountain connected to the city, to be built or upgraded to. When it levels up it can learn the Life promotion (only that source, and only while a Life Ley Well is connected to your capital); after that it casts Mending Light, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_3_STRATEGY</Tag>
+		<English>Your first spellcasting Life Aegis. Build it once you hold many Ley Wells: its strength bonus is fixed when it is built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_3_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Life Fountain connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Life promotion when it levels up (needs a connected Life Ley Well), then casts: Mending Light[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Upgrades to Life Aegis IV[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_4</Tag>
+		<English>Life Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_4_PEDIA</Tag>
+		<English>Life Aegis IV is a 14-strength line soldier (140 hammers, Crier Networks). It starts with Mender I (heals 10% more on the same tile) and needs a Ley Well on a Life Fountain connected to the city, to be built or upgraded to. When it levels up it can learn the Life promotion (only that source, and only while a Life Ley Well is connected to your capital); after that it casts Mending Light and Bountiful Harvest, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Each fight it wins gives you +15 mana. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_4_STRATEGY</Tag>
+		<English>A Life Aegis that feeds your mana with every win. Keep it fighting.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_4_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Life Fountain connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Life promotion when it levels up (needs a connected Life Ley Well), then casts: Mending Light, Bountiful Harvest[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]+15 mana for each fight it wins[NEWLINE][ICON_BULLET]Upgrades to Life Aegis V[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_5</Tag>
+		<English>Life Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_5_PEDIA</Tag>
+		<English>Life Aegis V is a 16-strength line soldier (160 hammers, Greenwarding). It starts with Mender I (heals 10% more on the same tile) and needs a Ley Well on a Life Fountain connected to the city, to be built or upgraded to. When it levels up it can learn the Life promotion (only that source, and only while a Life Ley Well is connected to your capital); after that it casts Mending Light, Bountiful Harvest and Sanctuary of Life, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. It has a 40% chance to intercept air missions within 1 tile and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_5_STRATEGY</Tag>
+		<English>The last Life Aegis, and a guard against air attack as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_LIFE_5_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Life Fountain connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Life promotion when it levels up (needs a connected Life Ley Well), then casts: Mending Light, Bountiful Harvest, Sanctuary of Life[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_3</Tag>
+		<English>Mind Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_3_PEDIA</Tag>
+		<English>Mind Aegis III is a 12-strength line soldier (120 hammers, Iron Creed). It starts with Discipline I (+1 first-strike chance) and needs a Ley Well on a Mind Mirror connected to the city, to be built or upgraded to. When it levels up it can learn the Mind promotion (only that source, and only while a Mind Ley Well is connected to your capital); after that it casts Mind Share, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_3_STRATEGY</Tag>
+		<English>Your first spellcasting Mind Aegis. Build it once you hold many Ley Wells: its strength bonus is fixed when it is built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_3_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Mind Mirror connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Mind promotion when it levels up (needs a connected Mind Ley Well), then casts: Mind Share[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Upgrades to Mind Aegis IV[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_4</Tag>
+		<English>Mind Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_4_PEDIA</Tag>
+		<English>Mind Aegis IV is a 14-strength line soldier (140 hammers, Crier Networks). It starts with Discipline I (+1 first-strike chance) and needs a Ley Well on a Mind Mirror connected to the city, to be built or upgraded to. When it levels up it can learn the Mind promotion (only that source, and only while a Mind Ley Well is connected to your capital); after that it casts Mind Share and Insight, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Each fight it wins gives you +15 mana. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_4_STRATEGY</Tag>
+		<English>A Mind Aegis that feeds your mana with every win. Keep it fighting.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_4_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Mind Mirror connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Mind promotion when it levels up (needs a connected Mind Ley Well), then casts: Mind Share, Insight[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]+15 mana for each fight it wins[NEWLINE][ICON_BULLET]Upgrades to Mind Aegis V[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_5</Tag>
+		<English>Mind Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_5_PEDIA</Tag>
+		<English>Mind Aegis V is a 16-strength line soldier (160 hammers, Greenwarding). It starts with Discipline I (+1 first-strike chance) and needs a Ley Well on a Mind Mirror connected to the city, to be built or upgraded to. When it levels up it can learn the Mind promotion (only that source, and only while a Mind Ley Well is connected to your capital); after that it casts Mind Share, Insight and Dominate, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. It has a 40% chance to intercept air missions within 1 tile and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_5_STRATEGY</Tag>
+		<English>The last Mind Aegis, and a guard against air attack as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_MIND_5_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Mind Mirror connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Mind promotion when it levels up (needs a connected Mind Ley Well), then casts: Mind Share, Insight, Dominate[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_3</Tag>
+		<English>Spirit Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_3_PEDIA</Tag>
+		<English>Spirit Aegis III is a 12-strength line soldier (120 hammers, Iron Creed). It starts with Ironmarch (heals even after moving or fighting) and needs a Ley Well on a Spirit Gate connected to the city, to be built or upgraded to. When it levels up it can learn the Spirit promotion (only that source, and only while a Spirit Ley Well is connected to your capital); after that it casts Spirit Shift, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_3_STRATEGY</Tag>
+		<English>Your first spellcasting Spirit Aegis. Build it once you hold many Ley Wells: its strength bonus is fixed when it is built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_3_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Spirit Gate connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Spirit promotion when it levels up (needs a connected Spirit Ley Well), then casts: Spirit Shift[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Upgrades to Spirit Aegis IV[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_4</Tag>
+		<English>Spirit Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_4_PEDIA</Tag>
+		<English>Spirit Aegis IV is a 14-strength line soldier (140 hammers, Crier Networks). It starts with Ironmarch (heals even after moving or fighting) and needs a Ley Well on a Spirit Gate connected to the city, to be built or upgraded to. When it levels up it can learn the Spirit promotion (only that source, and only while a Spirit Ley Well is connected to your capital); after that it casts Spirit Shift and Ghost Step, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Each fight it wins gives you +15 mana. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_4_STRATEGY</Tag>
+		<English>A Spirit Aegis that feeds your mana with every win. Keep it fighting.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_4_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Spirit Gate connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Spirit promotion when it levels up (needs a connected Spirit Ley Well), then casts: Spirit Shift, Ghost Step[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]+15 mana for each fight it wins[NEWLINE][ICON_BULLET]Upgrades to Spirit Aegis V[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_5</Tag>
+		<English>Spirit Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_5_PEDIA</Tag>
+		<English>Spirit Aegis V is a 16-strength line soldier (160 hammers, Greenwarding). It starts with Ironmarch (heals even after moving or fighting) and needs a Ley Well on a Spirit Gate connected to the city, to be built or upgraded to. When it levels up it can learn the Spirit promotion (only that source, and only while a Spirit Ley Well is connected to your capital); after that it casts Spirit Shift, Ghost Step and Call the Ancestors, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. It has a 40% chance to intercept air missions within 1 tile and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_5_STRATEGY</Tag>
+		<English>The last Spirit Aegis, and a guard against air attack as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_SPIRIT_5_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Spirit Gate connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Spirit promotion when it levels up (needs a connected Spirit Ley Well), then casts: Spirit Shift, Ghost Step, Call the Ancestors[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_3</Tag>
+		<English>Primal Aegis III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_3_PEDIA</Tag>
+		<English>Primal Aegis III is a 12-strength line soldier (120 hammers, Iron Creed). It starts with Woodwalker I (+20% defense in forest and jungle) and needs a Ley Well on a Primal Convergence connected to the city, to be built or upgraded to. When it levels up it can learn the Primal promotion (only that source, and only while a Primal Ley Well is connected to your capital); after that it casts Earth Shake, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_3_STRATEGY</Tag>
+		<English>Your first spellcasting Primal Aegis. Build it once you hold many Ley Wells: its strength bonus is fixed when it is built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_3_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Primal Convergence connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Primal promotion when it levels up (needs a connected Primal Ley Well), then casts: Earth Shake[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Upgrades to Primal Aegis IV[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_4</Tag>
+		<English>Primal Aegis IV</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_4_PEDIA</Tag>
+		<English>Primal Aegis IV is a 14-strength line soldier (140 hammers, Crier Networks). It starts with Woodwalker I (+20% defense in forest and jungle) and needs a Ley Well on a Primal Convergence connected to the city, to be built or upgraded to. When it levels up it can learn the Primal promotion (only that source, and only while a Primal Ley Well is connected to your capital); after that it casts Earth Shake and Flameball, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. Each fight it wins gives you +15 mana. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_4_STRATEGY</Tag>
+		<English>A Primal Aegis that feeds your mana with every win. Keep it fighting.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_4_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Primal Convergence connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Primal promotion when it levels up (needs a connected Primal Ley Well), then casts: Earth Shake, Flameball[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]+15 mana for each fight it wins[NEWLINE][ICON_BULLET]Upgrades to Primal Aegis V[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_5</Tag>
+		<English>Primal Aegis V</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_5_PEDIA</Tag>
+		<English>Primal Aegis V is a 16-strength line soldier (160 hammers, Greenwarding). It starts with Woodwalker I (+20% defense in forest and jungle) and needs a Ley Well on a Primal Convergence connected to the city, to be built or upgraded to. When it levels up it can learn the Primal promotion (only that source, and only while a Primal Ley Well is connected to your capital); after that it casts Earth Shake, Flameball and Worldbreaker, wherever it is. When built it gains +4% strength for each intact Ley Well you own (up to 25 wells), fixed for good. It has a 40% chance to intercept air missions within 1 tile and +75% strength against helicopters. Built in a Binding Circle city after the Art of War: +20% strength. All Aegis move 2 while you own a Ley Well on all five kinds of source.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_5_STRATEGY</Tag>
+		<English>The last Primal Aegis, and a guard against air attack as well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_PRIMAL_5_HELP</Tag>
+		<English>[ICON_BULLET]Needs a Ley Well on a Primal Convergence connected to the city (to build it or upgrade to it)[NEWLINE][ICON_BULLET]Can learn the Primal promotion when it levels up (needs a connected Primal Ley Well), then casts: Earth Shake, Flameball, Worldbreaker[NEWLINE][ICON_BULLET]+4% strength for each intact Ley Well you own when built (up to +100%)[NEWLINE][ICON_BULLET]Moves 2 while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_DAWN</Tag>
+		<English>Dawnlight Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_DAWN_PEDIA</Tag>
+		<English>Dawnlight Cleric (50 hammers, needs The One Light) is trained in any city with a Dawnlight Temple. Strength 3, starts with Mender I. It spreads Dawnlight Communion like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Can cleanse the Ashfall on its tile once (not in another realm's lands). It can be upgraded to a Dawnlight Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_DAWN_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Spend its one-time cleansing on Ashfall near your cities.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_DAWN_HELP</Tag>
+		<English>[ICON_BULLET]Spreads Dawnlight Communion once without being used up[NEWLINE][ICON_BULLET]Can cleanse the Ashfall on its tile once (not in another realm's lands)[NEWLINE][ICON_BULLET]Upgrades to the Dawnlight Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_DAWN</Tag>
+		<English>Dawnlight Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_DAWN_PEDIA</Tag>
+		<English>Dawnlight Paladin (120 hammers, Sworn Steel) is trained only in a city with a Dawnlight Cathedral, and only while Dawnlight Communion is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Dawnlight Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Life source when it levels up (Learn button beside its spells) (needs a connected Life Ley Well) and then casts Mending Light. Can cleanse the Ashfall on its tile, as often as you like (once a turn).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_DAWN_STRATEGY</Tag>
+		<English>A holy warrior that keeps your lands clear of ash.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_DAWN_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Dawnlight Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Life (needs a connected Life Ley Well), then casts Mending Light[NEWLINE][ICON_BULLET]Can cleanse the Ashfall on its tile, once a turn[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_HOLLOW</Tag>
+		<English>Hollow Sun Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_HOLLOW_PEDIA</Tag>
+		<English>Hollow Sun Cleric (50 hammers, needs The One Light and Throne Mandate) is trained in any city with a Hollow Sun Temple. Strength 3, starts with Mender I. It spreads Cult of the Hollow Sun like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Can put Ashfall on its tile once. It can be upgraded to a Hollow Sun Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_HOLLOW_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Use its Ashfall where the ash helps you.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_HOLLOW_HELP</Tag>
+		<English>[ICON_BULLET]Spreads Cult of the Hollow Sun once without being used up[NEWLINE][ICON_BULLET]Can put Ashfall on its tile once[NEWLINE][ICON_BULLET]Upgrades to the Hollow Sun Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_HOLLOW</Tag>
+		<English>Hollow Sun Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_HOLLOW_PEDIA</Tag>
+		<English>Hollow Sun Paladin (120 hammers, Sworn Steel) is trained only in a city with a Hollow Sun Ossuary, and only while Cult of the Hollow Sun is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Hollow Sun Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Spirit source when it levels up (Learn button beside its spells) (needs a connected Spirit Ley Well) and then casts Spirit Shift. Can put Ashfall on its tile, as often as you like (once a turn).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_HOLLOW_STRATEGY</Tag>
+		<English>A dark warrior that spreads the ash where you want it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_HOLLOW_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Hollow Sun Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Spirit (needs a connected Spirit Ley Well), then casts Spirit Shift[NEWLINE][ICON_BULLET]Can put Ashfall on its tile, once a turn[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WELL</Tag>
+		<English>Wellspring Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WELL_PEDIA</Tag>
+		<English>Wellspring Cleric (50 hammers, needs The One Light and Mindweaving) is trained in any city with a Wellspring Temple. Strength 3, starts with Mender I. It spreads Keepers of the Wellspring like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Starts with the Mind promotion and can cast Mind Share (50 mana), even with no Mind Ley Well. It can be upgraded to a Wellspring Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WELL_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Its Mind Share makes it useful even with no Mind Ley Well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WELL_HELP</Tag>
+		<English>[ICON_BULLET]Spreads Keepers of the Wellspring once without being used up[NEWLINE][ICON_BULLET]Can cast Mind Share (50 mana), even with no Mind Ley Well[NEWLINE][ICON_BULLET]Upgrades to the Wellspring Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WELL</Tag>
+		<English>Wellspring Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WELL_PEDIA</Tag>
+		<English>Wellspring Paladin (120 hammers, Sworn Steel) is trained only in a city with a Wellspring Conflux, and only while Keepers of the Wellspring is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Wellspring Temple once in a city of yours (not used up), bringing the faith there if it is missing. It starts with the Mind promotion and casts Mind Share and Insight. Starts with the Mind promotion: casts Mind Share and Insight.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WELL_STRATEGY</Tag>
+		<English>A battle mage of the faith, casting from the start.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WELL_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Wellspring Temple once, bringing the faith[NEWLINE][ICON_BULLET]Casts Mind Share and Insight[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WHEEL</Tag>
+		<English>Eternal Wheel Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WHEEL_PEDIA</Tag>
+		<English>Eternal Wheel Cleric (50 hammers, needs The One Light and Many Gods) is trained in any city with a Eternal Wheel Temple. Strength 3, starts with Mender I. It spreads The Eternal Wheel like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. When it dies in battle, a free Eternal Wheel Missionary appears in the city that trained it, if you still own it. It can be upgraded to a Eternal Wheel Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WHEEL_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Losing it in battle still gives you a Missionary back.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_WHEEL_HELP</Tag>
+		<English>[ICON_BULLET]Spreads The Eternal Wheel once without being used up[NEWLINE][ICON_BULLET]When it dies in battle, a free Eternal Wheel Missionary appears in the city that trained it, if you still own it[NEWLINE][ICON_BULLET]Upgrades to the Eternal Wheel Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WHEEL</Tag>
+		<English>Eternal Wheel Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WHEEL_PEDIA</Tag>
+		<English>Eternal Wheel Paladin (120 hammers, Sworn Steel) is trained only in a city with a Pillar of Time, and only while The Eternal Wheel is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Eternal Wheel Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Primal source when it levels up (Learn button beside its spells) (needs a connected Primal Ley Well) and then casts Earth Shake. When it dies in battle, a free Eternal Wheel Cleric appears in the city that trained it, if you still own it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WHEEL_STRATEGY</Tag>
+		<English>Even in death it serves: a Cleric returns when it falls.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_WHEEL_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Eternal Wheel Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Primal (needs a connected Primal Ley Well), then casts Earth Shake[NEWLINE][ICON_BULLET]When it dies in battle, a free Eternal Wheel Cleric appears in the city that trained it, if you still own it[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_FLAME</Tag>
+		<English>Flamebound Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_FLAME_PEDIA</Tag>
+		<English>Flamebound Cleric (50 hammers, needs The One Light) is trained in any city with a Flamebound Temple. Strength 3, starts with Mender I. It spreads The Flamebound Covenant like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Can build a Flamebound Monastery in a city of yours that already follows the faith; the Cleric is used up. It can be upgraded to a Flamebound Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_FLAME_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Spend it on a Flamebound Monastery once its spread is done.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_FLAME_HELP</Tag>
+		<English>[ICON_BULLET]Spreads The Flamebound Covenant once without being used up[NEWLINE][ICON_BULLET]Can build a Flamebound Monastery in a city of yours that already follows the faith; the Cleric is used up[NEWLINE][ICON_BULLET]Upgrades to the Flamebound Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_FLAME</Tag>
+		<English>Flamebound Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_FLAME_PEDIA</Tag>
+		<English>Flamebound Paladin (120 hammers, Sworn Steel) is trained only in a city with a Flamebound Ironworks, and only while The Flamebound Covenant is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Flamebound Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Primal source when it levels up (Learn button beside its spells) (needs a connected Primal Ley Well) and then casts Earth Shake. Can also build a Flamebound Monastery once (not used up), bringing the faith to the city if it is missing.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_FLAME_STRATEGY</Tag>
+		<English>A builder of monasteries as well as a fighter.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_FLAME_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Flamebound Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Primal (needs a connected Primal Ley Well), then casts Earth Shake[NEWLINE][ICON_BULLET]Can also build a Flamebound Monastery once, bringing the faith if it is missing[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_SCROLL</Tag>
+		<English>Harmonious Scroll Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_SCROLL_PEDIA</Tag>
+		<English>Harmonious Scroll Cleric (50 hammers, needs The One Light and Lawbinding) is trained in any city with a Harmonious Scroll Temple. Strength 3, starts with Mender I. It spreads Order of the Harmonious Scroll like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Can be given to another civ (with the game's gift order, inside its borders): that civ's attitude toward you +2, for good, at most +4 from one civ. It can be upgraded to a Harmonious Scroll Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_SCROLL_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. Gift it to a neighbor you want as a friend.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_SCROLL_HELP</Tag>
+		<English>[ICON_BULLET]Spreads Order of the Harmonious Scroll once without being used up[NEWLINE][ICON_BULLET]Can be given to another civ (with the game's gift order, inside its borders): that civ's attitude toward you +2, for good, at most +4 from one civ[NEWLINE][ICON_BULLET]Upgrades to the Harmonious Scroll Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_SCROLL</Tag>
+		<English>Harmonious Scroll Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_SCROLL_PEDIA</Tag>
+		<English>Harmonious Scroll Paladin (120 hammers, Sworn Steel) is trained only in a city with a Harmonious Scroll Academy, and only while Order of the Harmonious Scroll is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Harmonious Scroll Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Celestial source when it levels up (Learn button beside its spells) (needs a connected Celestial Ley Well) and then casts Star Child. Costs no upkeep (paid back each turn) and gives +5 crowns for each enemy unit it kills.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_SCROLL_STRATEGY</Tag>
+		<English>Pays for itself in war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_SCROLL_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Harmonious Scroll Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Celestial (needs a connected Celestial Ley Well), then casts Star Child[NEWLINE][ICON_BULLET]Costs no upkeep (paid back each turn) and gives +5 [ICON_GOLD] for each enemy unit it kills[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_TIDE</Tag>
+		<English>Hidden Current Cleric</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_TIDE_PEDIA</Tag>
+		<English>Hidden Current Cleric (50 hammers, needs The One Light and Sage Wisdom) is trained in any city with a Hidden Current Temple. Strength 3, starts with Mender I. It spreads Way of the Hidden Current like a missionary, but the first successful spread does not use it up (a failed try keeps the charge); after that it cannot spread again. Moves 2. It can be upgraded to a Hidden Current Paladin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_TIDE_STRATEGY</Tag>
+		<English>A missionary that survives its first spread. The fastest Cleric: send it far.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_CLERIC_TIDE_HELP</Tag>
+		<English>[ICON_BULLET]Spreads Way of the Hidden Current once without being used up[NEWLINE][ICON_BULLET]Upgrades to the Hidden Current Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_TIDE</Tag>
+		<English>Hidden Current Paladin</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_TIDE_PEDIA</Tag>
+		<English>Hidden Current Paladin (120 hammers, Sworn Steel) is trained only in a city with a Beacon of the Hidden Current, and only while Way of the Hidden Current is your State religion; you may have 4. Strength 9, starts with Mender I. It can build a Hidden Current Temple once in a city of yours (not used up), bringing the faith there if it is missing. It can learn the Spirit source when it levels up (Learn button beside its spells) (needs a connected Spirit Ley Well) and then casts Spirit Shift. Moves 2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_TIDE_STRATEGY</Tag>
+		<English>A fast holy warrior for a sea realm.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_PALADIN_TIDE_HELP</Tag>
+		<English>[ICON_BULLET]Builds a Hidden Current Temple once, bringing the faith[NEWLINE][ICON_BULLET]Can learn Spirit (needs a connected Spirit Ley Well), then casts Spirit Shift[NEWLINE][ICON_BULLET]Casts Devotion (50 mana, no source needed)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_APPRENTICE</Tag>
+		<English>Apprentice</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_APPRENTICE_PEDIA</Tag>
+		<English>The Apprentice (3 strength, 60 hammers, Wellbinding) is trained in a city with a Mage Guild, and starts with a Star Wand. Mages learn sources with the Learn button beside their spells when they level up (Life, Celestial, Mind, Spirit, Primal, any they like; each needs a Ley Well of that source connected to your capital when it is picked) and cast the spells of tier 1 of every source they have learned. An Apprentice starts with just enough experience to learn its first source. Upgrades to the Adept.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_APPRENTICE_STRATEGY</Tag>
+		<English>Your first spellcaster. Pick its first source from the Ley Wells you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_APPRENTICE_HELP</Tag>
+		<English>[ICON_BULLET]Learns sources (Life, Celestial, Mind, Spirit, Primal) with the Learn button when it levels up, each while a Ley Well of that source is joined to your capital[NEWLINE][ICON_BULLET]Casts the tier 1 spells of every source it has learned[NEWLINE][ICON_BULLET]Starts ready to learn its first source[NEWLINE][ICON_BULLET]Trained only in a city with a Mage Guild; starts with a Star Wand[NEWLINE][ICON_BULLET]Upgrades to the Adept</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ADEPT</Tag>
+		<English>Adept</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ADEPT_PEDIA</Tag>
+		<English>The Adept (5 strength, 100 hammers, Sage Wisdom) is trained in a city with a Mage Guild, and starts with a Star Wand. Mages learn sources with the Learn button beside their spells when they level up (Life, Celestial, Mind, Spirit, Primal, any they like; each needs a Ley Well of that source connected to your capital when it is picked) and cast the spells of tiers 1 and 2 of every source they have learned. Upgrades to the Archmage.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ADEPT_STRATEGY</Tag>
+		<English>A seasoned Mage. Keep it behind your front line and let the spells do the work.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ADEPT_HELP</Tag>
+		<English>[ICON_BULLET]Learns sources with the Learn button when it levels up, each while a Ley Well of that source is joined to your capital[NEWLINE][ICON_BULLET]Casts the tier 1 and 2 spells of every source it has learned[NEWLINE][ICON_BULLET]Trained only in a city with a Mage Guild; starts with a Star Wand[NEWLINE][ICON_BULLET]Upgrades to the Archmage</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ARCHMAGE</Tag>
+		<English>Archmage</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ARCHMAGE_PEDIA</Tag>
+		<English>The Archmage (8 strength, 150 hammers, Scholar Halls) is trained in a city with both a Mage Guild and a Mage College, and starts with a Star Wand that never burns out. Mages learn sources with the Learn button beside their spells when they level up (Life, Celestial, Mind, Spirit, Primal, any they like; each needs a Ley Well of that source connected to your capital when it is picked) and cast the spells of tiers 1 to 3 of every source they have learned. You may have 4.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ARCHMAGE_STRATEGY</Tag>
+		<English>Your strongest spellcaster, and a rare one. Guard it well.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ARCHMAGE_HELP</Tag>
+		<English>[ICON_BULLET]Learns sources with the Learn button when it levels up, each while a Ley Well of that source is joined to your capital[NEWLINE][ICON_BULLET]Casts the tier 1 to 3 spells of every source it has learned[NEWLINE][ICON_BULLET]Trained only in a city with a Mage Guild and a Mage College[NEWLINE][ICON_BULLET]Its Star Wand never burns out</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_STAR_CHILD</Tag>
+		<English>Star Child</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_STAR_CHILD_PEDIA</Tag>
+		<English>Summoned by the Celestial spell Star Child. Strength 4, 2 moves. It stays for good, gains experience and promotions as usual, costs upkeep like any unit and cannot be upgraded or built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_STAR_CHILD_STRATEGY</Tag>
+		<English>A free scout or guard from the stars.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_STAR_CHILD_HELP</Tag>
+		<English>[ICON_BULLET]Summoned by Star Child; stays for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT</Tag>
+		<English>Ancestor Spirit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_PEDIA</Tag>
+		<English>Two Ancestor Spirits answer the Spirit spell Call the Ancestors and fade after 5 turns. They start at strength 10; each time the same caster calls them again they come 1 stronger, up to 30. The caster cannot call them again while any of its spirits remain.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_STRATEGY</Tag>
+		<English>Strike with them while they last.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_HELP</Tag>
+		<English>[ICON_BULLET]Summoned in pairs by Call the Ancestors; fades after 5 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_CELESTIAL</Tag>
+		<English>Celestial</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_CELESTIAL_HELP</Tag>
+		<English>[ICON_BULLET]Lets this unit cast Celestial spells: Star Child (tier 1, 50 mana), Starfall (tier 2, 100) and Celestial Gate (tier 3, 300), as far as the unit's own tier reaches[NEWLINE][ICON_BULLET]Needs a Celestial Ley Well joined to your capital when it is learned (with the Learn button, when the unit levels up); kept for good afterwards</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_CELESTIAL</Tag>
+		<English>Celestial Attuned</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_CELESTIAL_HELP</Tag>
+		<English>[ICON_BULLET]When this unit has a level-up waiting, a Learn Celestial button appears beside its spells (no other source)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_LIFE</Tag>
+		<English>Life</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_LIFE_HELP</Tag>
+		<English>[ICON_BULLET]Lets this unit cast Life spells: Mending Light (tier 1, 50 mana), Bountiful Harvest (tier 2, 100) and Sanctuary of Life (tier 3, 300), as far as the unit's own tier reaches[NEWLINE][ICON_BULLET]Needs a Life Ley Well joined to your capital when it is learned (with the Learn button, when the unit levels up); kept for good afterwards</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_LIFE</Tag>
+		<English>Life Attuned</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_LIFE_HELP</Tag>
+		<English>[ICON_BULLET]When this unit has a level-up waiting, a Learn Life button appears beside its spells (no other source)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_MIND</Tag>
+		<English>Mind</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_MIND_HELP</Tag>
+		<English>[ICON_BULLET]Lets this unit cast Mind spells: Mind Share (tier 1, 50 mana), Insight (tier 2, 100) and Dominate (tier 3, 300), as far as the unit's own tier reaches[NEWLINE][ICON_BULLET]Needs a Mind Ley Well joined to your capital when it is learned (with the Learn button, when the unit levels up); kept for good afterwards</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_MIND</Tag>
+		<English>Mind Attuned</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_MIND_HELP</Tag>
+		<English>[ICON_BULLET]When this unit has a level-up waiting, a Learn Mind button appears beside its spells (no other source)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_SPIRIT</Tag>
+		<English>Spirit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_SPIRIT_HELP</Tag>
+		<English>[ICON_BULLET]Lets this unit cast Spirit spells: Spirit Shift (tier 1, 50 mana), Ghost Step (tier 2, 100) and Call the Ancestors (tier 3, 300), as far as the unit's own tier reaches[NEWLINE][ICON_BULLET]Needs a Spirit Ley Well joined to your capital when it is learned (with the Learn button, when the unit levels up); kept for good afterwards</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_SPIRIT</Tag>
+		<English>Spirit Attuned</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_SPIRIT_HELP</Tag>
+		<English>[ICON_BULLET]When this unit has a level-up waiting, a Learn Spirit button appears beside its spells (no other source)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_PRIMAL</Tag>
+		<English>Primal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOURCE_PRIMAL_HELP</Tag>
+		<English>[ICON_BULLET]Lets this unit cast Primal spells: Earth Shake (tier 1, 50 mana), Flameball (tier 2, 100) and Worldbreaker (tier 3, 300), as far as the unit's own tier reaches[NEWLINE][ICON_BULLET]Needs a Primal Ley Well joined to your capital when it is learned (with the Learn button, when the unit levels up); kept for good afterwards</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_PRIMAL</Tag>
+		<English>Primal Attuned</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ATTUNE_PRIMAL_HELP</Tag>
+		<English>[ICON_BULLET]When this unit has a level-up waiting, a Learn Primal button appears beside its spells (no other source)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCANE</Tag>
+		<English>Arcane</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCANE_HELP</Tag>
+		<English>[ICON_BULLET]When this Mage has a level-up waiting, a Learn button for each source (Life, Celestial, Mind, Spirit, Primal) appears beside its spells; a source can be learned while a Ley Well of it is joined to your capital</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPIRIT_SHIFT</Tag>
+		<English>Spirit Shift</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPIRIT_SHIFT_HELP</Tag>
+		<English>[ICON_BULLET]Given by the Spirit spell Spirit Shift, once per unit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GHOST_STEP</Tag>
+		<English>Ghost Step</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GHOST_STEP_HELP</Tag>
+		<English>[ICON_BULLET]Given by the Spirit spell Ghost Step, once per unit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_INSIGHT</Tag>
+		<English>Insight</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_INSIGHT_PEDIA</Tag>
+		<English>Left by the Mind spell Insight: +25% research in this city for 5 turns. Casting Insight again here restarts the 5 turns. It cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_INSIGHT_HELP</Tag>
+		<English>From the spell Insight, for 5 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEY_MASTERY_HELP</Tag>
+		<English>[ICON_BULLET]Every Aegis has it while you own a Ley Well on all five kinds of source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_1_HELP</Tag>
+		<English>[ICON_BULLET]Aegis III, IV and V get +4% strength for each intact Ley Well you own when they are built (up to 25 wells); this promotion is the +4% part of it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_2_HELP</Tag>
+		<English>[ICON_BULLET]Aegis III, IV and V get +4% strength for each intact Ley Well you own when they are built (up to 25 wells); this promotion is the +8% part of it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_3_HELP</Tag>
+		<English>[ICON_BULLET]Aegis III, IV and V get +4% strength for each intact Ley Well you own when they are built (up to 25 wells); this promotion is the +16% part of it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_4_HELP</Tag>
+		<English>[ICON_BULLET]Aegis III, IV and V get +4% strength for each intact Ley Well you own when they are built (up to 25 wells); this promotion is the +32% part of it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MANA_BOUND_5_HELP</Tag>
+		<English>[ICON_BULLET]Aegis III, IV and V get +4% strength for each intact Ley Well you own when they are built (up to 25 wells); this promotion is the +64% part of it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CIRCLE_BOUND_HELP</Tag>
+		<English>[ICON_BULLET]Aegis built in a Binding Circle city once you know the Art of War</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ASHBORN_HELP</Tag>
+		<English>[ICON_BULLET]Fighting units built in a city with a Hollow Sun Monastery</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_EAGLE_CARRY_HELP</Tag>
+		<English>[ICON_BULLET]Tamed Eagles, once you know Farsight Lenses</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_EAGLE_SEA_HELP</Tag>
+		<English>[ICON_BULLET]Meant to let an Eagle fly over water; the base game may ignore it</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAIN_DISCOUNT_HELP</Tag>
+		<English>[ICON_BULLET]Upgrading this unit costs 20% less</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_CELESTIAL</Tag>
+		<English>Ley Link: Celestial</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_CELESTIAL_HELP</Tag>
+		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Celestial Nexus, so this unit may learn the Celestial promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Celestial promotion already learned is kept for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_LIFE</Tag>
+		<English>Ley Link: Life</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_LIFE_HELP</Tag>
+		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Life Fountain, so this unit may learn the Life promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Life promotion already learned is kept for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_MIND</Tag>
+		<English>Ley Link: Mind</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_MIND_HELP</Tag>
+		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Mind Mirror, so this unit may learn the Mind promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Mind promotion already learned is kept for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_SPIRIT</Tag>
+		<English>Ley Link: Spirit</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_SPIRIT_HELP</Tag>
+		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Spirit Gate, so this unit may learn the Spirit promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Spirit promotion already learned is kept for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_PRIMAL</Tag>
+		<English>Ley Link: Primal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEYLINK_PRIMAL_HELP</Tag>
+		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Primal Convergence, so this unit may learn the Primal promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Primal promotion already learned is kept for good</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MAGIC</Tag>
+		<English>Magical (Mage)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_RELIGIOUS</Tag>
+		<English>Religious (Support)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_AEGIS</Tag>
+		<English>Magical (Combat)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_PALADIN</Tag>
+		<English>Religious (Combat)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ANTIMAGE1</Tag>
+		<English>Antimage I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ANTIMAGE2</Tag>
+		<English>Antimage II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FAITHBREAKER1</Tag>
+		<English>Faithbreaker I</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FAITHBREAKER2</Tag>
+		<English>Faithbreaker II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STORMCALLER</Tag>
+		<English>Stormcaller</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STORMCALLER_HELP</Tag>
+		<English>[ICON_BULLET]Can cast Lightning Bolt: the strongest enemy unit on a tile up to 2 away loses 30% of its health (can kill). Once per turn, uses the attack. Costs 50 mana for mages, 100 for other units, rising with each cast.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCANE_FOCUS</Tag>
+		<English>Arcane Focus</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCANE_FOCUS_HELP</Tag>
+		<English>[ICON_BULLET]Every spell this unit casts costs 25 mana less.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SECOND_CALLING</Tag>
+		<English>Second Calling</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SECOND_CALLING_HELP</Tag>
+		<English>[ICON_BULLET]This unit can use each of its limited faith actions (such as spreading its faith) one more time. Adds to The Thousand Spires, so up to 3.[NEWLINE][ICON_BULLET]On the Ember Prelate or the Dread Marshal: the first time he falls, he rises again by himself in his wonder's city 3 turns later, without the Rekindling.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WARD_LINE</Tag>
+		<English>Ward Line</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WARD_LINE_HELP</Tag>
+		<English>[ICON_BULLET]Your units on this unit's tile take 25% less damage from damage spells (Starfall, Flameball, Worldbreaker, Lightning Bolt).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ASH_FIGHTER</Tag>
+		<English>Ash Fighter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_HELLSPAWN</Tag>
+		<English>Hellspawn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_PALADIN_HOLY</Tag>
+		<English>Religious (Combat, Holy)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_PALADIN_UNHOLY</Tag>
+		<English>Religious (Combat, Unholy)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_RELIGIOUS_HOLY</Tag>
+		<English>Religious (Support, Holy)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_RELIGIOUS_UNHOLY</Tag>
+		<English>Religious (Support, Unholy)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CRUSADER</Tag>
+		<English>Crusader</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DESECRATOR</Tag>
+		<English>Desecrator</English>
+	</TEXT>
+</Civ4GameText>
