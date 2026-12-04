@@ -1,9 +1,15 @@
-ASHES OF ARMAGEDDON 10.17  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.18  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.17". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.17"
+Folder name: "AshesOfArmageddon_10.18". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.18"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.18
+- Music: the 10 classic Age of Empires songs, Under Cover of Night, and Solar Sailer join the playlist; Bach, Beethoven, Mozart, and the light Renaissance dances are gone (48 songs in all).
+- Every song plays from the start: each game opens with Conquest, alternates Civ IV and Age of Empires songs, then the rest of the Civ IV songs, then Under Cover of Night, and Solar Sailer last. Unbowed opens with Northmen, the Miserere, and Media Vita first.
+- Music panel: a back button (<<). On the first song it goes straight to Solar Sailer.
+- Unbowed's Free North win now counts as a Concord victory, so the custom game list has no extra victory.
 
 NEW IN 10.17
 - Sundered Realm is first on the map list and no longer starts civs near the map's edges. Smugglers_Maw.py is now The_Smugglers_Maw.py; delete the old file if you copy over an old folder.

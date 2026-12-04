@@ -13,37 +13,41 @@ gc = CyGlobalContext()
 # Songs that fit the mod: the ancient, classical, medieval and renaissance soundtracks. The industrial and modern
 # pieces (Brahms, Dvorak, John Adams and so on) are left out.
 PLAYLIST = [
+	("AS2D_UNDER_COVER_NIGHT", u"Under Cover of Night"),
+	("AS2D_SOLAR_SAILER", u"Solar Sailer"),
+	("AS2D_AOE_CLASSIC_1", u"Conquest"), ("AS2D_AOE_CLASSIC_2", u"Awakening Spirits"),
+	("AS2D_AOE_CLASSIC_3", u"Dawn of a New Age"), ("AS2D_AOE_CLASSIC_4", u"The Wind Gods"),
+	("AS2D_AOE_CLASSIC_5", u"The Emergence"), ("AS2D_AOE_CLASSIC_6", u"The Journey"),
+	("AS2D_AOE_CLASSIC_7", u"A New Day"), ("AS2D_AOE_CLASSIC_8", u"Egyptian Hymn"),
+	("AS2D_AOE_CLASSIC_9", u"The Capture"), ("AS2D_AOE_CLASSIC_10", u"New Technology"),
 	("AS2D_ANCIENT_SOUNDTRACK_1", u"Ancient Theme I"), ("AS2D_ANCIENT_SOUNDTRACK_2", u"Ancient Theme II"),
 	("AS2D_ANCIENT_SOUNDTRACK_3", u"Ancient Theme III"), ("AS2D_ANCIENT_SOUNDTRACK_4", u"Ancient Theme IV"),
-	("AS2D_SONG_ALEXANDER", u"Alexander"), ("AS2D_SONG_VIKING", u"Northmen"), ("AS2D_SONG_ROME", u"Legions"),
-	("AS2D_SONG_PELOPONNESIAN", u"Peloponnesian"), ("AS2D_SONG_CIV_III_MID_ROME", u"Old Empire"),
-	("AS2D_SONG_CIV_III_ANC_EUROPE", u"Ancient Forests"), ("AS2D_SONG_CIV_III_ANC_ROME", u"Ancient Marble"),
-	("AS2D_SONG_CIV_III_MID_EUROPE", u"Middle Kingdoms"), ("AS2D_SONG_CIV_III_MOD_CELTIC", u"Celtic Hills"),
-	("AS2D_SONG_CONQUESTS_FANTASY1", u"Fantasy I"), ("AS2D_SONG_CONQUESTS_FANTASY2", u"Fantasy II"),
-	("AS2D_SONG_CONQUESTS_ROMAN", u"Conquest"), ("AS2D_SONG_DIP_EC_EARLY_PEACE", u"Eastern Peace"),
-	("AS2D_SONG_DIP_EC_EARLY_WAR", u"Eastern War"), ("AS2D_SONG_DIP_EU_LATE_PEACE", u"Western Peace"),
-	("AS2D_SONG_DIP_EU_LATE_WAR", u"Western War"), ("AS2D_SONG_DIP_GR_EARLY_PEACE", u"Southern Peace"),
-	("AS2D_SONG_BARBARIAN", u"Barbarian"), ("AS2D_SONG_DIP_GR_EARLY_WAR", u"Southern War"),
-	("AS2D_ALLEGRI_MISERERE", u"Allegri: Miserere"), ("AS2D_ANONYMOUS_AY_SANTA_MARIA", u"Ay Santa Maria"),
-	("AS2D_ANONYMOUS_LA_GAMBA", u"La Gamba"), ("AS2D_BRUMEL_GLORIA", u"Brumel: Gloria"),
-	("AS2D_CHANT_DEUS", u"Chant: Deus"), ("AS2D_CHANT_LAUDATE", u"Chant: Laudate"), ("AS2D_CHANT_REGEN", u"Chant: Regina"),
-	("AS2D_DE_LA_TORRE_ALTA", u"De la Torre: Alta"), ("AS2D_DESPREZ_EL_GRILLO", u"Desprez: El Grillo"),
-	("AS2D_DESPREZ_LAMENT", u"Desprez: Lament"), ("AS2D_LASSUS_ALMA_REDEMPTORIS", u"Lassus: Alma Redemptoris"),
-	("AS2D_OCKEGHEM_INTEMERATA", u"Ockeghem: Intemerata"), ("AS2D_OCKEGHEM_KYRIE", u"Ockeghem: Kyrie"),
-	("AS2D_ORTIZ_RECERCADA", u"Ortiz: Recercada"), ("AS2D_PALESTRINA_CREDO", u"Palestrina: Credo"),
-	("AS2D_PALESTRINA_GLORIA", u"Palestrina: Gloria"), ("AS2D_PRAETORIUS_BALLET", u"Praetorius: Ballet"),
-	("AS2D_PRAETORIUS_BRANSLE", u"Praetorius: Bransle"), ("AS2D_PRAETORIUS_VOLTE", u"Praetorius: Volte"),
-	("AS2D_SHEPPARD_MEDIA_VITA", u"Sheppard: Media Vita"),
-	("AS2D_BACH_ALLEGRO", u"Bach: Allegro"), ("AS2D_BACH_ALLEGRO_ASSAI", u"Bach: Allegro Assai"),
-	("AS2D_BACH_ALLEMANDE", u"Bach: Allemande"), ("AS2D_BACH_BOUREE", u"Bach: Bouree"),
-	("AS2D_BACH_BRANDENBURG_2_3", u"Bach: Brandenburg 2"), ("AS2D_BACH_BRANDENBURG_3_1", u"Bach: Brandenburg 3"),
-	("AS2D_BACH_BRANDENBURG_4_1", u"Bach: Brandenburg 4"), ("AS2D_BACH_BRANDENBURG_6_1", u"Bach: Brandenburg 6"),
-	("AS2D_BACH_BRANDENBURG_6_3", u"Bach: Brandenburg 6, III"), ("AS2D_BACH_GIGUE", u"Bach: Gigue"),
-	("AS2D_BACH_LARGO", u"Bach: Largo"), ("AS2D_BACH_MENUET", u"Bach: Menuet"), ("AS2D_BACH_SARABANDE", u"Bach: Sarabande"),
-	("AS2D_BEETHOVEN_ALLEGRETTO", u"Beethoven: Allegretto"), ("AS2D_BEETHOVEN_ANDANTE", u"Beethoven: Andante"),
-	("AS2D_BEETHOVEN_ROMANCE_1", u"Beethoven: Romance"), ("AS2D_MOZART_ADAGIO", u"Mozart: Adagio"),
-	("AS2D_MOZART_ANDANTE", u"Mozart: Andante"), ("AS2D_MOZART_ROMANCE", u"Mozart: Romance")]
+	("AS2D_SONG_ALEXANDER", u"Alexander"), ("AS2D_SONG_VIKING", u"Northmen"),
+	("AS2D_SONG_ROME", u"Legions"), ("AS2D_SONG_PELOPONNESIAN", u"Peloponnesian"),
+	("AS2D_SONG_CIV_III_MID_ROME", u"Old Empire"), ("AS2D_SONG_CIV_III_ANC_EUROPE", u"Ancient Forests"),
+	("AS2D_SONG_CIV_III_ANC_ROME", u"Ancient Marble"), ("AS2D_SONG_CIV_III_MID_EUROPE", u"Middle Kingdoms"),
+	("AS2D_SONG_CIV_III_MOD_CELTIC", u"Celtic Hills"), ("AS2D_SONG_CONQUESTS_FANTASY1", u"Fantasy I"),
+	("AS2D_SONG_CONQUESTS_FANTASY2", u"Fantasy II"), ("AS2D_SONG_CONQUESTS_ROMAN", u"Roman Conquest"),
+	("AS2D_SONG_DIP_EC_EARLY_PEACE", u"Eastern Peace"), ("AS2D_SONG_DIP_EC_EARLY_WAR", u"Eastern War"),
+	("AS2D_SONG_DIP_EU_LATE_PEACE", u"Western Peace"), ("AS2D_SONG_DIP_EU_LATE_WAR", u"Western War"),
+	("AS2D_SONG_DIP_GR_EARLY_PEACE", u"Southern Peace"), ("AS2D_SONG_BARBARIAN", u"Barbarian"),
+	("AS2D_SONG_DIP_GR_EARLY_WAR", u"Southern War"), ("AS2D_ALLEGRI_MISERERE", u"Allegri: Miserere"),
+	("AS2D_ANONYMOUS_AY_SANTA_MARIA", u"Ay Santa Maria"), ("AS2D_BRUMEL_GLORIA", u"Brumel: Gloria"),
+	("AS2D_CHANT_DEUS", u"Chant: Deus"), ("AS2D_CHANT_LAUDATE", u"Chant: Laudate"),
+	("AS2D_CHANT_REGEN", u"Chant: Regina"), ("AS2D_DESPREZ_LAMENT", u"Desprez: Lament"),
+	("AS2D_LASSUS_ALMA_REDEMPTORIS", u"Lassus: Alma Redemptoris"), ("AS2D_OCKEGHEM_INTEMERATA", u"Ockeghem: Intemerata"),
+	("AS2D_OCKEGHEM_KYRIE", u"Ockeghem: Kyrie"), ("AS2D_PALESTRINA_CREDO", u"Palestrina: Credo"),
+	("AS2D_PALESTRINA_GLORIA", u"Palestrina: Gloria"), ("AS2D_SHEPPARD_MEDIA_VITA", u"Sheppard: Media Vita")]
 
+FIRST_SONG = "AS2D_AOE_CLASSIC_1"   # 10.18: Conquest opens every game
+
+def FIRST_SONG_I():
+	for k in range(len(PLAYLIST)):
+		if PLAYLIST[k][0] == FIRST_SONG:
+			return k
+	return -1
+
+LAST_SONG = "AS2D_SOLAR_SAILER"     # 10.18: always the last song of a shuffled pass
 X_RIGHT = 262      # the panel's distance from the right edge of the screen
 Y_TOP = 64
 W = 250
@@ -52,22 +56,26 @@ MAX_SONG = 540     # 10.17: if a song's length can't be read, move on after 9 mi
 GRACE = 4.0        # seconds after a song starts before "not playing" is believed (it takes a moment to load)
 
 _m = {'h': -1, 'i': -1, 'order': [], 'start': 0.0, 'vol': 0.8, 'min': 0, 'last': 0.0, 'built': 0, 'shown': None,
-      'labels': {}, 'canStop': 1, 'canVol': 1, 'dead': 0, 'fresh': 1, 'fixed': 0, 'len': 0}
+      'labels': {}, 'canStop': 1, 'canVol': 1, 'dead': 0, 'fresh': 1, 'fixed': 0, 'len': 0, 'hist': []}
 
-# Unbowed plays this set order (Northmen, Miserere, Media Vita first), then starts over. Songs not named here follow.
-SCENARIO_ORDER = ("AS2D_SONG_VIKING", "AS2D_ALLEGRI_MISERERE", "AS2D_SHEPPARD_MEDIA_VITA",
-	"AS2D_SONG_CIV_III_MOD_CELTIC", "AS2D_ANCIENT_SOUNDTRACK_1", "AS2D_SONG_BARBARIAN", "AS2D_SONG_CIV_III_ANC_EUROPE",
-	"AS2D_CHANT_DEUS", "AS2D_SONG_CONQUESTS_FANTASY1", "AS2D_SONG_DIP_EU_LATE_WAR", "AS2D_ANCIENT_SOUNDTRACK_2",
-	"AS2D_OCKEGHEM_KYRIE", "AS2D_SONG_CIV_III_MID_EUROPE", "AS2D_SONG_DIP_GR_EARLY_WAR", "AS2D_DESPREZ_LAMENT",
-	"AS2D_SONG_CONQUESTS_FANTASY2", "AS2D_ANCIENT_SOUNDTRACK_3", "AS2D_SONG_ALEXANDER", "AS2D_CHANT_LAUDATE",
-	"AS2D_SONG_DIP_EU_LATE_PEACE", "AS2D_SONG_ROME", "AS2D_PALESTRINA_CREDO", "AS2D_ANCIENT_SOUNDTRACK_4",
-	"AS2D_SONG_DIP_EC_EARLY_WAR", "AS2D_LASSUS_ALMA_REDEMPTORIS", "AS2D_SONG_PELOPONNESIAN", "AS2D_CHANT_REGEN",
-	"AS2D_SONG_CONQUESTS_ROMAN", "AS2D_OCKEGHEM_INTEMERATA", "AS2D_SONG_CIV_III_ANC_ROME", "AS2D_SONG_DIP_GR_EARLY_PEACE",
-	"AS2D_BRUMEL_GLORIA", "AS2D_SONG_CIV_III_MID_ROME", "AS2D_SONG_DIP_EC_EARLY_PEACE", "AS2D_PALESTRINA_GLORIA")
+# Unbowed opens with these three songs, then the standard playlist (10.18).
+SCENARIO_ORDER = ("AS2D_SONG_VIKING", "AS2D_ALLEGRI_MISERERE", "AS2D_SHEPPARD_MEDIA_VITA")
 
 # 10.17: each song's length, read once from its file's header, so the next song starts when one ends even if the
 # game keeps saying a finished song is still playing. Reads a few bytes when a song starts; nothing per turn.
 SONG_FILES = {
+	"AS2D_UNDER_COVER_NIGHT": "Sounds/Custom/UnderCoverOfNight_1",
+	"AS2D_SOLAR_SAILER": "Sounds/Custom/SolarSailer_1",
+	"AS2D_AOE_CLASSIC_1": "Sounds/AgeOfEmpires/AoeClassic1_1",
+	"AS2D_AOE_CLASSIC_2": "Sounds/AgeOfEmpires/AoeClassic2_1",
+	"AS2D_AOE_CLASSIC_3": "Sounds/AgeOfEmpires/AoeClassic3_1",
+	"AS2D_AOE_CLASSIC_4": "Sounds/AgeOfEmpires/AoeClassic4_1",
+	"AS2D_AOE_CLASSIC_5": "Sounds/AgeOfEmpires/AoeClassic5_1",
+	"AS2D_AOE_CLASSIC_6": "Sounds/AgeOfEmpires/AoeClassic6_1",
+	"AS2D_AOE_CLASSIC_7": "Sounds/AgeOfEmpires/AoeClassic7_1",
+	"AS2D_AOE_CLASSIC_8": "Sounds/AgeOfEmpires/AoeClassic8_1",
+	"AS2D_AOE_CLASSIC_9": "Sounds/AgeOfEmpires/AoeClassic9_1",
+	"AS2D_AOE_CLASSIC_10": "Sounds/AgeOfEmpires/AoeClassic10_1",
 	"AS2D_ANCIENT_SOUNDTRACK_1": "Sounds/Soundtrack/Classical/AncientSoundtrack1",
 	"AS2D_ANCIENT_SOUNDTRACK_2": "Sounds/Soundtrack/Classical/AncientSoundtrack2",
 	"AS2D_ANCIENT_SOUNDTRACK_3": "Sounds/Soundtrack/Classical/AncientSoundtrack3",
@@ -93,43 +101,17 @@ SONG_FILES = {
 	"AS2D_SONG_DIP_GR_EARLY_WAR": "Sounds/Soundtrack/DipGREarlyWar",
 	"AS2D_ALLEGRI_MISERERE": "Sounds/Soundtrack/Medieval/AllegriMiserere",
 	"AS2D_ANONYMOUS_AY_SANTA_MARIA": "Sounds/Soundtrack/Medieval/AnonymousAySantaMaria",
-	"AS2D_ANONYMOUS_LA_GAMBA": "Sounds/Soundtrack/Medieval/AnonymousLaGamba",
 	"AS2D_BRUMEL_GLORIA": "Sounds/Soundtrack/Medieval/BrumelGloria",
 	"AS2D_CHANT_DEUS": "Sounds/Soundtrack/Medieval/ChantDeus",
 	"AS2D_CHANT_LAUDATE": "Sounds/Soundtrack/Medieval/ChantLaudate",
 	"AS2D_CHANT_REGEN": "Sounds/Soundtrack/Medieval/ChantRegen",
-	"AS2D_DE_LA_TORRE_ALTA": "Sounds/Soundtrack/Medieval/DeLaTorreAlta",
-	"AS2D_DESPREZ_EL_GRILLO": "Sounds/Soundtrack/Medieval/DesprezElGrillo",
 	"AS2D_DESPREZ_LAMENT": "Sounds/Soundtrack/Medieval/DesprezLament",
 	"AS2D_LASSUS_ALMA_REDEMPTORIS": "Sounds/Soundtrack/Medieval/LassusAlmaRedemptorisMater",
 	"AS2D_OCKEGHEM_INTEMERATA": "Sounds/Soundtrack/Medieval/OckeghemIntemerata",
 	"AS2D_OCKEGHEM_KYRIE": "Sounds/Soundtrack/Medieval/OckeghemKyrie",
-	"AS2D_ORTIZ_RECERCADA": "Sounds/Soundtrack/Medieval/OrtizRecercada",
 	"AS2D_PALESTRINA_CREDO": "Sounds/Soundtrack/Medieval/PalestrinaCredo",
 	"AS2D_PALESTRINA_GLORIA": "Sounds/Soundtrack/Medieval/PalestrinaGloria",
-	"AS2D_PRAETORIUS_BALLET": "Sounds/Soundtrack/Medieval/PraetoriusBallet",
-	"AS2D_PRAETORIUS_BRANSLE": "Sounds/Soundtrack/Medieval/PraetoriusBransle",
-	"AS2D_PRAETORIUS_VOLTE": "Sounds/Soundtrack/Medieval/PraetoriusVolte",
 	"AS2D_SHEPPARD_MEDIA_VITA": "Sounds/Soundtrack/Medieval/SheppardMediaVita",
-	"AS2D_BACH_ALLEGRO": "Sounds/Soundtrack/Renaissance/BachAllegroAssai",
-	"AS2D_BACH_ALLEGRO_ASSAI": "Sounds/Soundtrack/Renaissance/BachAllegro",
-	"AS2D_BACH_ALLEMANDE": "Sounds/Soundtrack/Renaissance/BachAllemande",
-	"AS2D_BACH_BOUREE": "Sounds/Soundtrack/Renaissance/BachBouree",
-	"AS2D_BACH_BRANDENBURG_2_3": "Sounds/Soundtrack/Renaissance/BachBrandenburg2 3",
-	"AS2D_BACH_BRANDENBURG_3_1": "Sounds/Soundtrack/Renaissance/BachBrandenburg3 1",
-	"AS2D_BACH_BRANDENBURG_4_1": "Sounds/Soundtrack/Renaissance/BachBrandenburg4 1",
-	"AS2D_BACH_BRANDENBURG_6_1": "Sounds/Soundtrack/Renaissance/BachBrandenburg6 1",
-	"AS2D_BACH_BRANDENBURG_6_3": "Sounds/Soundtrack/Renaissance/BachBrandenburg6 3",
-	"AS2D_BACH_GIGUE": "Sounds/Soundtrack/Renaissance/BachGigue",
-	"AS2D_BACH_LARGO": "Sounds/Soundtrack/Renaissance/BachLargo",
-	"AS2D_BACH_MENUET": "Sounds/Soundtrack/Renaissance/BachMenuet",
-	"AS2D_BACH_SARABANDE": "Sounds/Soundtrack/Renaissance/BachSarabande",
-	"AS2D_BEETHOVEN_ALLEGRETTO": "Sounds/Soundtrack/Renaissance/BeethovenAllegretto",
-	"AS2D_BEETHOVEN_ANDANTE": "Sounds/Soundtrack/Renaissance/BeethovenAndante",
-	"AS2D_BEETHOVEN_ROMANCE_1": "Sounds/Soundtrack/Renaissance/BeethovenRomance1",
-	"AS2D_MOZART_ADAGIO": "Sounds/Soundtrack/Renaissance/MozartAdagio",
-	"AS2D_MOZART_ANDANTE": "Sounds/Soundtrack/Renaissance/MozartAndante",
-	"AS2D_MOZART_ROMANCE": "Sounds/Soundtrack/Renaissance/MozartRomance",
 }
 _len = {}
 _roots = []
@@ -246,11 +228,6 @@ def _isUnbowed():
 	except:
 		return False
 
-def _fixedOrder():
-	ids = [PLAYLIST[i][0] for i in range(len(PLAYLIST))]
-	first = [ids.index(n) for n in SCENARIO_ORDER if n in ids]
-	return first + [i for i in range(len(PLAYLIST)) if i not in first]
-
 def _stop():
 	if _m['h'] >= 0:
 		try:
@@ -259,25 +236,27 @@ def _stop():
 			_m['canStop'] = 0
 	_m['h'] = -1
 
-# 10.17: outside Unbowed the playlist follows your era: each era adds its songs to the earlier ones.
+# 10.18: outside Unbowed every song plays from the start; later eras' songs come later in each pass.
 SONG_ERA_CLASSICAL = ("AS2D_SONG_ALEXANDER", "AS2D_SONG_ROME", "AS2D_SONG_PELOPONNESIAN", "AS2D_SONG_CIV_III_MID_ROME",
 	"AS2D_SONG_CONQUESTS_ROMAN", "AS2D_SONG_DIP_GR_EARLY_PEACE", "AS2D_SONG_DIP_GR_EARLY_WAR",
 	"AS2D_SONG_DIP_EC_EARLY_PEACE", "AS2D_SONG_DIP_EC_EARLY_WAR")
 SONG_ERA_MEDIEVAL = ("AS2D_SONG_CIV_III_MID_EUROPE", "AS2D_SONG_DIP_EU_LATE_PEACE", "AS2D_SONG_DIP_EU_LATE_WAR",
-	"AS2D_ALLEGRI_MISERERE", "AS2D_ANONYMOUS_AY_SANTA_MARIA", "AS2D_ANONYMOUS_LA_GAMBA", "AS2D_BRUMEL_GLORIA",
-	"AS2D_DE_LA_TORRE_ALTA", "AS2D_DESPREZ_EL_GRILLO", "AS2D_DESPREZ_LAMENT", "AS2D_LASSUS_ALMA_REDEMPTORIS",
-	"AS2D_OCKEGHEM_INTEMERATA", "AS2D_OCKEGHEM_KYRIE", "AS2D_ORTIZ_RECERCADA", "AS2D_PALESTRINA_CREDO",
-	"AS2D_PALESTRINA_GLORIA", "AS2D_PRAETORIUS_BALLET", "AS2D_PRAETORIUS_BRANSLE", "AS2D_PRAETORIUS_VOLTE",
+	"AS2D_ALLEGRI_MISERERE", "AS2D_ANONYMOUS_AY_SANTA_MARIA", "AS2D_BRUMEL_GLORIA",
+	"AS2D_DESPREZ_LAMENT", "AS2D_LASSUS_ALMA_REDEMPTORIS",
+	"AS2D_OCKEGHEM_INTEMERATA", "AS2D_OCKEGHEM_KYRIE", "AS2D_PALESTRINA_CREDO",
+	"AS2D_PALESTRINA_GLORIA",
 	"AS2D_SHEPPARD_MEDIA_VITA")
 
+SONG_ERA_RENAISSANCE = ("AS2D_UNDER_COVER_NIGHT", "AS2D_SOLAR_SAILER")    # 10.18: join in the Renaissance era
+
 def songEra(sid):
-	"The era a song joins the playlist: 0 Ancient, 1 Classical, 2 Medieval, 3 Renaissance (Bach, Beethoven, Mozart)."
+	"Where a song falls in the playlist: 0 Ancient, 1 Classical, 2 Medieval, 3 Renaissance (played in that order, shuffled within each)."
+	if sid in SONG_ERA_RENAISSANCE:
+		return 3
 	if sid in SONG_ERA_CLASSICAL:
 		return 1
 	if sid in SONG_ERA_MEDIEVAL:
 		return 2
-	if sid[:9] in ("AS2D_BACH", "AS2D_BEET", "AS2D_MOZA"):
-		return 3
 	return 0
 
 def _era():
@@ -286,22 +265,48 @@ def _era():
 	except:
 		return 9
 
+def _standardOrder(opening, skip):
+	# 10.18: AoE and Civ songs alternate (AoE first) until all 10 AoE songs have played, then the rest
+	# of the Civ songs (by era, shuffled within each), then Under Cover of Night, and Solar Sailer last
+	aoe = [k for k in range(len(PLAYLIST)) if PLAYLIST[k][0][:15] == "AS2D_AOE_CLASSI"]
+	random.shuffle(aoe)
+	if opening and FIRST_SONG_I() in aoe:
+		aoe.remove(FIRST_SONG_I())
+		aoe.insert(0, FIRST_SONG_I())       # every game opens with Conquest
+	civ = []
+	for e in range(3):
+		part = [k for k in range(len(PLAYLIST)) if songEra(PLAYLIST[k][0]) == e and k not in aoe and k not in skip]
+		random.shuffle(part)
+		civ = civ + part
+	end = [k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == "AS2D_UNDER_COVER_NIGHT"] + \
+		[k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == LAST_SONG]
+	order = []
+	while aoe:
+		order.append(aoe.pop(0))
+		if aoe and civ:
+			order.append(civ.pop(0))
+	return order + civ + end
+
 def _next():
 	"Stop the current song and start the next one (the playlist is played in a shuffled order, then shuffled again)."
 	_stop()
-	era = _era()
-	if not _m['fixed'] and era != _m.get('era'):
-		_m['era'] = era
-		_m['order'] = []        # 10.17: a new era opens new songs; shuffle again with them
 	if not _m['order']:
-		if _m['fixed']:
-			_m['order'] = _fixedOrder()
-		else:
-			_m['order'] = [k for k in range(len(PLAYLIST)) if songEra(PLAYLIST[k][0]) <= era]
-			if not _m['order']:
-				_m['order'] = list(range(len(PLAYLIST)))
-			random.shuffle(_m['order'])
-	_m['i'] = _m['order'].pop(0)
+		first = []
+		if _m['fixed'] and _m.get('opening'):
+			# 10.18: Unbowed opens with its three songs, then the standard playlist
+			ids = [PLAYLIST[k][0] for k in range(len(PLAYLIST))]
+			first = [ids.index(n) for n in SCENARIO_ORDER if n in ids]
+		_m['order'] = first + _standardOrder(_m.get('opening'), first)
+	_m['opening'] = 0
+	if _m['i'] >= 0:
+		_m['hist'].append(_m['i'])
+		_m['hist'] = _m['hist'][-20:]
+	_play(_m['order'].pop(0))
+
+def _play(i):
+	"Start song number i of the playlist."
+	_stop()
+	_m['i'] = i
 	try:
 		_m['h'] = _audio().Play2DSound(PLAYLIST[_m['i']][0])
 	except:
@@ -311,6 +316,19 @@ def _next():
 	_setVolume()
 	_m['start'] = time.time()
 	_m['len'] = _songLength(PLAYLIST[_m['i']][0])
+
+def _back():
+	"10.18: the song before this one; on the first song, the last song of the pass (Solar Sailer)."
+	cur = _m['i']
+	if _m['hist']:
+		prev = _m['hist'].pop()
+	else:
+		if not _m['order']:
+			return
+		prev = _m['order'].pop()
+	if cur >= 0:
+		_m['order'].insert(0, cur)
+	_play(prev)
 
 def _setVolume():
 	if _m['h'] < 0:
@@ -343,13 +361,14 @@ def tick():
 	if _m['dead'] > 3:
 		return      # the game would not play our songs: leave the music alone
 	if _m['fresh']:
-		# a game was started or loaded: Unbowed plays its set order; other games shuffle
+		# a game was started or loaded: Unbowed plays its set order; other games shuffle, starting with Conquest
 		_m['fresh'] = 0
-		unb = _isUnbowed()
-		if unb or _m['fixed']:
-			_m['fixed'] = unb
-			_m['order'] = []
-			_stop()
+		_m['fixed'] = _isUnbowed()
+		_m['order'] = []
+		_m['hist'] = []
+		_m['i'] = -1
+		_m['opening'] = 1        # 10.18: every game opens with Conquest (Unbowed keeps its own order)
+		_stop()
 	try:
 		if _m['h'] < 0 or (now - _m['start'] > GRACE and (not _playing() or now - _m['start'] > (_m['len'] or MAX_SONG) + 2)):
 			_next()
@@ -366,7 +385,7 @@ def _label(name, text, x, y, font=2):
 def _button(name, text, x, y):
 	_screen().setText(name, "Background", u"<font=3><color=255,215,120,255>%s</color></font>" % text, CvUtil.FONT_LEFT_JUSTIFY, x, y, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 1, 0)
 
-FULL = ("AoaMusicPanel", "AoaMusicTitle", "AoaMusicTime", "AoaMusicSkip", "AoaMusicDown", "AoaMusicVol", "AoaMusicUp", "AoaMusicMin")
+FULL = ("AoaMusicPanel", "AoaMusicTitle", "AoaMusicTime", "AoaMusicBack", "AoaMusicSkip", "AoaMusicDown", "AoaMusicVol", "AoaMusicUp", "AoaMusicMin")
 SMALL = ("AoaMusicMax",)
 
 def draw():
@@ -382,6 +401,7 @@ def draw():
 		_m['built'] = 1
 		screen.addPanel("AoaMusicPanel", u"", u"", True, False, x, y, W, H, PanelStyles.PANEL_STYLE_MAIN)
 		if _m['canStop']:
+			_button("AoaMusicBack", u"<<", x + 120, y + 26)
 			_button("AoaMusicSkip", u">>", x + 150, y + 26)
 		if _m['canVol']:
 			_button("AoaMusicDown", u"-", x + 184, y + 26)
@@ -396,7 +416,7 @@ def draw():
 		_m['labels'] = {}
 		if want == 'full':
 			for n in FULL:
-				if (n == "AoaMusicSkip" and not _m['canStop']) or (n in ("AoaMusicDown", "AoaMusicUp", "AoaMusicVol") and not _m['canVol']):
+				if (n in ("AoaMusicSkip", "AoaMusicBack") and not _m['canStop']) or (n in ("AoaMusicDown", "AoaMusicUp", "AoaMusicVol") and not _m['canVol']):
 					continue
 				screen.show(n)
 		elif want == 'small':
@@ -423,6 +443,10 @@ def click(name):
 		return False
 	if name == "AoaMusicSkip":
 		_next()
+		if not _m['canStop']:
+			_m['built'] = 0
+	elif name == "AoaMusicBack":
+		_back()
 		if not _m['canStop']:
 			_m['built'] = 0
 	elif name == "AoaMusicDown":

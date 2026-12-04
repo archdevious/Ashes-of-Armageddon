@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "10.17"
+MOD_VERSION        = "10.18"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -1824,7 +1824,7 @@ def unbowedTurn(iPlayer):
 		popup(iPlayer, t)
 	if won:
 		popup(iPlayer, "THE FREE NORTH\n\nYour three cities stand, every free people keeps its borders open to you, and your Archmage stands beside you. The collar is still on its cushion in the Sultan's hall. The north is free.")
-		eWin = iid("VICTORY_UNBOWED")     # 10.15: the scenario's own victory ("wins a Free North Victory")
+		eWin = iid("VICTORY_DIPLOMATIC")     # 10.18: Free North counts as a Concord victory
 		if eWin < 0:
 			eWin = iid("VICTORY_CONQUEST")
 		gc.getGame().setWinner(pPlayer.getTeam(), eWin)

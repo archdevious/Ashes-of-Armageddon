@@ -8,7 +8,7 @@ BeginGame
 	ForceControl=FORCECONTROL_HANDICAP
 	ForceControl=FORCECONTROL_VICTORIES
 	Victory=VICTORY_CONQUEST
-	Victory=VICTORY_UNBOWED
+	Victory=VICTORY_DIPLOMATIC
 	GameTurn=0
 	MaxTurns=0
 	MaxCityElimination=0
