@@ -586,6 +586,14 @@
 		<Spanish>+5% science in all your cities</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_VICTORY_UNBOWED</Tag>
+		<English>Free North</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_UNBOWED_PEDIA</Tag>
+		<English>The Unbowed scenario's own victory: on the same turn, hold your three starting cities, keep open borders with every free people still alive, and have an Archmage with 100 experience.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_VICTORY_BLESSED</Tag>
 		<English>Blessed</English>
 		<French>Blessed</French>

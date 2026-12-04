@@ -2942,7 +2942,9 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_PAPER</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_EDUCATION_QUOTE</Quote>
 			<Sound/>
 			<SoundMP/>

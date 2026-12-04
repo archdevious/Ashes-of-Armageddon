@@ -8,6 +8,7 @@ BeginGame
 	ForceControl=FORCECONTROL_HANDICAP
 	ForceControl=FORCECONTROL_VICTORIES
 	Victory=VICTORY_CONQUEST
+	Victory=VICTORY_UNBOWED
 	GameTurn=0
 	MaxTurns=0
 	MaxCityElimination=0
@@ -45,7 +46,9 @@ BeginTeam
 	ContactWithTeam=1
 	ContactWithTeam=2
 	AtWar=1
+	PermanentWarPeace=1
 	AtWar=2
+	PermanentWarPeace=2
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -79,6 +82,7 @@ BeginTeam
 	ContactWithTeam=0
 	ContactWithTeam=2
 	AtWar=0
+	PermanentWarPeace=0
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -104,6 +108,7 @@ BeginTeam
 	ContactWithTeam=0
 	ContactWithTeam=1
 	AtWar=0
+	PermanentWarPeace=0
 	VassalOfTeam=1
 	RevealMap=0
 EndTeam
@@ -337,7 +342,7 @@ BeginPlayer
 	FlagDecal=
 	WhiteFlag=0
 	CivType=CIVILIZATION_ZULU
-	Color=PLAYERCOLOR_LIGHT_YELLOW
+	Color=PLAYERCOLOR_BROWN
 	ArtStyle=ARTSTYLE_MIDDLE_EAST
 	PlayableCiv=0
 	MinorNationStatus=0
@@ -358,7 +363,7 @@ BeginPlayer
 	FlagDecal=
 	WhiteFlag=0
 	CivType=CIVILIZATION_MALI
-	Color=PLAYERCOLOR_PEACH
+	Color=PLAYERCOLOR_WHITE
 	ArtStyle=ARTSTYLE_MIDDLE_EAST
 	PlayableCiv=0
 	MinorNationStatus=0
@@ -379,7 +384,7 @@ BeginPlayer
 	FlagDecal=
 	WhiteFlag=0
 	CivType=CIVILIZATION_ARABIA
-	Color=PLAYERCOLOR_LIGHT_GREEN
+	Color=PLAYERCOLOR_DARK_RED
 	ArtStyle=ARTSTYLE_MIDDLE_EAST
 	PlayableCiv=0
 	MinorNationStatus=0

@@ -1,9 +1,17 @@
-ASHES OF ARMAGEDDON 10.14  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.15  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.14". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.14"
+Folder name: "AshesOfArmageddon_10.15". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.15"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.15
+- New unit types: Magic (Apprentice, Adept, Archmage) and Religious (all Clerics), each with its own promotions. Clerics can now be promoted.
+- Mages upgrade anywhere in your land (the Mage Guild and Mage College are only needed to train them).
+- Scholar Halls now also needs Sage Wisdom, so the Archmage comes after the Adept.
+- Radiant Knight: strength 11, immune to first strikes, +25% against Hellspawn raiders and the Hollow Sun's Clerics and Paladins; a lore window when you can first train it.
+- Music player: the next song starts within a second when one ends, and the clock counts up.
+- Unbowed: permanent war with the Emberthrone and its vassal, with no war weariness from it; a Radiant Knight in or beside a free people's land gives +1 attitude; the Saga Hall quest (turn 95) tells you where unmet free peoples live; its own Free North victory; new colors for Sandglass, Thunderspear, and the Golden Caravans; a hint in the intro.
 
 NEW IN 10.14
 - Unbowed scenario music: Northmen, then Allegri's Miserere, then Media Vita, then a set playlist (other games still shuffle).

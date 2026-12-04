@@ -745,4 +745,12 @@
 		<Tag>TXT_KEY_PROMOTION_LEYLINK_PRIMAL_HELP</Tag>
 		<English>[ICON_BULLET]Your capital is connected to a Ley Well on a Primal Convergence, so this unit may learn the Primal promotion[NEWLINE][ICON_BULLET]Comes and goes with the connection (checked at the start of your turn); a Primal promotion already learned is kept for good</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MAGIC</Tag>
+		<English>Magic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_RELIGIOUS</Tag>
+		<English>Religious</English>
+	</TEXT>
 </Civ4GameText>

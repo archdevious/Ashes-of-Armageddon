@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "10.14"
+MOD_VERSION        = "10.15"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -1454,6 +1454,7 @@ UNBOWED_REFUSAL = ("THE REFUSAL\n\n"
 	"They came upriver as tribute collectors, weak-willed servants sent to squeeze grain and furs from you so their masters stay pleased with them. Now that you have refused, they have orders to take by force what you would not give.\n\n"
 	"Beyond your basin lie peoples you have never met. The north is free on the day all of this is true at once: your three cities stand, you hold open borders with every free people still alive, and an Archmage of true power (100 experience) walks among you. "
 	"You have 200 years. Lose even one of your three cities and the north falls.\n\n"
+	"Keep the free peoples happy: give in to their requests and never break a deal. Radiant Knights, Harmonious Scroll Clerics, and the Edict of Harmony can help win them over.\n\n"
 	"A people wiped from the world needs no treaty, but every free people lost is one fewer ally against the Emberthrone.\n\n"
 	"A Ley Well on a Mind source already stands beside your capital; use it.")
 UNBOWED_TURNS = ((50, "THE SECOND ENVOY\n\nThe Emberthrone sends another envoy. The collar is larger this time. Your answer is the same."),
@@ -1484,6 +1485,159 @@ def unbowedFree():
 			if civ == t:
 				out.append((i, name, text))
 	return out
+
+def unbowedHeralds(iPlayer, u, free):
+	"10.15: a Radiant Knight in or at the border of a free people's land gives +1 attitude with them while one stays (at most +1 each)."
+	eKnight = iid("UNIT_BYZANTINE_CATAPHRACT")
+	hosts = {}
+	if eKnight >= 0:
+		freeIds = [f[0] for f in free]
+		pMap = CyMap()
+		(pUnit, loop) = gc.getPlayer(iPlayer).firstUnit(False)
+		while pUnit:
+			if not pUnit.isDead() and pUnit.getUnitType() == eKnight:
+				# inside their land, or right at its border (next to one of their tiles)
+				x = pUnit.getX()
+				y = pUnit.getY()
+				for dx in (-1, 0, 1):
+					for dy in (-1, 0, 1):
+						q = pMap.plot(x + dx, y + dy)
+						if not q.isNone():
+							o = q.getOwner()
+							if o in freeIds:
+								hosts[o] = 1
+			(pUnit, loop) = gc.getPlayer(iPlayer).nextUnit(loop, False)
+	had = u.get('herald', [])
+	now = []
+	for i in had + list(hosts.keys()):
+		if i in now:
+			continue
+		want = (i in hosts) and gc.getPlayer(i).isAlive()
+		was = i in had
+		if want != was:
+			try:
+				if want:
+					gc.getPlayer(i).AI_changeAttitudeExtra(iPlayer, 1)
+				else:
+					gc.getPlayer(i).AI_changeAttitudeExtra(iPlayer, -1)
+			except:
+				want = was
+		if want:
+			now.append(i)
+	u['herald'] = now
+
+def radiantLore(iPlayer, eTech):
+	"10.15: a lore window the first time the Galdanari can build the Radiant Knight."
+	p = gc.getPlayer(iPlayer)
+	eUnit = iid("UNIT_BYZANTINE_CATAPHRACT")
+	eClass = iid("UNITCLASS_KNIGHT")
+	if eUnit < 0 or eClass < 0 or not p.isHuman():
+		return
+	if gc.getCivilizationInfo(p.getCivilizationType()).getCivilizationUnits(eClass) != eUnit:
+		return
+	if gc.getUnitInfo(eUnit).getPrereqAndTech() != eTech:
+		return
+	text = ("THE RADIANT KNIGHTS\n\n"
+		"In the cold halls of Galdanar the oldest oath is spoken again. Knights kneel in gilded plate and swear to carry the light "
+		"into every land the Dominion's law has not yet reached: by peace if they can, and by the lance if they must.")
+	if isUnbowed():
+		text = text + "\n\nWhile a Radiant Knight stands in or at the border of a free people's land, that people thinks a little better of you (+1 attitude)."
+	popup(iPlayer, text)
+
+UNBOWED_LEGEND_TURN = 95
+UNBOWED_LEGEND = ("THE UNREACHED\n\n"
+	"Old travelers tell of peoples somewhere beyond the known world whom no envoy of yours has ever reached. "
+	"If the stories are true, they could be valuable allies in the war against the empire.\n\n"
+	"The old songs may hold the way. Build the Saga Hall to learn where they live.")
+# what the Saga Hall's songs say of each free people (the direction is worked out from your capital)
+UNBOWED_SAGA_LINES = {
+	"CIVILIZATION_MALI": "the Golden Caravans, merchant princes whose gold roads cross the dry lands",
+	"CIVILIZATION_ARABIA": "Sandglass, scholars of the dunes who have counted every hour since the Elders left",
+	"CIVILIZATION_VIKING": "the Hrimvald Clans, dwarves on a frozen isle who have never knelt to anyone",
+	"CIVILIZATION_INCA": "the Sky Terraces, dwarves farming a hidden valley beyond the glaciers",
+	"CIVILIZATION_KHMER": "the Verdant Spire, elven wardens of a deep forest",
+	"CIVILIZATION_GREECE": "Olyndros, quarrelsome city-states by the western sea who vote on everything"}
+
+def unbowedUnmet(iPlayer):
+	"The free peoples the player has not met: [(player, civ type)]."
+	pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+	out = []
+	for (i, name, text) in unbowedFree():
+		if not pTeam.isHasMet(gc.getPlayer(i).getTeam()):
+			out.append((i, gc.getCivilizationInfo(gc.getPlayer(i).getCivilizationType()).getType()))
+	return out
+
+def unbowedDirection(fromX, fromY, toX, toY):
+	"Words for where a place lies: 'far to the northeast'. North is up (higher y)."
+	dx = toX - fromX
+	dy = toY - fromY
+	ns = ""
+	ew = ""
+	if dy * 5 > abs(dx) * 2:
+		ns = "north"
+	elif -dy * 5 > abs(dx) * 2:
+		ns = "south"
+	if dx * 5 > abs(dy) * 2:
+		ew = "east"
+	elif -dx * 5 > abs(dy) * 2:
+		ew = "west"
+	d = max(abs(dx), abs(dy))
+	if d > 30:
+		return "far to the " + ns + ew
+	return "to the " + ns + ew
+
+UNBOWED_SAGA_LATE = 105     # a Saga Hall built before the legend (turn 95) shows the way on this turn instead
+
+def unbowedSagaBuilt(pCity):
+	"10.15: a Saga Hall built after the legend popup tells where the free peoples not yet met live."
+	if not isUnbowed():
+		return
+	iPlayer = pCity.getOwner()
+	if not gc.getPlayer(iPlayer).isHuman():
+		return
+	st = getState()
+	u = st.get('unb')
+	if u is None or not u.get('legendShown') or u.get('sagaDone'):
+		return
+	if unbowedReveal(iPlayer):
+		u['sagaDone'] = 1
+		putState(st)
+
+def unbowedReveal(iPlayer):
+	"The Saga popup: each free people not yet met, with a few words and the direction from your capital. False if none."
+	pPlayer = gc.getPlayer(iPlayer)
+	unmet = unbowedUnmet(iPlayer)
+	if not unmet:
+		return False
+	pCap = pPlayer.getCapitalCity()
+	if pCap is None or pCap.isNone():
+		(pCap, it) = pPlayer.firstCity(False)
+	lines = []
+	for (i, civ) in unmet:
+		desc = UNBOWED_SAGA_LINES.get(civ)
+		if desc is None:
+			desc = gc.getPlayer(i).getCivilizationDescription(0)
+		where = ""
+		# the middle of their cities, so a people spread over an isle is placed where the isle is
+		sx = 0
+		sy = 0
+		n = 0
+		(c, it) = gc.getPlayer(i).firstCity(False)
+		while c:
+			sx = sx + c.getX()
+			sy = sy + c.getY()
+			n = n + 1
+			(c, it) = gc.getPlayer(i).nextCity(it, False)
+		if pCap and not pCap.isNone() and n:
+			where = " They live " + unbowedDirection(pCap.getX(), pCap.getY(), sx / n, sy / n) + "."
+		lines.append(desc[0].upper() + desc[1:] + "." + where)
+	if len(lines) == 1:
+		ask = "Send an ambassador in that direction."
+	else:
+		ask = "Send ambassadors in those directions."
+	popup(iPlayer, "THE SAGA OF THE UNREACHED\n\nYour skalds have pieced the old songs together.\n\n" + "\n\n".join(lines)
+		+ "\n\n" + ask + " If they can be found, they could be valuable allies against the empire.")
+	return True
 
 def unbowedArchmage(pPlayer):
 	"The living Archmage with the most experience: (unit, experience), or (None, 0)."
@@ -1573,6 +1727,18 @@ def unbowedCityLost(iOld, pCity):
 	if (pCity.getX(), pCity.getY()) in UNBOWED_CITIES:
 		unbowedLose(iOld, "THE COLLAR\n\n%s has fallen. The envoy returns, and this time there is no one left to refuse him." % pCity.getName())
 
+def unbowedCalm():
+	"10.15: in Unbowed the war with the Emberthrone and its vassal costs you no war weariness. Run after fights and each turn."
+	if not isUnbowed():
+		return
+	try:
+		pTeam = gc.getTeam(0)
+		for t in (1, 2):
+			if pTeam.getWarWeariness(t):
+				pTeam.setWarWeariness(t, 0)
+	except:
+		pass
+
 def unbowedTurn(iPlayer):
 	"Start of the human player's turn in Unbowed: popups, then win or lose. A handful of checks and one pass over your units."
 	if not isUnbowed():
@@ -1584,6 +1750,7 @@ def unbowedTurn(iPlayer):
 		st['unb'] = u
 	if u['over']:
 		return
+	unbowedCalm()
 	pPlayer = gc.getPlayer(iPlayer)
 	pTeam = gc.getTeam(pPlayer.getTeam())
 	turn = gc.getGame().getElapsedGameTurns()     # turns played in this scenario (a Classical start moves the game turn ahead)
@@ -1613,6 +1780,20 @@ def unbowedTurn(iPlayer):
 		if i not in u['met'] and pTeam.isHasMet(gc.getPlayer(i).getTeam()):
 			u['met'].append(i)
 			texts.append(name.upper() + "\n\n" + text)
+	unbowedHeralds(iPlayer, u, free)
+	# 10.15: the legend of the unreached peoples
+	if turn >= UNBOWED_LEGEND_TURN and not u.get('legend'):
+		u['legend'] = 1
+		eEpic = iid("BUILDINGCLASS_NATIONAL_EPIC")
+		if unbowedUnmet(iPlayer) and eEpic >= 0 and pPlayer.getBuildingClassCount(eEpic) == 0:
+			texts.append(UNBOWED_LEGEND)
+			u['legendShown'] = 1
+	if turn >= UNBOWED_SAGA_LATE and u.get('legend') and not u.get('legendShown') and not u.get('sagaDone'):
+		# the Saga Hall was built before the legend: its songs are understood now
+		u['sagaDone'] = 1
+		eEpic = iid("BUILDINGCLASS_NATIONAL_EPIC")
+		if eEpic >= 0 and pPlayer.getBuildingClassCount(eEpic) > 0:
+			unbowedReveal(iPlayer)
 	# the Archmage
 	(arch, xp) = unbowedArchmage(pPlayer)
 	if arch is not None:
@@ -1643,7 +1824,10 @@ def unbowedTurn(iPlayer):
 		popup(iPlayer, t)
 	if won:
 		popup(iPlayer, "THE FREE NORTH\n\nYour three cities stand, every free people keeps its borders open to you, and your Archmage stands beside you. The collar is still on its cushion in the Sultan's hall. The north is free.")
-		gc.getGame().setWinner(pPlayer.getTeam(), iid("VICTORY_CONQUEST"))
+		eWin = iid("VICTORY_UNBOWED")     # 10.15: the scenario's own victory ("wins a Free North Victory")
+		if eWin < 0:
+			eWin = iid("VICTORY_CONQUEST")
+		gc.getGame().setWinner(pPlayer.getTeam(), eWin)
 	elif lost:
 		u['over'] = 0
 		putState(st)
@@ -5310,6 +5494,8 @@ def cannotTrain(pCity, eUnit, bIgnoreCost=False):
 			return slowAIBlocks(pCity)
 		if eUnit == iid("UNIT_AEGIS_LINK"):
 			return True    # a placeholder that keeps the source Aegis from going out of date early; it can never be built
+		if (eUnit == iid("UNIT_AOA_APPRENTICE") or eUnit == iid("UNIT_AOA_ADEPT") or eUnit == iid("UNIT_AOA_ARCHMAGE")) and bIgnoreCost:
+			return False    # 10.15: an upgrade check: a mage upgrades anywhere in your land, like a maul (the buildings are only for training)
 		if eUnit == iid("UNIT_AOA_APPRENTICE") or eUnit == iid("UNIT_AOA_ADEPT"):
 			return not hasBuildingClass(pCity, "BUILDINGCLASS_AOA_MAGE_GUILD")    # 10.5: a Mage Guild
 		if eUnit == iid("UNIT_AOA_ARCHMAGE"):
@@ -7649,6 +7835,14 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		except:
 			pass
 
+	def onGameUpdate(self, argsList):
+		# 10.15: the music player's clock. Called many times a second; the player itself only works once a second.
+		try:
+			import AoaMusic_1
+			AoaMusic_1.tick()
+		except:
+			pass
+
 	def ffhEventApply(self, playerID, netUserData, popupReturn):
 		try:
 			iButton = popupReturn.getButtonClicked()
@@ -7904,6 +8098,11 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 	def onBuildingBuilt(self, argsList):
 		CvEventManager.CvEventManager.onBuildingBuilt(self, argsList)
 		try:
+			if gc.getBuildingInfo(argsList[1]).getType() == "BUILDING_NATIONAL_EPIC":
+				unbowedSagaBuilt(argsList[0])
+		except:
+			logError("unbowedSagaBuilt")
+		try:
 			faithBuildingBuilt(argsList[0], gc.getBuildingInfo(argsList[1]).getType(), argsList[0].getOwner())
 		except:
 			logError("faithBuildingBuilt")
@@ -8006,6 +8205,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 
 	def onCombatResult(self, argsList):
 		CvEventManager.CvEventManager.onCombatResult(self, argsList)
+		unbowedCalm()
 		try:
 			captureSea(argsList[0], argsList[1])
 		except:
@@ -8200,6 +8400,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 
 	def onCityAcquired(self, argsList):
 		CvEventManager.CvEventManager.onCityAcquired(self, argsList)
+		unbowedCalm()
 		try:
 			chronCity(argsList[0], argsList[1], argsList[2], argsList[3], argsList[4])
 		except:
@@ -8337,6 +8538,12 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 				chronTech(iPlayer, argsList[0])
 		except:
 			logError("onTechAcquired")
+		try:
+			iPlayer = argsList[2]
+			if iPlayer >= 0 and gc.getPlayer(iPlayer).isHuman() and argsList[3]:     # not for techs handed out at the start
+				radiantLore(iPlayer, argsList[0])
+		except:
+			logError("radiantLore")
 
 	def onGreatPersonBorn(self, argsList):
 		CvEventManager.CvEventManager.onGreatPersonBorn(self, argsList)
