@@ -1001,7 +1001,7 @@ def findStartingPlot(argsList):
 			if inside(xx, yy) and landOk(xx, yy):
 				room = room + 1
 	if room < 40 * max(1, CyGame().countCivPlayersEverAlive()):
-		margin[0] = max(2, margin[0] // 2)
+		margin[0] = max(4, margin[0] // 2)     # 10.19: never closer than 4 tiles to an edge (was 2)
 	def isValid(playerID, x, y):
 		if not inside(x, y):
 			return False

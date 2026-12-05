@@ -1,9 +1,12 @@
-ASHES OF ARMAGEDDON 10.18  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.19  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.18". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.18"
+Folder name: "AshesOfArmageddon_10.19". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.19"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.19
+- Sundered Realm: starts stay at least 4 tiles from the map edge (some starts were 2 tiles in).
 
 NEW IN 10.18
 - Music: the 10 classic Age of Empires songs, Under Cover of Night, and Solar Sailer join the playlist; Bach, Beethoven, Mozart, and the light Renaissance dances are gone (48 songs in all).

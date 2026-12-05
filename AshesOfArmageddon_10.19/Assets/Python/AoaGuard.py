@@ -6,7 +6,7 @@ import sys
 from CvPythonExtensions import *
 import CvUtil
 
-VERSION = "10.18"
+VERSION = "10.19"
 SHOW = False  # True: status lines on the main screen for the first turns, and for as long as something looks wrong
 
 _info = {'checked': 0, 'lines': [], 'events': 0, 'last': '', 'error': '', 'frame': ''}
