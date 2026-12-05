@@ -988,25 +988,49 @@ def findStartingPlot(argsList):
 	# 10.17: keep starts well away from the map's edges and corners (a fifth of the short side: 5 on Duel, 10 on
 	# Standard, 16 on Huge). The game's start search loops until it finds a tile, so if too few tiles pass the
 	# strict margin, it is halved rather than leaving no choice at all.
-	margin = [max(5, min(w, h) // 5)]
+	margin = [7]     # 10.20: nothing closer than 7 tiles to an edge
 	def inside(x, y):
 		e = margin[0]
 		return not (x < e or y < e or x >= w - e or y >= h - e)
 	def landOk(x, y):
 		p = m.plot(x, y)
 		return p.getArea() == areaID and not p.isPeak() and not p.isWater()
-	room = 0
-	for yy in range(h):
-		for xx in range(w):
+	# 10.20: starts are drawn from the middle half of the map only. The engine scores valid tiles by their distance
+	# from other starts, so with only the edge margin excluded it always picks tiles at the margin.
+	mid = [True]
+	def central(x, y):
+		return (not mid[0]) or (w // 4 <= x < w - w // 4 and h // 4 <= y < h - h // 4)
+	midRoom = 0
+	for yy in range(h // 4, h - h // 4):
+		for xx in range(w // 4, w - w // 4):
 			if inside(xx, yy) and landOk(xx, yy):
-				room = room + 1
-	if room < 40 * max(1, CyGame().countCivPlayersEverAlive()):
-		margin[0] = max(4, margin[0] // 2)     # 10.19: never closer than 4 tiles to an edge (was 2)
+				midRoom = midRoom + 1
+	if midRoom < 20 * max(1, CyGame().countCivPlayersEverAlive()):
+		mid[0] = False
+	# 10.20: nothing closer than 5 tiles to the coast (any water within 5 tiles rules a start out). If the continent
+	# has too little land that far from the coast, this rule is dropped rather than leaving no start at all.
+	coast = [True]
+	def nearWater(x, y, r):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				q = m.plot(x + dx, y + dy)
+				if (not q.isNone()) and q.isWater():
+					return True
+		return False
+	coastRoom = 0
+	for yy in range(7, h - 7):
+		for xx in range(7, w - 7):
+			if inside(xx, yy) and landOk(xx, yy) and central(xx, yy) and not nearWater(xx, yy, 5):
+				coastRoom = coastRoom + 1
+	if coastRoom < 20 * max(1, CyGame().countCivPlayersEverAlive()):
+		coast[0] = False
 	def isValid(playerID, x, y):
-		if not inside(x, y):
+		if not inside(x, y) or not central(x, y):
 			return False
 		p = m.plot(x, y)
 		if p.getArea() != areaID or p.isPeak() or p.isWater():
+			return False
+		if coast[0] and nearWater(x, y, 5):
 			return False
 		if (x, y) in sources:
 			return False

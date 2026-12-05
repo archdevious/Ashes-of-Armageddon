@@ -1,9 +1,12 @@
-ASHES OF ARMAGEDDON 10.19  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.20  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.19". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.19"
+Folder name: "AshesOfArmageddon_10.20". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.20"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.20
+- Sundered Realm: starts are drawn from the middle half of the map, at least 7 tiles from any edge and 5 tiles from the coast. Those rules relax only if the continent is too small for every civ.
 
 NEW IN 10.19
 - Sundered Realm: starts stay at least 4 tiles from the map edge (some starts were 2 tiles in).
