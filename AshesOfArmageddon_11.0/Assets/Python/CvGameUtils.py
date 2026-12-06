@@ -52,6 +52,7 @@ def aoaMod():
 	return _mod[0]
 
 _spreadActs = {}
+_hurryActs = {}
 
 class CvGameUtils:
 	"Miscellaneous game functions"
@@ -148,6 +149,17 @@ class CvGameUtils:
 					if gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_SPREAD:
 						_spreadActs[i] = 1
 				_spreadActs[-99] = 1
+				# 11.0: Hurry actions too, so a Trade Cart can't hurry production in the city that built it
+				for i in range(gc.getNumActionInfos()):
+					if gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_HURRY:
+						_hurryActs[i] = 1
+			if iAction in _hurryActs:
+				pUnit = CyInterface().getHeadSelectedUnit()
+				if pUnit is not None and not pUnit.isNone():
+					import AoaSpells_1
+					if AoaSpells_1.typeName(pUnit) == AoaSpells_1.TRADE_CART and AoaSpells_1.atHome(pUnit):
+						return True
+				return False
 			if iAction in _spreadActs:
 				pUnit = CyInterface().getHeadSelectedUnit()
 				if pUnit is not None and not pUnit.isNone():

@@ -8,6 +8,13 @@ import CvScreenEnums
 import CvUtil
 import time
 import random
+
+def _now():
+	"""11.0: seconds on a fine clock. The game runs Python's math at low precision, so time.time()
+	(about 1.8 billion seconds) only moved in 128-second steps: the elapsed time jumped and songs
+	ended up to two minutes late. time.clock() counts from the game's start, a small number that
+	stays precise."""
+	return time.clock()
 gc = CyGlobalContext()
 
 # Songs that fit the mod: the ancient, classical, medieval and renaissance soundtracks. The industrial and modern
@@ -22,7 +29,7 @@ PLAYLIST = [
 	("AS2D_AOE_CLASSIC_9", u"The Capture"), ("AS2D_AOE_CLASSIC_10", u"New Technology"),
 	("AS2D_ANCIENT_SOUNDTRACK_1", u"Ancient Theme I"), ("AS2D_ANCIENT_SOUNDTRACK_2", u"Ancient Theme II"),
 	("AS2D_ANCIENT_SOUNDTRACK_3", u"Ancient Theme III"), ("AS2D_ANCIENT_SOUNDTRACK_4", u"Ancient Theme IV"),
-	("AS2D_SONG_ALEXANDER", u"Alexander"), ("AS2D_SONG_VIKING", u"Northmen"),
+	("AS2D_SONG_VIKING", u"Northmen"),
 	("AS2D_SONG_ROME", u"Legions"), ("AS2D_SONG_PELOPONNESIAN", u"Peloponnesian"),
 	("AS2D_SONG_CIV_III_MID_ROME", u"Old Empire"), ("AS2D_SONG_CIV_III_ANC_EUROPE", u"Ancient Forests"),
 	("AS2D_SONG_CIV_III_ANC_ROME", u"Ancient Marble"), ("AS2D_SONG_CIV_III_MID_EUROPE", u"Middle Kingdoms"),
@@ -58,7 +65,7 @@ GRACE = 4.0        # seconds after a song starts before "not playing" is believe
 
 _m = {'h': -1, 'i': -1, 'order': [], 'start': 0.0, 'vol': 0.8, 'min': 0, 'last': 0.0, 'built': 0, 'shown': None,
       'labels': {}, 'canStop': 1, 'canVol': 1, 'dead': 0, 'fresh': 1, 'fixed': 0, 'len': 0, 'hist': [],
-      'paused': 0, 'rebuildAt': 0.0}
+      'paused': 0, 'rebuildAt': 0.0, 'bad': {}}
 
 # Unbowed opens with these three songs, then the standard playlist (10.18).
 SCENARIO_ORDER = ("AS2D_SONG_VIKING", "AS2D_ALLEGRI_MISERERE", "AS2D_SHEPPARD_MEDIA_VITA")
@@ -82,7 +89,7 @@ SONG_FILES = {
 	"AS2D_ANCIENT_SOUNDTRACK_2": "Sounds/Soundtrack/Classical/AncientSoundtrack2",
 	"AS2D_ANCIENT_SOUNDTRACK_3": "Sounds/Soundtrack/Classical/AncientSoundtrack3",
 	"AS2D_ANCIENT_SOUNDTRACK_4": "Sounds/Soundtrack/Classical/AncientSoundtrack4",
-	"AS2D_SONG_ALEXANDER": "Sounds/Soundtrack/Alexander",
+	"AS2D_SONG_ALEXANDER": "Sounds/Soundtrack/Rune/Alexander",
 	"AS2D_SONG_VIKING": "Sounds/Soundtrack/Viking",
 	"AS2D_SONG_ROME": "Sounds/Soundtrack/Rome",
 	"AS2D_SONG_PELOPONNESIAN": "Sounds/Soundtrack/Peloponnesian",
@@ -347,17 +354,20 @@ def _next():
 			first = [ids.index(n) for n in SCENARIO_ORDER if n in ids]
 		_m['order'] = first + _standardOrder(_m.get('opening'), first)
 	_m['opening'] = 0
-	if _m['i'] >= 0:
+	# 11.0: a song that would not play is left out of this pass and of the Back history
+	while len(_m['order']) > 1 and _m['order'][0] in _m['bad']:
+		_m['order'].pop(0)
+	if _m['i'] >= 0 and _m['i'] not in _m['bad']:
 		_m['hist'].append(_m['i'])
 		_m['hist'] = _m['hist'][-20:]
 	_play(_m['order'].pop(0))
 
 def _play(i):
 	try:
-		_log("song %s, %d left in this pass, world builder %d; in the last %.0f s: %d frames, %d turn slices, %d screen updates, %d redraws" % (PLAYLIST[i][0], len(_m['order']), _inWorldBuilder() and 1 or 0, time.time() - _calls['since'], _calls['frame'], _calls['slice'], _calls['update'], _calls['redraw']))
+		_log("song %s, %d left in this pass, world builder %d; in the last %.0f s: %d frames, %d turn slices, %d screen updates, %d redraws" % (PLAYLIST[i][0], len(_m['order']), _inWorldBuilder() and 1 or 0, _now() - _calls['since'], _calls['frame'], _calls['slice'], _calls['update'], _calls['redraw']))
 		for k in _calls.keys():
 			_calls[k] = 0
-		_calls['since'] = time.time()
+		_calls['since'] = _now()
 	except:
 		pass
 	"Start song number i of the playlist."
@@ -369,10 +379,13 @@ def _play(i):
 	except:
 		_m['h'] = -1
 		_m['dead'] = _m['dead'] + 1
+		_m['bad'][i] = 1
 		return
+	if _m['h'] < 0:
+		_m['bad'][i] = 1      # 11.0: the game would not start it
 	_saveHandle(_m['h'])
 	_setVolume()
-	_m['start'] = time.time()
+	_m['start'] = _now()
 	_m['len'] = _songLength(PLAYLIST[_m['i']][0])
 
 def pauseToggle():
@@ -395,11 +408,13 @@ def windowBack():
 	_m['built'] = 0
 	_m['labels'] = {}
 	_m['shown'] = None
-	_m['rebuildAt'] = time.time() + 2.0
+	_m['rebuildAt'] = _now() + 2.0
 
 def _back():
 	"10.18: the song before this one; on the first song, the last song of the pass (Solar Sailer)."
 	cur = _m['i']
+	while _m['hist'] and _m['hist'][-1] in _m['bad']:
+		_m['hist'].pop()
 	if _m['hist']:
 		prev = _m['hist'].pop()
 	else:
@@ -436,7 +451,7 @@ def _visible():
 # under the menu music. The game's own clock (tick) stops when you leave a game while the screen keeps
 # drawing frames, so: many frames and a few seconds with no tick means we left; stop the song.
 # Counting frames as well as seconds keeps a long AI turn (which holds up both) from tripping it.
-_seen = {'frames': 0, 'last': time.time(), 'said': 0, 'wb': 0}
+_seen = {'frames': 0, 'last': _now(), 'said': 0, 'wb': 0}
 
 def _log(msg):
 	"10.22: one line in the map log, so a restart of the playlist can be traced."
@@ -460,12 +475,12 @@ def frame():
 	_calls['frame'] = _calls['frame'] + 1
 	if _m['h'] < 0 or _seen['frames'] < LEFT_FRAMES:
 		return
-	if time.time() - _seen['last'] < LEFT_SECONDS:
+	if _now() - _seen['last'] < LEFT_SECONDS:
 		return
 	if _inWorldBuilder():
 		# 10.22: the World Builder holds the game clock too; that is not leaving the game
 		_seen['frames'] = 0
-		_seen['last'] = time.time()
+		_seen['last'] = _now()
 		_seen['wb'] = 1
 		return
 	_stop()
@@ -474,7 +489,7 @@ def frame():
 		_seen['said'] = 1
 		try:
 			import FfhLite
-			FfhLite.aoaLog("music: stopped after leaving the game (%d frames, %.0f seconds with no game clock)" % (_seen['frames'], time.time() - _seen['last']))
+			FfhLite.aoaLog("music: stopped after leaving the game (%d frames, %.0f seconds with no game clock)" % (_seen['frames'], _now() - _seen['last']))
 		except:
 			pass
 
@@ -483,12 +498,12 @@ def stopNow():
 	_log("scripts shutting down")
 	_stop()
 
-_calls = {'frame': 0, 'slice': 0, 'update': 0, 'redraw': 0, 'other': 0, 'since': time.time()}
+_calls = {'frame': 0, 'slice': 0, 'update': 0, 'redraw': 0, 'other': 0, 'since': _now()}
 
 def tick(src='other'):
 	"Called while the main screen is drawn. At most once a second: start the next song when one ends, refresh the panel."
 	_calls[src] = _calls.get(src, 0) + 1
-	now = time.time()
+	now = _now()
 	_seen['frames'] = 0
 	_seen['last'] = now
 	if now - _m['last'] < 1.0:
@@ -503,6 +518,7 @@ def tick(src='other'):
 		_m['fixed'] = _isUnbowed()
 		_m['order'] = []
 		_m['hist'] = []
+		_m['bad'] = {}
 		_m['i'] = -1
 		_m['opening'] = 1        # 10.18: every game opens with Conquest (Unbowed keeps its own order)
 		_m['paused'] = 0
@@ -532,6 +548,10 @@ def tick(src='other'):
 			draw()
 			return
 		if _m['h'] < 0 or (now - _m['start'] > GRACE and (not _playing() or now - _m['start'] > (_m['len'] or MAX_SONG) + 2)):
+			if _m['i'] >= 0 and now - _m['start'] < GRACE + 4 and (_m['len'] == 0 or _m['len'] > GRACE + 6):
+				# 11.0: it stopped within seconds of starting: the game would not play it
+				_m['bad'][_m['i']] = 1
+				_log("song %s would not play; skipped from now on" % PLAYLIST[_m['i']][0])
 			_next()
 		draw()
 	except:
@@ -554,6 +574,15 @@ def _button(name, text, x, y):
 
 FULL = ("AoaMusicPanel", "AoaMusicTitle", "AoaMusicTime", "AoaMusicBack", "AoaMusicPause", "AoaMusicSkip", "AoaMusicDown", "AoaMusicVol", "AoaMusicUp", "AoaMusicMin")
 SMALL = ("AoaMusicMax",)
+
+def _timeText():
+	secs = int(_now() - _m['start'])
+	t = u"%d:%02d" % (secs // 60, secs % 60)
+	if _m['len']:
+		tot = int(_m['len'])
+		secs = min(secs, tot)
+		t = u"%d:%02d / %d:%02d" % (secs // 60, secs % 60, tot // 60, tot % 60)
+	return t
 
 def draw():
 	screen = _screen()
@@ -609,14 +638,8 @@ def draw():
 		if _m['canVol']:
 			_label("AoaMusicVol", u"%d" % int(round(_m['vol'] * 10)), x + 200, y + 28, 2)
 		return
-	secs = int(time.time() - _m['start'])
 	_label("AoaMusicTitle", u"<color=255,215,120,255>%s</color>" % title, x + 10, y + 6, 2)
-	t = u"%d:%02d" % (secs // 60, secs % 60)
-	if _m['len']:
-		tot = int(_m['len'])
-		secs = min(secs, tot)
-		t = u"%d:%02d / %d:%02d" % (secs // 60, secs % 60, tot // 60, tot % 60)
-	_label("AoaMusicTime", t, x + 10, y + 28, 1)
+	_label("AoaMusicTime", _timeText(), x + 10, y + 28, 1)
 	if _m['canVol']:
 		_label("AoaMusicVol", u"%d" % int(round(_m['vol'] * 10)), x + 200, y + 28, 2)
 

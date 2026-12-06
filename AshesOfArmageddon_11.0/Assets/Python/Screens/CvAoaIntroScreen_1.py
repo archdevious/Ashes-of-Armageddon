@@ -45,7 +45,7 @@ class CvAoaIntroScreen:
 		h = screen.getYResolution()
 		screen.setDimensions(0, 0, w, h)
 		self.open = 1
-		self.t0 = time.time()
+		self.t0 = time.clock()   # 11.0: time.time() only moves in 128-second steps in the game
 		self.played = 0.0
 		screen.playMovie(self.moviePath(), 0, 0, w, h, -2.3)
 		# the see-through button over the whole screen: a click anywhere skips
@@ -88,7 +88,7 @@ class CvAoaIntroScreen:
 		except:
 			pass
 		try:
-			wall = time.time() - self.t0
+			wall = time.clock() - self.t0
 		except:
 			wall = 0.0
 		if wall >= MOVIE_SECONDS or self.played >= MOVIE_SECONDS:

@@ -336,6 +336,10 @@ def tcBuilt(pCity, pUnit):
 	if typeName(pUnit) == TRADE_CART:
 		pUnit.setScriptData(TC_TAG + "%d,%d" % (pCity.getX(), pCity.getY()))
 
+def atHome(pUnit):
+	"11.0: True if this Trade Cart stands in the city that built it (it can't sell or hurry there)."
+	return tcHome(pUnit) == (pUnit.getX(), pUnit.getY())
+
 def sellAmount(pUnit):
 	(hx, hy) = tcHome(pUnit)
 	return SELL_BASE + SELL_STEP * plotDistance(hx, hy, pUnit.getX(), pUnit.getY())
@@ -348,6 +352,8 @@ def sellBlock(pUnit):
 	c = p.getPlotCity()
 	if gc.getPlayer(c.getOwner()).isBarbarian():
 		return "Barbarians do not trade."
+	if atHome(pUnit):
+		return "Not in the city that built it."
 	if not pUnit.canMove():
 		return "No moves left this turn."
 	return ""

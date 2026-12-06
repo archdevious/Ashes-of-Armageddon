@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 10.23  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.0  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.23". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.23"
+Folder name: "AshesOfArmageddon_11.0". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.0"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.0
+- Music: the elapsed time now ticks every second, and the next song starts when one ends (the game's clock only moved in 128-second steps, so songs ended up to two minutes late with silence between).
+- Music: Back no longer gets stuck. A song the game won't play is skipped for the rest of the game, and Back steps past it. Alexander is removed (the game would not play it).
+- Emberfall pacing and the intro movie timer use the same fixed clock.
+- Trade Cart: can't sell its goods or hurry production in the city that built it.
+- Self-Sufficient tooltip shortened; "gold upkeep" now reads "crown upkeep" in all mod texts.
 
 NEW IN 10.23
 - Fixed: the error every turn from Self-Sufficient and Perpetual Legion. Their gold upkeep is now paid back at the start of each turn.

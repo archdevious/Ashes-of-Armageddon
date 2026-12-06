@@ -247,7 +247,7 @@ class CvEmberfallAdvisor:
 		if d > 0.25:
 			d = 0.25
 		self.lastFd = d
-		now = time.time()
+		now = time.clock()   # 11.0: time.time() only moves in 128-second steps in the game
 		w = 0.0
 		if self.lastWall is not None:
 			w = now - self.lastWall
