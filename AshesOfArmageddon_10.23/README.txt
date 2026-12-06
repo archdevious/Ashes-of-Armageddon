@@ -1,9 +1,15 @@
-ASHES OF ARMAGEDDON 10.22  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.23  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.22". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.22"
+Folder name: "AshesOfArmageddon_10.23". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.23"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.23
+- Fixed: the error every turn from Self-Sufficient and Perpetual Legion. Their gold upkeep is now paid back at the start of each turn.
+- Slow AI Expansion is on by default in every game (Play Now too); you can still untick it in Custom Game.
+- Music: AoE songs first in track order (Conquest to New Technology), then Fantasy I, Ancient Forests, the other Civ songs, Under Cover of Night, and Solar Sailer last. The playlist no longer restarts mid-game, and the player redraws itself if the game drops it.
+- Temple of the Huntress text tidied. Sundered Realm map-log lines removed.
 
 NEW IN 10.22
 - No building or wonder goes obsolete any more.

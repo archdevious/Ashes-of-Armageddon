@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "10.22"
+MOD_VERSION        = "10.23"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -2183,18 +2183,9 @@ def perpTurn(iPlayer):
 		pPlayer.changeGold(PERP_CROWNS * com * n)
 	# 10.21: Legion makes 3 units per level free of upkeep by raising the free-unit allowance (it used to
 	# pay gold back each turn, worked out from the military units only)
-	try:
-		want = PERP_FREE_UNITS * lgn
-		if iPlayer not in _legionFree:
-			_legionFree[iPlayer] = getState().get('legionfree', {}).get(iPlayer, 0)
-		if want != _legionFree[iPlayer]:
-			pPlayer.changeBaseFreeUnits(want - _legionFree[iPlayer])
-			_legionFree[iPlayer] = want
-			st = getState()
-			st.setdefault('legionfree', {})[iPlayer] = want
-			putState(st)
-	except:
-		logError("legion free units")
+	# 10.23: the game has no script call to raise the free-unit allowance, so the upkeep of these
+	# units is paid back in gold instead (upkeepRefund, together with Self-Sufficient units)
+	_legionFree[iPlayer] = PERP_FREE_UNITS * lgn
 	if curPerp:
 		L = lv.get(name, 0)
 		if L > 0:
@@ -7570,15 +7561,34 @@ def selfSufficientSync(iPlayer):
 			u.setHasPromotion(pro, True)      # beasts and Scroll Paladins from before 10.21
 			n = n + 1
 		(u, it) = pPlayer.nextUnit(it, False)
-	if iPlayer not in _selfSuff:
-		_selfSuff[iPlayer] = getState().get('selfsuff', {}).get(iPlayer, 0)     # once per session
-	had = _selfSuff[iPlayer]
-	if n != had:
-		pPlayer.changeBaseFreeUnits(n - had)
-		_selfSuff[iPlayer] = n
-		st = getState()
-		st.setdefault('selfsuff', {})[iPlayer] = n
-		putState(st)
+	_selfSuff[iPlayer] = n
+	upkeepRefund(iPlayer, n + _legionFree.get(iPlayer, 0))
+
+def upkeepRefund(iPlayer, nFree):
+	"""10.23: pay back the gold upkeep of nFree units (Self-Sufficient ones and Legion's), worked out the way
+	the game works out unit upkeep: the units past the free allowance cost the bill evenly, and these units
+	count as paid ones first. Never more than this turn's whole unit bill."""
+	if nFree <= 0:
+		return
+	pPlayer = gc.getPlayer(iPlayer)
+	cost = pPlayer.calculateUnitCost()
+	if cost <= 0:
+		return
+	units = pPlayer.getNumUnits()
+	paid = units
+	try:
+		allow = gc.getHandicapInfo(pPlayer.getHandicapType()).getFreeUnits() + pPlayer.getBaseFreeUnits()
+		allow = allow + pPlayer.getTotalPopulation() * pPlayer.getFreeUnitsPopulationPercent() // 100
+		paid = units - allow
+	except:
+		pass
+	if paid <= 0:
+		return
+	refund = cost * min(nFree, paid) // paid
+	if refund > cost:
+		refund = cost
+	if refund > 0:
+		pPlayer.changeGold(refund)
 
 def huntressUnitBuilt(pCity, pUnit):
 	iTemple = iid(HUNTRESS)
@@ -8051,7 +8061,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		# 10.15: the music player's clock. Called many times a second; the player itself only works once a second.
 		try:
 			import AoaMusic_1
-			AoaMusic_1.tick()
+			AoaMusic_1.tick('slice')
 		except:
 			pass
 
@@ -8075,6 +8085,11 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 
 	def onGameStart(self, argsList):
 		_unbowed[0] = None
+		try:
+			import AoaMusic_1
+			AoaMusic_1.newGame()
+		except:
+			pass
 		CvEventManager.CvEventManager.onGameStart(self, argsList)
 		_turnOf[0] = -1
 		_slowAI[0] = None
@@ -8098,39 +8113,6 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			spawnPirates()
 		except:
 			logError("spawnPirates")
-		try:
-			eOpt = gc.getInfoTypeForString("GAMEOPTION_NEW_RANDOM_SEED")
-			aoaLog("game start, mod %s: map script %s, Slow AI Expansion (stock New Random Seed checkbox) option id %s (-1 = the game does not know it), game options known %s, on %s" % (MOD_VERSION, CyMap().getMapScriptName(), eOpt, gc.getNumGameOptionInfos(), (eOpt != -1 and gc.getGame().isOption(eOpt))))
-		except:
-			logError("aoaLog start")
-		try:
-			# 10.21: where every civ really starts, and how far from the map's edge and the sea, so the
-			# map log shows whether a map script's start plan survived the game's own start setup
-			m = CyMap()
-			out = []
-			for i in range(gc.getMAX_CIV_PLAYERS()):
-				pp = gc.getPlayer(i)
-				if pp.isAlive() and not pp.isBarbarian():
-					sp = pp.getStartingPlot()
-					if sp is not None and not sp.isNone():
-						x = sp.getX()
-						y = sp.getY()
-						edge = min(x, y, m.getGridWidth() - 1 - x, m.getGridHeight() - 1 - y)
-						sea = 99
-						for r in range(1, 9):
-							hit = False
-							for dy in range(-r, r + 1):
-								for dx in range(-r, r + 1):
-									q = m.plot(x + dx, y + dy)
-									if (not q.isNone()) and q.isWater() and not q.isLake():
-										hit = True
-							if hit:
-								sea = r
-								break
-						out.append((i, x, y, edge, sea))
-			aoaLog("starts at game start (civ, x, y, tiles to edge, tiles to sea): %s" % str(out))
-		except:
-			logError("aoaLog starts")
 		try:
 			# queue the opening windows now (scenario starts may not send the first turn-start event)
 			for i in range(gc.getMAX_CIV_PLAYERS()):
@@ -8158,6 +8140,11 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 	def onLoadGame(self, argsList):
 		ret = CvEventManager.CvEventManager.onLoadGame(self, argsList)
 		_movie['wanted'] = 0
+		try:
+			import AoaMusic_1
+			AoaMusic_1.newGame()
+		except:
+			pass
 		_unbowed[0] = None
 		_turnOf[0] = -1
 		_slowAI[0] = None

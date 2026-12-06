@@ -55,11 +55,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SELF_SUFFICIENT_HELP</Tag>
-		<English>[ICON_BULLET]Costs no gold upkeep (it lives off the land)[NEWLINE][ICON_BULLET]Religious (Support) units can learn it; the Temple of the Huntress's Beastmaster and every tamed beast have it</English>
+		<English>[ICON_BULLET]Its gold upkeep is paid back at the start of each turn[NEWLINE][ICON_BULLET]Religious (Support) units can learn it; the Temple of the Huntress's Beastmaster and every tamed beast have it</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ARTEMIS_AOA_HELP</Tag>
-		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Units built in this city get Spirit Shift (+10% defense in cities, on hills and in forest and jungle)[NEWLINE][ICON_BULLET]Free Beastmaster with Spirit Shift and Self-Sufficient (costs no gold upkeep) when built</English>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Units built in this city get Spirit Shift (+10% defense in cities, on hills and in forest and jungle)[NEWLINE][ICON_BULLET]Free Beastmaster with Spirit Shift and Self-Sufficient when built</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AOA_MANA_2_HELP</Tag>

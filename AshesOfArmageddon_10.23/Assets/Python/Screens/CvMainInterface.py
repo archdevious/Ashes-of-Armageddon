@@ -737,7 +737,7 @@ class CvMainInterface:
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		try:
 			import AoaMusic_1
-			AoaMusic_1.tick()     # 10.12: the music player (a clock check, once a second at most)
+			AoaMusic_1.tick('redraw')     # 10.12: the music player (a clock check, once a second at most)
 		except:
 			pass
 
@@ -3360,7 +3360,7 @@ class CvMainInterface:
 	def update(self, fDelta):
 		try:
 			import AoaMusic_1
-			AoaMusic_1.tick()
+			AoaMusic_1.tick('update')
 		except:
 			pass
 		return

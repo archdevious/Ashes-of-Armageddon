@@ -47,7 +47,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Perpetual Legion[COLOR_REVERT] makes every new unit start with +2 experience and makes 3 more of your units free of upkeep, for every level. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Stealth.</English>
+		<English>[COLOR_TECH_TEXT]Perpetual Legion[COLOR_REVERT] makes every new unit start with +2 experience and pays back the gold upkeep of 3 of your units each turn, for every level. Can be researched again and again; each level costs 2000 more than the one before, and the effects stack. Needs Stealth.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PERPETUAL_LEGION_HELP</Tag>

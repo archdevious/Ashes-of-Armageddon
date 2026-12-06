@@ -47,6 +47,7 @@ def FIRST_SONG_I():
 			return k
 	return -1
 
+CIV_FIRST = ("AS2D_SONG_CONQUESTS_FANTASY1", "AS2D_SONG_CIV_III_ANC_EUROPE")   # 10.23: the Civ songs open with these
 LAST_SONG = "AS2D_SOLAR_SAILER"     # 10.18: always the last song of a shuffled pass
 X_RIGHT = 262      # the panel's distance from the right edge of the screen
 Y_TOP = 64
@@ -221,6 +222,11 @@ def reset():
 	_m['built'] = 0
 	_m['labels'] = {}
 	_m['shown'] = None
+	# 10.23: the game rebuilds its main screen at other times too (not only for a new game), and that
+	# used to restart the playlist; only newGame (game started or loaded) starts a new one now
+
+def newGame():
+	"10.23: a game was started or loaded: a new playlist."
 	_m['fresh'] = 1
 
 def _isUnbowed():
@@ -308,26 +314,27 @@ def _era():
 		return 9
 
 def _standardOrder(opening, skip):
-	# 10.18: AoE and Civ songs alternate (AoE first) until all 10 AoE songs have played, then the rest
-	# of the Civ songs (by era, shuffled within each), then Under Cover of Night, and Solar Sailer last
-	aoe = [k for k in range(len(PLAYLIST)) if PLAYLIST[k][0][:15] == "AS2D_AOE_CLASSI"]
-	random.shuffle(aoe)
-	if opening and FIRST_SONG_I() in aoe:
-		aoe.remove(FIRST_SONG_I())
-		aoe.insert(0, FIRST_SONG_I())       # every game opens with Conquest
+	# 10.23: the 10 AoE songs first, in track order, then the Civ songs: Fantasy I, Ancient Forests, then the
+	# rest by era (shuffled within each), then Under Cover of Night, and Solar Sailer last
+	# AoE songs in track order, 1 to 10 (Conquest is track 1)
+	aoe = []
+	for t in range(1, 11):
+		for k in range(len(PLAYLIST)):
+			if PLAYLIST[k][0] == "AS2D_AOE_CLASSIC_%d" % t:
+				aoe.append(k)
 	civ = []
+	for name in CIV_FIRST:
+		for k in range(len(PLAYLIST)):
+			if PLAYLIST[k][0] == name and k not in skip:
+				civ.append(k)
 	for e in range(3):
-		part = [k for k in range(len(PLAYLIST)) if songEra(PLAYLIST[k][0]) == e and k not in aoe and k not in skip]
+		part = [k for k in range(len(PLAYLIST)) if songEra(PLAYLIST[k][0]) == e and k not in aoe and k not in skip and k not in civ]
 		random.shuffle(part)
 		civ = civ + part
 	end = [k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == "AS2D_UNDER_COVER_NIGHT"] + \
 		[k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == LAST_SONG]
-	order = []
-	while aoe:
-		order.append(aoe.pop(0))
-		if aoe and civ:
-			order.append(civ.pop(0))
-	return order + civ + end
+	civ = [k for k in civ if k not in end]
+	return aoe + civ + end
 
 def _next():
 	"Stop the current song and start the next one (the playlist is played in a shuffled order, then shuffled again)."
@@ -347,7 +354,10 @@ def _next():
 
 def _play(i):
 	try:
-		_log("song %s, %d left in this pass, world builder %d" % (PLAYLIST[i][0], len(_m['order']), _inWorldBuilder() and 1 or 0))
+		_log("song %s, %d left in this pass, world builder %d; in the last %.0f s: %d frames, %d turn slices, %d screen updates, %d redraws" % (PLAYLIST[i][0], len(_m['order']), _inWorldBuilder() and 1 or 0, time.time() - _calls['since'], _calls['frame'], _calls['slice'], _calls['update'], _calls['redraw']))
+		for k in _calls.keys():
+			_calls[k] = 0
+		_calls['since'] = time.time()
 	except:
 		pass
 	"Start song number i of the playlist."
@@ -432,7 +442,7 @@ def _log(msg):
 	"10.22: one line in the map log, so a restart of the playlist can be traced."
 	try:
 		import FfhLite
-		FfhLite.aoaLog("music: " + msg)
+		FfhLite.aoaLog("music %s: %s" % (time.strftime("%H:%M:%S"), msg))
 	except:
 		pass
 
@@ -447,6 +457,7 @@ LEFT_SECONDS = 3.0
 def frame():
 	"Called every frame (the game's Update event). Cheap: a counter and, only while a song plays, one clock read."
 	_seen['frames'] = _seen['frames'] + 1
+	_calls['frame'] = _calls['frame'] + 1
 	if _m['h'] < 0 or _seen['frames'] < LEFT_FRAMES:
 		return
 	if time.time() - _seen['last'] < LEFT_SECONDS:
@@ -472,8 +483,11 @@ def stopNow():
 	_log("scripts shutting down")
 	_stop()
 
-def tick():
+_calls = {'frame': 0, 'slice': 0, 'update': 0, 'redraw': 0, 'other': 0, 'since': time.time()}
+
+def tick(src='other'):
 	"Called while the main screen is drawn. At most once a second: start the next song when one ends, refresh the panel."
+	_calls[src] = _calls.get(src, 0) + 1
 	now = time.time()
 	_seen['frames'] = 0
 	_seen['last'] = now
@@ -501,6 +515,13 @@ def tick():
 			windowBack()
 			_m['rebuildAt'] = now + 2.0
 			_m['built'] = 0
+	if now - _m.get('healAt', 0) > 20.0:
+		# 10.23: the game sometimes redraws its main screen without telling us and drops the panel
+		_m['healAt'] = now
+		if _m['h'] >= 0:
+			_m['built'] = 0
+			_m['labels'] = {}
+			_m['shown'] = None
 	if _m['rebuildAt'] and now >= _m['rebuildAt']:
 		_m['rebuildAt'] = 0.0
 		_m['built'] = 0

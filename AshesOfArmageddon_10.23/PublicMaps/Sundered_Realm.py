@@ -1631,7 +1631,6 @@ def addRivers():
 					else:
 						p.setWOfRiver(True, dirs[d])
 					laid = laid + 1
-			_log("sundered rivers: %d planned rivers, %d river edges laid, lake of %d tiles" % (len(_world['rivers']), laid, len(_world.get('lakes', []))))
 	except:
 		try:
 			import traceback
@@ -1688,7 +1687,6 @@ def findStartingPlot(argsList):
 					return (x, y) in sources
 				_world['startPlan'] = planStarts(_world, w, h, n, quality, blocked, _dice())
 				_world['startOf'] = {}
-				_log("sundered starts: map %d x %d, %d civs, ocean %s, planned %s" % (w, h, n, ("east", "west")[_world.get('west', 0)], str(_world['startPlan'])))
 			startOf = _world['startOf']
 			if playerID in startOf:
 				(x, y) = startOf[playerID]
@@ -1699,9 +1697,7 @@ def findStartingPlot(argsList):
 			for spot in _world['startPlan']:
 				if spot not in taken:
 					startOf[playerID] = spot
-					_log("sundered starts: civ %d gets the planned spot %d,%d" % (playerID, spot[0], spot[1]))
 					return m.plotNum(spot[0], spot[1])
-			_log("sundered starts: civ %d has no planned spot left, using the game's finder" % playerID)
 	except:
 		try:
 			import traceback
