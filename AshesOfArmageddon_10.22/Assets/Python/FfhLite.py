@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "10.21"
+MOD_VERSION        = "10.22"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -188,6 +188,11 @@ def aoaLog(msg):
 			return
 		except:
 			pass
+
+try:
+	import AoaMusic_1      # 10.22: loading it stops a song left playing from before a reload (quit to menu)
+except:
+	pass
 
 def logError(where):
 	tb = traceback.format_exc()
@@ -2196,8 +2201,37 @@ def perpTurn(iPlayer):
 			perpCostTrim(iPlayer, cur, name, L, turn)
 
 
+# ---- worn walls: at the old obsolete tech, Ramparts and Stronghold are swapped for their worn versions ----
+# (plain building, worn building, tech that wears it); Thorn Hold and Artificer's Forge never wear
+WORN = (("BUILDING_WALLS", "BUILDING_WALLS_WORN", "TECH_RIFLING"),
+        ("BUILDING_CASTLE", "BUILDING_CASTLE_WORN", "TECH_ECONOMICS"))
+
+def wornPlayer(iPlayer):
+	pPlayer = gc.getPlayer(iPlayer)
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	for plain, worn, tech in WORN:
+		iPlain = iid(plain)
+		iWorn = iid(worn)
+		if iPlain < 0 or iWorn < 0 or not pTeam.isHasTech(iid(tech)):
+			continue
+		(pCity, it) = pPlayer.firstCity(False)
+		while pCity:
+			if pCity.getNumRealBuilding(iPlain) > 0:
+				pCity.setNumRealBuilding(iPlain, 0)
+				pCity.setNumRealBuilding(iWorn, 1)
+			(pCity, it) = pPlayer.nextCity(it, False)
+
+def wornTech(iTech, iTeam):
+	for plain, worn, tech in WORN:
+		if iTech == iid(tech):
+			for iPlayer in range(gc.getMAX_PLAYERS()):
+				p = gc.getPlayer(iPlayer)
+				if p.isAlive() and p.getTeam() == iTeam:
+					wornPlayer(iPlayer)
+			return
+
 UB_MANA = {"BUILDING_AZTEC_SACRIFICIAL_ALTAR": 1, "BUILDING_EGYPTIAN_OBELISK": 1, "BUILDING_KHMER_BARAY": 1, "BUILDING_MAYA_BALL_COURT": 1,
-           "BUILDING_NATIVE_AMERICA_TOTEM": 2, "BUILDING_PERSIAN_APOTHECARY": 1, "BUILDING_RUSSIAN_RESEARCH_INSTITUTE": 1}
+           "BUILDING_NATIVE_AMERICA_TOTEM": 1, "BUILDING_PERSIAN_APOTHECARY": 1, "BUILDING_RUSSIAN_RESEARCH_INSTITUTE": 1}
 
 def cityManaParts(pCity):
 	"""Every source of mana in one city, for the Mana Advisor: a dictionary of numbers
@@ -8630,6 +8664,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 
 	def onCityAcquired(self, argsList):
 		CvEventManager.CvEventManager.onCityAcquired(self, argsList)
+		try:
+			wornPlayer(argsList[1])
+		except:
+			logError("worn acquired")
 		unbowedCalm()
 		try:
 			chronCity(argsList[0], argsList[1], argsList[2], argsList[3], argsList[4])
@@ -8753,6 +8791,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 
 	def onTechAcquired(self, argsList):
 		CvEventManager.CvEventManager.onTechAcquired(self, argsList)
+		try:
+			wornTech(argsList[0], argsList[1])
+		except:
+			logError("wornTech")
 		try:
 			perpAcquired(argsList[0], argsList[2])
 		except:

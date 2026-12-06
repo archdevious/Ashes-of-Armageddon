@@ -235,7 +235,48 @@ def _stop():
 			_audio().Destroy2DSound(_m['h'])
 		except:
 			_m['canStop'] = 0
+		_saveHandle(-1)
 	_m['h'] = -1
+
+# 10.22: when you quit to the main menu the game reloads its scripts, which wipes this player and the number
+# of the song it was playing, so nothing could stop it. The number is now kept in a small file; when the
+# scripts load again (main menu or a new game) the old song is stopped first.
+def _handlePaths():
+	paths = []
+	try:
+		import os
+		paths.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "AoA_MusicNow_1.txt"))
+	except:
+		pass
+	paths.append("AoA_MusicNow_1.txt")
+	return paths
+
+def _saveHandle(h):
+	for path in _handlePaths():
+		try:
+			f = open(path, "w")
+			f.write("%d" % h)
+			f.close()
+			return
+		except:
+			pass
+
+def _stopLeftover():
+	for path in _handlePaths():
+		try:
+			f = open(path, "r")
+			h = int(f.read().strip() or "-1")
+			f.close()
+		except:
+			continue
+		if h >= 0:
+			try:
+				_audio().Destroy2DSound(h)
+				_log("stopped the song left playing from before the scripts reloaded")
+			except:
+				_log("could not stop the song left playing from before")
+			_saveHandle(-1)
+		return
 
 # 10.18: outside Unbowed every song plays from the start; later eras' songs come later in each pass.
 SONG_ERA_CLASSICAL = ("AS2D_SONG_ALEXANDER", "AS2D_SONG_ROME", "AS2D_SONG_PELOPONNESIAN", "AS2D_SONG_CIV_III_MID_ROME",
@@ -305,6 +346,10 @@ def _next():
 	_play(_m['order'].pop(0))
 
 def _play(i):
+	try:
+		_log("song %s, %d left in this pass, world builder %d" % (PLAYLIST[i][0], len(_m['order']), _inWorldBuilder() and 1 or 0))
+	except:
+		pass
 	"Start song number i of the playlist."
 	_stop()
 	_m['paused'] = 0
@@ -315,6 +360,7 @@ def _play(i):
 		_m['h'] = -1
 		_m['dead'] = _m['dead'] + 1
 		return
+	_saveHandle(_m['h'])
 	_setVolume()
 	_m['start'] = time.time()
 	_m['len'] = _songLength(PLAYLIST[_m['i']][0])
@@ -380,7 +426,21 @@ def _visible():
 # under the menu music. The game's own clock (tick) stops when you leave a game while the screen keeps
 # drawing frames, so: many frames and a few seconds with no tick means we left; stop the song.
 # Counting frames as well as seconds keeps a long AI turn (which holds up both) from tripping it.
-_seen = {'frames': 0, 'last': time.time(), 'said': 0}
+_seen = {'frames': 0, 'last': time.time(), 'said': 0, 'wb': 0}
+
+def _log(msg):
+	"10.22: one line in the map log, so a restart of the playlist can be traced."
+	try:
+		import FfhLite
+		FfhLite.aoaLog("music: " + msg)
+	except:
+		pass
+
+def _inWorldBuilder():
+	try:
+		return CyGame().GetWorldBuilderMode()
+	except:
+		return False
 LEFT_FRAMES = 120
 LEFT_SECONDS = 3.0
 
@@ -390,6 +450,12 @@ def frame():
 	if _m['h'] < 0 or _seen['frames'] < LEFT_FRAMES:
 		return
 	if time.time() - _seen['last'] < LEFT_SECONDS:
+		return
+	if _inWorldBuilder():
+		# 10.22: the World Builder holds the game clock too; that is not leaving the game
+		_seen['frames'] = 0
+		_seen['last'] = time.time()
+		_seen['wb'] = 1
 		return
 	_stop()
 	_m['fresh'] = 1
@@ -403,6 +469,7 @@ def frame():
 
 def stopNow():
 	"The game is shutting down: stop the song."
+	_log("scripts shutting down")
 	_stop()
 
 def tick():
@@ -416,6 +483,7 @@ def tick():
 	if _m['dead'] > 3:
 		return      # the game would not play our songs: leave the music alone
 	if _m['fresh']:
+		_log("new playlist (game started or loaded, or the player was reset)")
 		# a game was started or loaded: Unbowed plays its set order; other games shuffle, starting with Conquest
 		_m['fresh'] = 0
 		_m['fixed'] = _isUnbowed()
@@ -425,6 +493,14 @@ def tick():
 		_m['opening'] = 1        # 10.18: every game opens with Conquest (Unbowed keeps its own order)
 		_m['paused'] = 0
 		_stop()
+	# 10.22: leaving the World Builder redraws the game's screen and drops the panel, like Alt+Tab
+	wb = _inWorldBuilder() and 1 or 0
+	if wb != _seen['wb']:
+		_seen['wb'] = wb
+		if not wb:
+			windowBack()
+			_m['rebuildAt'] = now + 2.0
+			_m['built'] = 0
 	if _m['rebuildAt'] and now >= _m['rebuildAt']:
 		_m['rebuildAt'] = 0.0
 		_m['built'] = 0
@@ -551,3 +627,6 @@ def click(name):
 	_m['last'] = 0.0
 	tick()
 	return True
+
+_log("player loaded")
+_stopLeftover()

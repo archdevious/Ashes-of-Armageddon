@@ -26,6 +26,30 @@
 		<Spanish>A long wall of black stone along the crest of the Dragonspine hills, built to be seen from a great distance. Raiders from beyond the Veil think twice before testing the ground behind it, and the city that holds it is much harder to take.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WALLS_WORN</Tag>
+		<English>Worn Ramparts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WALLS_WORN_PEDIA</Tag>
+		<English>Once rifled bores can breach any wall, cities keep their old ramparts only as a landmark the people are proud of.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CASTLE_WORN</Tag>
+		<English>Worn Stronghold</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CASTLE_WORN_PEDIA</Tag>
+		<English>Once trade outgrows the old strongholds, they stand as halls and landmarks more than fortresses.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WALLS_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Once you know Rifled Bores: becomes Worn Ramparts</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CASTLE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Once you know Trade Lore: becomes Worn Stronghold</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SELF_SUFFICIENT</Tag>
 		<English>Self-Sufficient</English>
 	</TEXT>

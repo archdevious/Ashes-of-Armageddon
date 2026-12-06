@@ -1359,7 +1359,14 @@ def planRivers(world, w, h, rnd):
 	def corners4(i, j):
 		return ((i - 1, j - 1), (i, j - 1), (i - 1, j), (i, j))
 
+	innerEast = world.get('west') and 1 or 0       # the sea is west, so the inland edge is east
 	def touches(i, j, want):
+		if type(want) == type(()):
+			return (i, j) == want
+		if want == 'inner':
+			if (innerEast and i >= w - 3) or (not innerEast and i <= 3):
+				return True
+			want = 'lake'
 		for (x, y) in corners4(i, j):
 			t = tile(x, y)
 			if t == WATER:
@@ -1380,6 +1387,24 @@ def planRivers(world, w, h, rnd):
 		return ((i - 1, j - 1), (i, j - 1))
 
 	STEP = ((1, 0), (-1, 0), (0, 1), (0, -1))
+	# 10.22: a lumpy cost field, so the cheapest way to the sea bends instead of running in straight lines
+	bump = []
+	for j in range(h + 1):
+		bump.append([rnd(100) / 100.0 for i in range(w + 1)])
+	for rep in range(3):
+		nb = []
+		for j in range(h + 1):
+			row = []
+			for i in range(w + 1):
+				tot = 0.0
+				cnt = 0
+				for (dx, dy) in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+					if i + dx >= 0 and i + dx <= w and j + dy >= 0 and j + dy <= h:
+						tot = tot + bump[j + dy][i + dx]
+						cnt = cnt + 1
+				row.append(tot / cnt)
+			nb.append(row)
+		bump = nb
 	used = {}            # corners near rivers already laid, so rivers keep apart
 
 	def route(src, want, maxLen):
@@ -1416,7 +1441,7 @@ def planRivers(world, w, h, rnd):
 				nc = (c[0] + STEP[k][0], c[1] + STEP[k][1])
 				if nc in used:
 					continue
-				step = 1.0 + rnd(12) / 10.0
+				step = 0.4 + 6.0 * abs(bump[nc[1]][nc[0]] - 0.5) + rnd(6) / 10.0
 				if ta == PEAK or tb == PEAK:
 					if steps > 2:
 						step = step + 2.5      # leave the mountains behind after the first few steps
@@ -1463,7 +1488,7 @@ def planRivers(world, w, h, rnd):
 			if pk >= 1 and land >= 2 and ocean[j][i] >= 5 and ocean[j][i] <= 18:
 				srcs.append((i, j))
 	rivers = []
-	nSea = 0      # the game already lays rivers from the hills to the sea; only the lake gets one of ours
+	nSea = max(2, h // 16)      # 10.22: our own rivers from the mountains to the sea (3 on a standard map)
 	bands = []
 	for b in range(nSea):
 		bands.append((4 + b * (h - 8) // nSea, 4 + (b + 1) * (h - 8) // nSea))
@@ -1484,6 +1509,68 @@ def planRivers(world, w, h, rnd):
 				rivers.append(toEdges(path))
 				mark(path)
 				break
+	# 10.22: the innermost lane (between the last range and the inland edge) is the poorest start,
+	# so it gets rivers of its own: from the foot of that range toward the inland edge (or the lake)
+	lines = rangeLines(world.get('ranges', []), h)
+	if lines:
+		if innerEast:
+			edgeLine = lines[-1]
+		else:
+			edgeLine = lines[0]
+		cand = []
+		for j in range(3, h - 3):
+			lx0 = edgeLine[min(h - 1, j)]
+			for i in range(3, w - 3):
+				if innerEast:
+					off = i - lx0
+				else:
+					off = lx0 - i
+				if off < 1 or off > 4:
+					continue
+				t = tile(i, j)
+				if t is None or t == WATER or t == PEAK:
+					continue
+				cand.append((i, j))
+		nInner = max(1, h // 20)      # 2 on a standard map
+		for b in range(nInner):
+			y0 = 4 + b * (h - 8) // nInner
+			y1 = 4 + (b + 1) * (h - 8) // nInner
+			pool = [c for c in cand if c[1] >= y0 and c[1] < y1]
+			for attempt in range(12):
+				if not pool:
+					break
+				src = pool[rnd(len(pool))]
+				if src in used:
+					continue
+				# bend it along the lane first: through a point deeper in the lane, several rows away
+				lx0 = edgeLine[min(h - 1, src[1])]
+				if innerEast:
+					mx = int((lx0 + w) / 2)
+				else:
+					mx = int(lx0 / 2)
+				dy = 6 + rnd(6)
+				if rnd(2):
+					dy = -dy
+				my = max(3, min(h - 4, src[1] + dy))
+				t = tile(mx, my)
+				if t is None or t == WATER or t == PEAK or (mx, my) in used:
+					continue
+				p1 = route(src, (mx, my), 30)
+				if p1 is None:
+					continue
+				added = []
+				for c in p1[:-1]:
+					if c not in used:
+						used[c] = 1           # keep the second leg off the first
+						added.append(c)
+				p2 = route((mx, my), 'inner', 30)
+				for c in added:
+					del used[c]
+				if p2 is not None and len(p1) + len(p2) >= 10:
+					path = p1 + p2[1:]
+					rivers.append(toEdges(path))
+					mark(path)
+					break
 	# one river feeding the lake, from the nearest mountains
 	if lake:
 		lx = 0
@@ -1496,15 +1583,32 @@ def planRivers(world, w, h, rnd):
 		near = []
 		for (i, j) in srcs:
 			d = abs(i - lx) + abs(j - ly)
-			if d >= 3 and d <= 10 and (i, j) not in used:
+			if d >= 3 and d <= 16 and (i, j) not in used:
 				near.append((d, (i, j)))
 		near.sort()
-		for (d, src) in near[:8]:
-			path = route(src, 'lake', 14)
+		fed = 0
+		for (d, src) in near[:12]:
+			path = route(src, 'lake', 24)
 			if path is not None and len(path) >= 3:
 				rivers.append(toEdges(path))
 				mark(path)
+				fed = 1
 				break
+		if not fed:
+			# 10.22: no mountain foot close enough: start from upland a few tiles off the lake instead
+			far = []
+			for j in range(2, h - 2):
+				for i in range(2, w - 2):
+					d = abs(i - lx) + abs(j - ly)
+					if d >= 5 and d <= 9 and ocean[j][i] >= 5 and (i, j) not in used:
+						far.append((rnd(1000), (i, j)))
+			far.sort()
+			for (r, src) in far[:20]:
+				path = route(src, 'lake', 16)
+				if path is not None and len(path) >= 4:
+					rivers.append(toEdges(path))
+					mark(path)
+					break
 	return rivers
 
 def addRivers():

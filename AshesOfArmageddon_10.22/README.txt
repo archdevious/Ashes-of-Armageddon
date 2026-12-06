@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 10.21  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 10.22  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_10.21". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_10.21"
+Folder name: "AshesOfArmageddon_10.22". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_10.22"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 10.22
+- No building or wonder goes obsolete any more.
+- Ramparts and Stronghold wear out instead: at Rifled Bores every Ramparts becomes Worn Ramparts (+15% defense, +10% against bombard, +1 culture), and at Trade Lore every Stronghold becomes Worn Stronghold (+10% defense, +5% against bombard, +1 trade route, +2 culture). After that tech only the worn version can be built. Thorn Hold and Artificer's Forge never wear out.
+- Thunder Totem: +1 mana per turn (was +2).
+- Sundered Realm: rivers of its own from the mountains to the sea (3 on a standard map), extra rivers in the innermost lane, and the upland lake always gets its river.
+- Music player: comes back after leaving the World Builder; a song left playing when you quit to the main menu is stopped when the scripts reload. The map log now notes each song, to trace playlist restarts.
 
 NEW IN 10.21
 - Sundered Realm: the map now plans every start itself (the game used to ignore the rules and push civs into corners). Starts are spread over the lanes between the mountain ranges (7 civs: two per lane, one lane with one, often two on the coast), staggered north to south, at least 7 tiles from the edges near corners (5 elsewhere), 5 from the sea, and well apart. The continent is a bit bigger and the ocean narrower, and there is an upland lake fed by a mountain river.
