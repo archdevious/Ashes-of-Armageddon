@@ -1011,8 +1011,13 @@ def spireRing(m, spot):
 				out.append(q)
 	return out
 
-def spireBest(m, cands):
-	"11.1: of the candidate spots, the best city site: resources, food, fresh water."
+def inRing(spot, x, y):
+	dx = abs(x - spot[0])
+	dy = abs(y - spot[1])
+	return max(dx, dy) <= 2 and not (dx == 2 and dy == 2) and (dx, dy) != (0, 0)
+
+def spireBest(m, cands, placed, islandType):
+	"11.1: of the candidate spots, the best city site: the island's own mana source in reach first, then resources, food, fresh water."
 	if not cands:
 		return None
 	best = None
@@ -1020,6 +1025,10 @@ def spireBest(m, cands):
 	for spot in cands:
 		p = m.plot(spot[0], spot[1])
 		sc = 0
+		for (x, y, t) in placed:
+			if t == islandType and inRing(spot, x, y):
+				sc = sc + 40
+				break
 		if p.isRiver() or p.isFreshWater():
 			sc = sc + 4
 		if p.isHills():
@@ -1035,6 +1044,42 @@ def spireBest(m, cands):
 			bestS = sc
 			best = spot
 	return best
+
+def spireMana(m, spot, placed, islandType, okTile):
+	"""11.1: Ashen Spire works one of the island-only mana sources. If none is in reach, move the large
+	island's one to a free tile two steps from the city. Returns the (possibly changed) list."""
+	for (x, y, t) in placed:
+		if t == islandType and inRing(spot, x, y):
+			return placed
+	big = {}
+	for c in _world.get('big', []):
+		big[c] = 1
+	pick = -1
+	for k in range(len(placed)):
+		(x, y, t) = placed[k]
+		if t == islandType and (x, y) in big:
+			pick = k
+			break
+	spots = []
+	for q in spireRing(m, spot):
+		(x, y) = (q.getX(), q.getY())
+		if max(abs(x - spot[0]), abs(y - spot[1])) != 2 or (x, y) not in big or not okTile(x, y):
+			continue
+		taken = 0
+		for (px, py, pt) in placed:
+			if max(abs(px - x), abs(py - y)) < 2:
+				taken = 1
+		if not taken:
+			spots.append((x, y))
+	if not spots:
+		return placed
+	(x, y) = spots[_dice()(len(spots))]
+	out = placed[:]
+	if pick >= 0:
+		out[pick] = (x, y, islandType)
+	else:
+		out.append((x, y, islandType))
+	return out
 
 def spireResources(m, spot):
 	"11.1: make sure Ashen Spire has a few resources to work: top up to 3 with food resources that fit the land."
@@ -1071,9 +1116,11 @@ def afterGeneration():
 				return False
 			return True
 		(placed, islandType) = placeSources(_world, w, h, _dice(), okTile)
+		spire = spireBest(m, spireSpot(_world, w, h, placed), placed, islandType)
+		if spire is not None:
+			placed = spireMana(m, spire, placed, islandType, okTile)
 		for (x, y, t) in placed:
 			m.plot(x, y).setScriptData(SOURCE_TAG + str(t))
-		spire = spireBest(m, spireSpot(_world, w, h, placed))
 		if spire is not None:
 			m.plot(spire[0], spire[1]).setScriptData(SPIRE_TAG)
 			spireResources(m, spire)
