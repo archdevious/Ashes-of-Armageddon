@@ -26,6 +26,19 @@ import CvPediaCorporation
 
 # globals
 gc = CyGlobalContext()
+
+# 11.1 (Ashes of Armageddon): the Ancient Codex reads "Lost Knowledge", blank, until the viewer's civ takes Ashen Spire.
+def aoaHidden(iTech):
+	try:
+		if gc.getTechInfo(iTech).getType() != "TECH_ANCIENT_CODEX":
+			return False
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer < 0:
+			return True
+		return not gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(iTech)
+	except:
+		return False
+AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
@@ -268,7 +281,10 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 			if iRow >= iNumRows:
 				iNumRows += 1
 				screen.appendTableRow(tableName)
-			screen.setTableText(tableName, iColumn, iRow, u"<font=3>" + item[0] + u"</font>", gc.getTechInfo(item[1]).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, item[1], 1, CvUtil.FONT_LEFT_JUSTIFY)
+			if aoaHidden(item[1]):
+				screen.setTableText(tableName, iColumn, iRow, u"<font=3>" + localText.getText("TXT_KEY_TECH_LOST_KNOWLEDGE", ()) + u"</font>", AOA_LOST_BUTTON, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, item[1], 1, CvUtil.FONT_LEFT_JUSTIFY)
+			else:
+				screen.setTableText(tableName, iColumn, iRow, u"<font=3>" + item[0] + u"</font>", gc.getTechInfo(item[1]).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, item[1], 1, CvUtil.FONT_LEFT_JUSTIFY)
 			iCounter += 1
 						
 	def placeUnits(self):

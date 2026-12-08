@@ -1,9 +1,18 @@
-ASHES OF ARMAGEDDON 11.0  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.1  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.0". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.0"
+Folder name: "AshesOfArmageddon_11.1". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.1"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.1
+- Sundered Realm: Ashen Spire, a barbarian city on the large island, ruled by Gorvath the Ashborn (he never leaves the city). Archers hold the walls, foot guards and riders patrol the island, and Ashfall surrounds it. Each new era (of the most advanced civilization) the Spire's units become that era's units, more join, Gorvath grows stronger and the Ashfall spreads. Lost guards return every 10 turns.
+- The city site is a good one: it works the island's own mana source, has a river, and at least 2 food, 1 strategic and 1 luxury resource.
+- A rumor window tells you of the Spire the first time your civilization sees the island.
+- The first civilization to take or raze Ashen Spire gains the Ancient Codex (+25% mana income). Until then it shows on the tech tree as Lost Knowledge, with no text. Keeping the city lowers the Armageddon counter by 10; razing it raises it by 10.
+- Trade Carts are a national unit: at most 4.
+- Sworn Steel costs 10% less.
+- World Builder: placing, moving or changing a mana source no longer jumbles the other sources' labels.
 
 NEW IN 11.0
 - Music: the elapsed time now ticks every second, and the next song starts when one ends (the game's clock only moved in 128-second steps, so songs ended up to two minutes late with silence between).
