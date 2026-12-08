@@ -972,6 +972,7 @@ def spireSpot(world, w, h, placed):
 			for dy in (-1, 0, 1):
 				near[(x + dx, y + dy)] = 1
 	best = None
+	close = []
 	for (x, y) in big.keys():
 		if g[y][x] == WATER or g[y][x] == PEAK or (x, y) in near:
 			continue
@@ -996,10 +997,17 @@ def spireSpot(world, w, h, placed):
 		if d >= 2:
 			best = best or []
 			best.append((x, y))
-	return best
+		elif d >= 1:
+			close.append((x, y))
+	# a small island (tiny maps) may have no tile two steps from the shore: take the best of the rest
+	return best or close or None
 
 SPIRE_FOOD = ("BONUS_WHEAT", "BONUS_CORN", "BONUS_RICE", "BONUS_PIG", "BONUS_COW", "BONUS_SHEEP", "BONUS_DEER")
-SPIRE_MIN_BONUS = 3     # a good city spot, not a jackpot
+SPIRE_SEAFOOD = ("BONUS_FISH", "BONUS_CLAM", "BONUS_CRAB")
+SPIRE_STRATEGIC = ("BONUS_COPPER", "BONUS_IRON", "BONUS_HORSE")
+SPIRE_LUXURY = ("BONUS_GOLD", "BONUS_SILVER", "BONUS_GEMS", "BONUS_WINE", "BONUS_SILK", "BONUS_DYE", "BONUS_INCENSE",
+                "BONUS_SPICES", "BONUS_FUR", "BONUS_IVORY", "BONUS_SUGAR")
+SPIRE_WANT = (("food", 2), ("strategic", 1), ("luxury", 1))     # a good city spot, not a jackpot
 
 def spireRing(m, spot):
 	"The tiles a city on this spot can work (radius 2, no corners)."
@@ -1178,24 +1186,41 @@ def spireRiver(m, spot, w, h):
 		else:
 			m.plot(i - 1, j - 1).setWOfRiver(True, dirs['S'])
 
+def spireKind(b):
+	"food / strategic / luxury / None for a resource."
+	t = gc.getBonusInfo(b).getType()
+	if t in SPIRE_FOOD or t in SPIRE_SEAFOOD:
+		return "food"
+	if t in SPIRE_STRATEGIC:
+		return "strategic"
+	if t in SPIRE_LUXURY or gc.getBonusInfo(b).getHappiness() > 0:
+		return "luxury"
+	return None
+
 def spireResources(m, spot):
-	"11.1: make sure Ashen Spire has a few resources to work: top up to 3 with food resources that fit the land."
+	"11.1: Ashen Spire gets at least 2 food, 1 strategic and 1 luxury resource in reach (added only where missing, on land that fits)."
 	ring = spireRing(m, spot)
-	have = 0
+	have = {"food": 0, "strategic": 0, "luxury": 0}
 	for q in ring:
-		if q.getBonusType(-1) != -1:
-			have = have + 1
+		b = q.getBonusType(-1)
+		if b != -1:
+			k = spireKind(b)
+			if k:
+				have[k] = have[k] + 1
+	lists = {"food": SPIRE_FOOD, "strategic": SPIRE_STRATEGIC, "luxury": SPIRE_LUXURY}
 	rnd = _dice()
-	tries = 0
-	while have < SPIRE_MIN_BONUS and tries < 60:
-		tries = tries + 1
-		q = ring[rnd(len(ring))]
-		if (q.getX(), q.getY()) == spot or q.getBonusType(-1) != -1 or q.getScriptData():
-			continue
-		b = gc.getInfoTypeForString(SPIRE_FOOD[rnd(len(SPIRE_FOOD))])
-		if b != -1 and q.canHaveBonus(b, True):
-			q.setBonusType(b)
-			have = have + 1
+	for (kind, want) in SPIRE_WANT:
+		tries = 0
+		while have[kind] < want and tries < 80:
+			tries = tries + 1
+			q = ring[rnd(len(ring))]
+			if (q.getX(), q.getY()) == spot or q.isWater() or q.getBonusType(-1) != -1 or q.getScriptData():
+				continue
+			names = lists[kind]
+			b = gc.getInfoTypeForString(names[rnd(len(names))])
+			if b != -1 and q.canHaveBonus(b, True):
+				q.setBonusType(b)
+				have[kind] = have[kind] + 1
 
 def afterGeneration():
 	"Mark the mana source tiles for the mod."
