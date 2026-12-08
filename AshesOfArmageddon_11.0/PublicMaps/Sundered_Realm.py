@@ -972,7 +972,6 @@ def spireSpot(world, w, h, placed):
 			for dy in (-1, 0, 1):
 				near[(x + dx, y + dy)] = 1
 	best = None
-	bestD = -1
 	for (x, y) in big.keys():
 		if g[y][x] == WATER or g[y][x] == PEAK or (x, y) in near:
 			continue
@@ -991,12 +990,70 @@ def spireSpot(world, w, h, placed):
 			if hit:
 				d = r
 				break
-		# a little shy of the very middle: a city two or three tiles from the shore can still be reached
-		score = min(d, 3) * 10 - abs(d - 3)
-		if score > bestD:
-			bestD = score
-			best = (x, y)
+		# two or three tiles from the shore and the map edge: room for the riders, still reachable
+		if d >= 2:
+			best = best or []
+			best.append((x, y))
 	return best
+
+SPIRE_FOOD = ("BONUS_WHEAT", "BONUS_CORN", "BONUS_RICE", "BONUS_PIG", "BONUS_COW", "BONUS_SHEEP", "BONUS_DEER")
+SPIRE_MIN_BONUS = 3     # a good city spot, not a jackpot
+
+def spireRing(m, spot):
+	"The tiles a city on this spot can work (radius 2, no corners)."
+	out = []
+	for dx in range(-2, 3):
+		for dy in range(-2, 3):
+			if abs(dx) == 2 and abs(dy) == 2:
+				continue
+			q = m.plot(spot[0] + dx, spot[1] + dy)
+			if not q.isNone():
+				out.append(q)
+	return out
+
+def spireBest(m, cands):
+	"11.1: of the candidate spots, the best city site: resources, food, fresh water."
+	if not cands:
+		return None
+	best = None
+	bestS = -999
+	for spot in cands:
+		p = m.plot(spot[0], spot[1])
+		sc = 0
+		if p.isRiver() or p.isFreshWater():
+			sc = sc + 4
+		if p.isHills():
+			sc = sc + 2
+		for q in spireRing(m, spot):
+			if q.isPeak():
+				sc = sc - 1
+				continue
+			if q.getBonusType(-1) != -1:
+				sc = sc + 3
+			sc = sc + q.calculateNatureYield(YieldTypes.YIELD_FOOD, -1, False)
+		if sc > bestS:
+			bestS = sc
+			best = spot
+	return best
+
+def spireResources(m, spot):
+	"11.1: make sure Ashen Spire has a few resources to work: top up to 3 with food resources that fit the land."
+	ring = spireRing(m, spot)
+	have = 0
+	for q in ring:
+		if q.getBonusType(-1) != -1:
+			have = have + 1
+	rnd = _dice()
+	tries = 0
+	while have < SPIRE_MIN_BONUS and tries < 60:
+		tries = tries + 1
+		q = ring[rnd(len(ring))]
+		if (q.getX(), q.getY()) == spot or q.getBonusType(-1) != -1 or q.getScriptData():
+			continue
+		b = gc.getInfoTypeForString(SPIRE_FOOD[rnd(len(SPIRE_FOOD))])
+		if b != -1 and q.canHaveBonus(b, True):
+			q.setBonusType(b)
+			have = have + 1
 
 def afterGeneration():
 	"Mark the mana source tiles for the mod."
@@ -1016,9 +1073,10 @@ def afterGeneration():
 		(placed, islandType) = placeSources(_world, w, h, _dice(), okTile)
 		for (x, y, t) in placed:
 			m.plot(x, y).setScriptData(SOURCE_TAG + str(t))
-		spire = spireSpot(_world, w, h, placed)
+		spire = spireBest(m, spireSpot(_world, w, h, placed))
 		if spire is not None:
 			m.plot(spire[0], spire[1]).setScriptData(SPIRE_TAG)
+			spireResources(m, spire)
 	except:
 		import traceback
 		traceback.print_exc()
