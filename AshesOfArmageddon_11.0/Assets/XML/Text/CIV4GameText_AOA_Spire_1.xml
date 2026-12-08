@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 11.1: Ashen Spire (Sundered Realm) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ANCIENT_CODEX</Tag>
+		<English>Ancient Codex</English>
+		<French>Ancient Codex</French>
+		<German>Ancient Codex</German>
+		<Italian>Ancient Codex</Italian>
+		<Spanish>Ancient Codex</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ANCIENT_CODEX_HELP</Tag>
+		<English>+25% mana income[NEWLINE]Only gained by taking or razing Ashen Spire</English>
+		<French>+25% mana income[NEWLINE]Only gained by taking or razing Ashen Spire</French>
+		<German>+25% mana income[NEWLINE]Only gained by taking or razing Ashen Spire</German>
+		<Italian>+25% mana income[NEWLINE]Only gained by taking or razing Ashen Spire</Italian>
+		<Spanish>+25% mana income[NEWLINE]Only gained by taking or razing Ashen Spire</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ANCIENT_CODEX_STRATEGY</Tag>
+		<English>The prize of Ashen Spire: +25% mana income for the rest of the game.</English>
+		<French>The prize of Ashen Spire: +25% mana income for the rest of the game.</French>
+		<German>The prize of Ashen Spire: +25% mana income for the rest of the game.</German>
+		<Italian>The prize of Ashen Spire: +25% mana income for the rest of the game.</Italian>
+		<Spanish>The prize of Ashen Spire: +25% mana income for the rest of the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ANCIENT_CODEX_PEDIA</Tag>
+		<English>Gorvath the Ashborn kept it chained in the deepest vault of Ashen Spire: a codex older than the Elders themselves, its pages written in ember. Those who can read it learn to draw more from the ley lines than any living mage was taught.[NEWLINE][NEWLINE]The Ancient Codex cannot be researched or traded. The first civilization to take or raze Ashen Spire, on the Sundered Realm, gains it at once.</English>
+		<French>Gorvath the Ashborn kept it chained in the deepest vault of Ashen Spire: a codex older than the Elders themselves, its pages written in ember. Those who can read it learn to draw more from the ley lines than any living mage was taught.[NEWLINE][NEWLINE]The Ancient Codex cannot be researched or traded. The first civilization to take or raze Ashen Spire, on the Sundered Realm, gains it at once.</French>
+		<German>Gorvath the Ashborn kept it chained in the deepest vault of Ashen Spire: a codex older than the Elders themselves, its pages written in ember. Those who can read it learn to draw more from the ley lines than any living mage was taught.[NEWLINE][NEWLINE]The Ancient Codex cannot be researched or traded. The first civilization to take or raze Ashen Spire, on the Sundered Realm, gains it at once.</German>
+		<Italian>Gorvath the Ashborn kept it chained in the deepest vault of Ashen Spire: a codex older than the Elders themselves, its pages written in ember. Those who can read it learn to draw more from the ley lines than any living mage was taught.[NEWLINE][NEWLINE]The Ancient Codex cannot be researched or traded. The first civilization to take or raze Ashen Spire, on the Sundered Realm, gains it at once.</Italian>
+		<Spanish>Gorvath the Ashborn kept it chained in the deepest vault of Ashen Spire: a codex older than the Elders themselves, its pages written in ember. Those who can read it learn to draw more from the ley lines than any living mage was taught.[NEWLINE][NEWLINE]The Ancient Codex cannot be researched or traded. The first civilization to take or raze Ashen Spire, on the Sundered Realm, gains it at once.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ANCIENT_CODEX_QUOTE</Tag>
+		<English>"The Elders did not write this. They found it."  - margin note in the Ancient Codex</English>
+		<French>"The Elders did not write this. They found it."  - margin note in the Ancient Codex</French>
+		<German>"The Elders did not write this. They found it."  - margin note in the Ancient Codex</German>
+		<Italian>"The Elders did not write this. They found it."  - margin note in the Ancient Codex</Italian>
+		<Spanish>"The Elders did not write this. They found it."  - margin note in the Ancient Codex</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_LOST_KNOWLEDGE</Tag>
+		<English>Lost Knowledge</English>
+		<French>Lost Knowledge</French>
+		<German>Lost Knowledge</German>
+		<Italian>Lost Knowledge</Italian>
+		<Spanish>Lost Knowledge</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GORVATH</Tag>
+		<English>Gorvath the Ashborn</English>
+		<French>Gorvath the Ashborn</French>
+		<German>Gorvath the Ashborn</German>
+		<Italian>Gorvath the Ashborn</Italian>
+		<Spanish>Gorvath the Ashborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GORVATH_PEDIA</Tag>
+		<English>Warlord of Ashen Spire. Gorvath has ruled the ash-gray island since the Elders vanished, and his riders cut down anyone who lands on its shore. He never leaves his city, and he grows stronger with every new age.</English>
+		<French>Warlord of Ashen Spire. Gorvath has ruled the ash-gray island since the Elders vanished, and his riders cut down anyone who lands on its shore. He never leaves his city, and he grows stronger with every new age.</French>
+		<German>Warlord of Ashen Spire. Gorvath has ruled the ash-gray island since the Elders vanished, and his riders cut down anyone who lands on its shore. He never leaves his city, and he grows stronger with every new age.</German>
+		<Italian>Warlord of Ashen Spire. Gorvath has ruled the ash-gray island since the Elders vanished, and his riders cut down anyone who lands on its shore. He never leaves his city, and he grows stronger with every new age.</Italian>
+		<Spanish>Warlord of Ashen Spire. Gorvath has ruled the ash-gray island since the Elders vanished, and his riders cut down anyone who lands on its shore. He never leaves his city, and he grows stronger with every new age.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GORVATH_STRATEGY</Tag>
+		<English>The barbarian warlord of Ashen Spire. Never leaves his city.</English>
+		<French>The barbarian warlord of Ashen Spire. Never leaves his city.</French>
+		<German>The barbarian warlord of Ashen Spire. Never leaves his city.</German>
+		<Italian>The barbarian warlord of Ashen Spire. Never leaves his city.</Italian>
+		<Spanish>The barbarian warlord of Ashen Spire. Never leaves his city.</Spanish>
+	</TEXT>
+</Civ4GameText>

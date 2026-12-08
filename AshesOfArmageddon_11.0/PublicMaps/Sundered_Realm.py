@@ -955,6 +955,49 @@ def _sourceTiles():
 			out[(p.getX(), p.getY())] = 1
 	return out
 
+SPIRE_TAG = "AOA_SPIRE"     # 11.1: Ashen Spire, the barbarian city the mod founds on the large island
+
+def spireSpot(world, w, h, placed):
+	"""11.1: the tile for Ashen Spire: on the large island, as far from its shore as possible
+	(so its riders have room), never on a peak or a mana source or right beside one."""
+	big = {}
+	for c in world.get('big', []):
+		big[c] = 1
+	if not big:
+		return None
+	g = world['grid']
+	near = {}
+	for (x, y, t) in placed:
+		for dx in (-1, 0, 1):
+			for dy in (-1, 0, 1):
+				near[(x + dx, y + dy)] = 1
+	best = None
+	bestD = -1
+	for (x, y) in big.keys():
+		if g[y][x] == WATER or g[y][x] == PEAK or (x, y) in near:
+			continue
+		# distance to the nearest tile that is not the island (the map's edge counts too: no city against it)
+		d = 99
+		for r in range(1, 8):
+			hit = 0
+			for dx in range(-r, r + 1):
+				for dy in range(-r, r + 1):
+					if max(abs(dx), abs(dy)) != r:
+						continue
+					xx = x + dx
+					yy = y + dy
+					if xx < 0 or yy < 0 or xx >= w or yy >= h or (xx, yy) not in big:
+						hit = 1
+			if hit:
+				d = r
+				break
+		# a little shy of the very middle: a city two or three tiles from the shore can still be reached
+		score = min(d, 3) * 10 - abs(d - 3)
+		if score > bestD:
+			bestD = score
+			best = (x, y)
+	return best
+
 def afterGeneration():
 	"Mark the mana source tiles for the mod."
 	try:
@@ -973,6 +1016,9 @@ def afterGeneration():
 		(placed, islandType) = placeSources(_world, w, h, _dice(), okTile)
 		for (x, y, t) in placed:
 			m.plot(x, y).setScriptData(SOURCE_TAG + str(t))
+		spire = spireSpot(_world, w, h, placed)
+		if spire is not None:
+			m.plot(spire[0], spire[1]).setScriptData(SPIRE_TAG)
 	except:
 		import traceback
 		traceback.print_exc()

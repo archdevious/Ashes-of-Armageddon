@@ -3026,6 +3026,357 @@ def spawnPirates():
 		logError("pirate fleet state")
 	_pirateNote[0] = "pirate cities %d of %d founded" % (founded, wanted)
 
+# ---- 11.1: Ashen Spire (Sundered Realm only) -----------------------------------------------------
+# The map marks one tile on the large island. When a new game starts the barbarians found Ashen Spire
+# there: Gorvath the Ashborn (never leaves the city), archers inside, foot guards and riders on the
+# island around it, and Ashfall close by. Each time the most advanced civilization enters a new era the
+# garrison and minions are replaced by that era's units, Gorvath gains 2 strength, one more defender,
+# foot guard and rider join (up to 7 / 4 / 4) and the Ashfall spreads one ring wider (up to 3).
+# Every 10 turns lost minions come back. The first civilization to take the city gets the Ancient Codex
+# (+25% mana income); keeping it lowers the Armageddon counter by 10, razing it raises it by 10.
+SPIRE_TAG = "AOA_SPIRE"
+CODEX_TECH = "TECH_ANCIENT_CODEX"
+CODEX_MANA_PCT = 25
+GORVATH = "UNIT_GORVATH"
+GORVATH_BASE = 12
+SPIRE_RUMOR = ("RUMORS OF A CURSED CITY\n\n"
+	"Sailors returning from the far waters speak of a great island where the sky is gray with ash. "
+	"On it stands Ashen Spire, a fortress ruled by the warlord Gorvath the Ashborn, whose riders cut down "
+	"anyone who lands there. The old tales say the Spire guards knowledge lost since the Elders vanished.\n\n"
+	"The sailors disagree about the rest. Some say that freeing the thralls of the Spire would lift a shadow "
+	"from the world. Others say that burning it to the ground would only feed the dark.")
+SPIRE_TAKEN = ("ASHEN SPIRE HAS FALLEN\n\n"
+	"Gorvath the Ashborn is dead. In the deepest vault of his fortress your soldiers find a codex older than "
+	"the Elders, its pages written in ember.\n\n"
+	"You have gained the Ancient Codex: +25% mana income for the rest of the game.")
+SPIRE_KEPT = "The thralls of Ashen Spire are free. The shadow over the world lifts a little: the Armageddon counter falls by 10."
+SPIRE_RAZED = "Ashen Spire burns. The dark feeds on its ruin: the Armageddon counter rises by 10."
+_codexId = [-2]
+_spireUnits = {}
+
+def spireCodex(iTeam):
+	"True if this team has the Ancient Codex."
+	if _codexId[0] == -2:
+		_codexId[0] = iid(CODEX_TECH)
+	if _codexId[0] < 0:
+		return False
+	try:
+		return gc.getTeam(iTeam).isHasTech(_codexId[0])
+	except:
+		return False
+
+def spireEra():
+	"The era of the most advanced living civilization."
+	e = 0
+	for i in range(gc.getMAX_CIV_PLAYERS()):
+		p = gc.getPlayer(i)
+		if p.isAlive() and not p.isMinorCiv():
+			if p.getCurrentEra() > e:
+				e = p.getCurrentEra()
+	return e
+
+SPIRE_ROLES = {'def': ("UNITCOMBAT_ARCHER", "UNITCOMBAT_GUN"),
+               'foot': ("UNITCOMBAT_MELEE", "UNITCOMBAT_GUN"),
+               'ride': ("UNITCOMBAT_MOUNTED",)}
+
+def spireUnit(role, era):
+	"The strongest ordinary unit of this kind (no unique units, no limited ones) whose technology is in this era or earlier."
+	key = (role, era)
+	if key in _spireUnits:
+		return _spireUnits[key]
+	combats = []
+	for c in SPIRE_ROLES[role]:
+		k = gc.getInfoTypeForString(c)
+		if k != -1:
+			combats.append(k)
+	civ = gc.getCivilizationInfo(gc.getPlayer(gc.getBARBARIAN_PLAYER()).getCivilizationType())
+	best = -1
+	bestKey = (-1, -1)
+	for iClass in range(gc.getNumUnitClassInfos()):
+		cl = gc.getUnitClassInfo(iClass)
+		if cl.getMaxGlobalInstances() != -1 or cl.getMaxPlayerInstances() != -1 or cl.getMaxTeamInstances() != -1:
+			continue
+		eU = cl.getDefaultUnitIndex()
+		if eU < 0:
+			continue
+		u = gc.getUnitInfo(eU)
+		if u.getUnitCombatType() not in combats or u.getDomainType() != DomainTypes.DOMAIN_LAND:
+			continue
+		if u.getProductionCost() <= 0 or u.getCombat() <= 0 or u.getPrereqReligion() != -1:
+			continue
+		eT = u.getPrereqAndTech()
+		if eT != -1 and gc.getTechInfo(eT).getEra() > era:
+			continue
+		k = (u.getCombat(), u.getProductionCost())
+		if k > bestKey:
+			bestKey = k
+			best = eU
+	_spireUnits[key] = best
+	return best
+
+def spireCounts(era):
+	"(defenders, foot guards, riders) for this era."
+	return (min(3 + era, 7), min(2 + era, 4), min(2 + era, 4))
+
+def spireIsland(x0, y0):
+	"Every land tile joined to the city's tile: the island."
+	pMap = CyMap()
+	seen = {(x0, y0): 1}
+	todo = [(x0, y0)]
+	while todo:
+		(x, y) = todo.pop()
+		for dx in (-1, 0, 1):
+			for dy in (-1, 0, 1):
+				q = pMap.plot(x + dx, y + dy)
+				if q.isNone() or q.isWater():
+					continue
+				k = (q.getX(), q.getY())
+				if k not in seen:
+					seen[k] = 1
+					todo.append(k)
+	return seen.keys()
+
+def spireAlive(ids):
+	"The ids in this list that are still barbarian units."
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	out = []
+	for i in ids:
+		try:
+			u = pBarb.getUnit(i)
+			if u is not None and not u.isNone() and not u.isDead():
+				out.append(i)
+		except:
+			pass
+	return out
+
+def spireKill(ids):
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	for i in ids:
+		try:
+			u = pBarb.getUnit(i)
+			if u is not None and not u.isNone():
+				u.kill(False, -1)
+		except:
+			pass
+
+def spireHold(u):
+	"Keep a unit where it is (Gorvath and the foot guards)."
+	try:
+		u.setImmobileTimer(999)
+	except:
+		pass
+
+def spireSpots(sp, radius):
+	"Free island tiles within radius of the city (not the city itself, no units of other players)."
+	(cx, cy) = sp['at']
+	isl = sp['islset']
+	pMap = CyMap()
+	barb = gc.getBARBARIAN_PLAYER()
+	out = []
+	for dx in range(-radius, radius + 1):
+		for dy in range(-radius, radius + 1):
+			if dx == 0 and dy == 0:
+				continue
+			q = pMap.plot(cx + dx, cy + dy)
+			if q.isNone() or q.isWater() or q.isPeak() or (q.getX(), q.getY()) not in isl:
+				continue
+			ok = True
+			for k in range(q.getNumUnits()):
+				if q.getUnit(k).getOwner() != barb:
+					ok = False
+					break
+			if ok:
+				out.append((q.getX(), q.getY()))
+	return out
+
+def spireFill(sp, era):
+	"Bring the garrison, foot guards and riders up to this era's numbers (lost ones come back)."
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	game = gc.getGame()
+	(cx, cy) = sp['at']
+	(nDef, nFoot, nRide) = spireCounts(era)
+	for (role, n, ai, inside) in (('def', nDef, UnitAITypes.UNITAI_CITY_DEFENSE, True),
+	                              ('foot', nFoot, UnitAITypes.UNITAI_DEFENSE, False),
+	                              ('ride', nRide, UnitAITypes.UNITAI_ATTACK, False)):
+		sp[role] = spireAlive(sp.get(role, []))
+		eU = spireUnit(role, era)
+		if eU < 0:
+			continue
+		spots = []
+		if not inside:
+			spots = spireSpots(sp, 2)
+			if not spots:
+				continue
+		while len(sp[role]) < n:
+			if inside:
+				(x, y) = (cx, cy)
+			else:
+				(x, y) = spots[game.getSorenRandNum(len(spots), "AoA spire spot")]
+			u = pBarb.initUnit(eU, x, y, ai, DirectionTypes.DIRECTION_SOUTH)
+			if u is None or u.isNone():
+				break
+			if role == 'foot':
+				spireHold(u)
+			sp[role].append(u.getID())
+
+def spireAsh(st, sp, era):
+	"Ashfall on the island around the city, one ring per era (1 to 3 tiles out)."
+	r = min(1 + era, 3)
+	(cx, cy) = sp['at']
+	pMap = CyMap()
+	iFall = fallout()
+	for dx in range(-r, r + 1):
+		for dy in range(-r, r + 1):
+			if dx == 0 and dy == 0:
+				continue
+			q = pMap.plot(cx + dx, cy + dy)
+			if q.isNone() or q.isWater() or q.isPeak() or (q.getX(), q.getY()) not in sp['islset']:
+				continue
+			if q.getFeatureType() != iFall:
+				placeAshfall(st, q)
+
+def spireGorvath(sp, era):
+	"Gorvath's strength: 12, plus 2 for each era."
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	try:
+		u = pBarb.getUnit(sp.get('gid', -1))
+		if u is not None and not u.isNone():
+			u.setBaseCombatStr(GORVATH_BASE + 2 * era)
+	except:
+		logError("spireGorvath")
+
+def spawnSpire():
+	"""Once, when a new game starts on the Sundered Realm: found Ashen Spire where the map marked it."""
+	game = gc.getGame()
+	if game.isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
+		return
+	pMap = CyMap()
+	at = None
+	for i in range(pMap.numPlots()):
+		p = pMap.plotByIndex(i)
+		if p.getScriptData() == SPIRE_TAG:
+			at = p
+			break
+	if at is None:
+		return
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	if not pirateTown(pBarb, at, "Ashen Spire", 5, ("BUILDING_WALLS",), (), 40):
+		return
+	(x, y) = (at.getX(), at.getY())
+	st = getState()
+	isl = spireIsland(x, y)
+	sp = {'at': (x, y), 'era': spireEra(), 'gid': -1, 'def': [], 'foot': [], 'ride': [], 'done': 0, 'pend': 0,
+	      'islset': dict([(k, 1) for k in isl]), 'told': {}}
+	eG = iid(GORVATH)
+	if eG != -1:
+		u = pBarb.initUnit(eG, x, y, UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.DIRECTION_SOUTH)
+		if u is not None and not u.isNone():
+			sp['gid'] = u.getID()
+			spireHold(u)
+	spireGorvath(sp, sp['era'])
+	spireFill(sp, sp['era'])
+	spireAsh(st, sp, sp['era'])
+	st['spire'] = sp
+	putState(st)
+	aoaLog("spire: Ashen Spire founded at %d,%d, island %d tiles, era %d" % (x, y, len(isl), sp['era']))
+
+def spireTurn(iTurn):
+	"""Start of every game turn, Sundered Realm only: a new era makes the Spire stronger; every 10 turns lost minions return.
+	Costs one look at each civilization's era per turn."""
+	st = peekState()
+	if not st:
+		return
+	sp = st.get('spire')
+	if not sp or sp.get('done'):
+		return
+	c = CyMap().plot(sp['at'][0], sp['at'][1]).getPlotCity()
+	if c.isNone() or c.getOwner() != gc.getBARBARIAN_PLAYER():
+		return
+	era = spireEra()
+	if era > sp['era']:
+		st = getState()
+		sp = st['spire']
+		sp['era'] = era
+		# the old units make way for this era's
+		for role in ('def', 'foot', 'ride'):
+			spireKill(sp.get(role, []))
+			sp[role] = []
+		spireGorvath(sp, era)
+		spireFill(sp, era)
+		spireAsh(st, sp, era)
+		putState(st)
+		aoaLog("spire: era %d, the Spire grows stronger" % era)
+	elif iTurn % 10 == 0:
+		st = getState()
+		sp = st['spire']
+		spireFill(sp, sp['era'])
+		putState(st)
+
+def spireRumor(iPlayer):
+	"Start of a human's turn: the rumor window the first time the player's civ sees any tile of the island."
+	st = peekState()
+	if not st:
+		return
+	sp = st.get('spire')
+	if not sp or sp.get('done'):
+		return
+	iTeam = gc.getPlayer(iPlayer).getTeam()
+	if iTeam in sp.get('told', {}):
+		return
+	pMap = CyMap()
+	for (x, y) in sp['islset'].keys():
+		if pMap.plot(x, y).isRevealed(iTeam, False):
+			st = getState()
+			st['spire'].setdefault('told', {})[iTeam] = 1
+			putState(st)
+			msg(iPlayer, SPIRE_RUMOR, x, y)
+			return
+
+def spireTaken(iOld, iNew, pCity):
+	"A civilization took Ashen Spire: the Ancient Codex, and the minions scatter."
+	if iOld != gc.getBARBARIAN_PLAYER() or iNew == iOld:
+		return
+	st = getState()
+	sp = st.get('spire')
+	if not sp or sp.get('done') or (pCity.getX(), pCity.getY()) != tuple(sp['at']):
+		return
+	sp['done'] = 1
+	sp['pend'] = iNew + 1
+	for role in ('foot', 'ride'):
+		spireKill(sp.get(role, []))
+		sp[role] = []
+	eT = iid(CODEX_TECH)
+	if eT != -1:
+		try:
+			gc.getTeam(gc.getPlayer(iNew).getTeam()).setHasTech(eT, True, iNew, False, False)
+		except:
+			logError("spire codex")
+	putState(st)
+	msg(iNew, SPIRE_TAKEN, pCity.getX(), pCity.getY())
+	aoaLog("spire: taken by player %d" % iNew)
+
+def spireKept(iPlayer, pCity):
+	"The taker kept Ashen Spire: the counter falls by 10."
+	st = getState()
+	sp = st.get('spire')
+	if not sp or not sp.get('pend') or (pCity.getX(), pCity.getY()) != tuple(sp['at']):
+		return
+	sp['pend'] = 0
+	st['arm'] = max(0, st['arm'] - 10)
+	putState(st)
+	msg(iPlayer, SPIRE_KEPT, pCity.getX(), pCity.getY())
+
+def spireRazed(pCity, iPlayer, st):
+	"""The taker razed Ashen Spire: the counter rises by 10 in all (the usual razing penalty is part of it).
+	Uses the caller's state; returns True if this was the Spire."""
+	sp = st.get('spire')
+	if not sp or not sp.get('pend') or (pCity.getX(), pCity.getY()) != tuple(sp['at']):
+		return False
+	sp['pend'] = 0
+	st['arm'] = st['arm'] + 10 - RAZE_PENALTY
+	msg(iPlayer, SPIRE_RAZED, pCity.getX(), pCity.getY())
+	return True
+
 WILD_TURTLE_CAP = 100     # top-up never adds a turtle once there is one per this many deep-ocean tiles
 WILD_SERPENT_CAP = 200    # same for serpents
 _oceanTiles = [-1]
@@ -7348,6 +7699,17 @@ def wbLabels(bShow):
 	except:
 		logError("wbLabels")
 
+def wbLabelAt(p, st):
+	"11.0: World Builder label for one tile: removed, then drawn again if a source is there."
+	try:
+		eng = CyEngine()
+		eng.removeLandmark(p)
+		idx = wbNodeAt(st, p)
+		if idx != -1:
+			eng.addLandmark(p, WB_LABEL + SOURCE_TYPES[sourceTypeOf(st, idx)][0])
+	except:
+		logError("wbLabelAt")
+
 def wbTags(st):
 	"Mark every source tile in the plot's script data, so a map saved from the World Builder keeps its sources."
 	pMap = CyMap()
@@ -7460,7 +7822,9 @@ def wbAction(p, act, t=-1):
 			out = "Now %s." % aOrAn(SOURCE_TYPES[t][0])
 		putState(st)
 		_wellCache.clear()
-		wbLabels(True)
+		# 11.0: relabel only this tile. Clearing and redrawing every label made the game shuffle the
+		# other labels onto the wrong tiles (the sources themselves never moved).
+		wbLabelAt(p, st)
 		return out
 	except:
 		logError("wbAction")
@@ -8114,6 +8478,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		except:
 			logError("spawnPirates")
 		try:
+			spawnSpire()
+		except:
+			logError("spawnSpire")
+		try:
 			# queue the opening windows now (scenario starts may not send the first turn-start event)
 			for i in range(gc.getMAX_CIV_PLAYERS()):
 				p = gc.getPlayer(i)
@@ -8208,6 +8576,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 				pirateFleet()
 		except:
 			logError("pirateFleet")
+		try:
+			spireTurn(argsList[0])
+		except:
+			logError("spireTurn")
 		if TIMING:
 			tAdd("armageddon", t0)
 
@@ -8222,6 +8594,11 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 				flushMessages(argsList[1])
 		except:
 			logError("flushMessages")
+		try:
+			if gc.getPlayer(argsList[1]).isHuman():
+				spireRumor(argsList[1])
+		except:
+			logError("spireRumor")
 		try:
 			if DIAG and gc.getPlayer(argsList[1]).isHuman():
 				diagReport(argsList[1])
@@ -8299,6 +8676,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		try:
 			st = getState()
 			st['arm'] = st['arm'] + RAZE_PENALTY
+			try:
+				spireRazed(argsList[0], argsList[1], st)      # 11.1
+			except:
+				logError("spireRazed")
 			try:
 				if gc.getPlayer(argsList[1]).isHuman():
 					chronLog(argsList[1], "cityrazed", argsList[0].getName(), "", st)
@@ -8678,6 +9059,20 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			unbowedCityLost(argsList[0], argsList[2])
 		except:
 			logError("unbowedCityLost")
+		try:
+			spireTaken(argsList[0], argsList[1], argsList[2])
+		except:
+			logError("spireTaken")
+
+	def onCityAcquiredAndKept(self, argsList):
+		try:
+			CvEventManager.CvEventManager.onCityAcquiredAndKept(self, argsList)
+		except:
+			pass
+		try:
+			spireKept(argsList[0], argsList[1])
+		except:
+			logError("spireKept")
 
 	def onCityGrowth(self, argsList):
 		try:
@@ -8892,8 +9287,13 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		st['seen'][iTeam] = seen
 		st['typeseen'][iTeam] = typeseen
 
-		if income > 0 and hasTraitName(iPlayer, "TRAIT_MAGICAL"):
-			income = income + income * MAGICAL_MANA_PCT // 100
+		pct = 0
+		if hasTraitName(iPlayer, "TRAIT_MAGICAL"):
+			pct = pct + MAGICAL_MANA_PCT
+		if spireCodex(iTeam):
+			pct = pct + CODEX_MANA_PCT      # 11.1: the Ancient Codex
+		if income > 0 and pct:
+			income = income + income * pct // 100
 		st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) + income
 		if concordWells:
 			pPlayer.changeGold(CONCORD_CROWNS * concordWells)
