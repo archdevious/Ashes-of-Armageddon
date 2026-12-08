@@ -975,6 +975,8 @@ def spireSpot(world, w, h, placed):
 	for (x, y) in big.keys():
 		if g[y][x] == WATER or g[y][x] == PEAK or (x, y) in near:
 			continue
+		if x < 2 or y < 2 or x > w - 3 or y > h - 3:
+			continue      # not against the map's edge
 		# distance to the nearest tile that is not the island (the map's edge counts too: no city against it)
 		d = 99
 		for r in range(1, 8):
@@ -1081,6 +1083,101 @@ def spireMana(m, spot, placed, islandType, okTile):
 		out.append((x, y, islandType))
 	return out
 
+def spireRiver(m, spot, w, h):
+	"""11.1: if the large island has no river, run one from Ashen Spire's tile to the sea (the longest
+	short way, up to 10 steps), so the city has fresh water. Same tile-edge rules as the mainland rivers."""
+	big = {}
+	for c in _world.get('big', []):
+		big[c] = 1
+	for (x, y) in big.keys():
+		if m.plot(x, y).isRiver():
+			return
+	def land(x, y):
+		if (x, y) not in big:
+			return 0
+		q = m.plot(x, y)
+		if q.isNone() or q.isWater():
+			return 0
+		if q.isPeak():
+			return 2
+		return 1
+	def sea(i, j):
+		for (x, y) in ((i - 1, j - 1), (i, j - 1), (i - 1, j), (i, j)):
+			q = m.plot(x, y)
+			if not q.isNone() and q.isWater() and not q.isLake():
+				return True
+		return False
+	def edgeTiles(i, j, k):
+		if k == 0:
+			return ((i, j - 1), (i, j))
+		if k == 1:
+			return ((i - 1, j - 1), (i - 1, j))
+		if k == 2:
+			return ((i - 1, j), (i, j))
+		return ((i - 1, j - 1), (i, j - 1))
+	STEP = ((1, 0), (-1, 0), (0, 1), (0, -1))
+	rnd = _dice()
+	(sx, sy) = spot
+	start = [(sx, sy), (sx + 1, sy), (sx, sy + 1), (sx + 1, sy + 1)]
+	prev = {}
+	dist = {}
+	todo = []
+	for c in start:
+		dist[c] = 0
+		todo.append(c)
+	ends = []
+	while todo:
+		c = todo.pop(0)
+		if dist[c] > 0 and sea(c[0], c[1]):
+			ends.append(c)
+			continue          # a river ends where it meets the sea
+		if dist[c] >= 10:
+			continue
+		ks = [0, 1, 2, 3]
+		for n in range(3, 0, -1):
+			r = rnd(n + 1)
+			(ks[n], ks[r]) = (ks[r], ks[n])
+		for k in ks:
+			(a, b) = edgeTiles(c[0], c[1], k)
+			la = land(a[0], a[1])
+			lb = land(b[0], b[1])
+			if la == 0 or lb == 0 or (la == 2 and lb == 2):
+				continue
+			nc = (c[0] + STEP[k][0], c[1] + STEP[k][1])
+			if nc in dist:
+				continue
+			dist[nc] = dist[c] + 1
+			prev[nc] = c
+			todo.append(nc)
+	if not ends:
+		return
+	far = 0
+	for c in ends:
+		if dist[c] > far:
+			far = dist[c]
+	pool = [c for c in ends if dist[c] >= far - 1]
+	c = pool[rnd(len(pool))]
+	path = [c]
+	while c in prev:
+		c = prev[c]
+		path.append(c)
+	path.reverse()
+	dirs = {'E': CardinalDirectionTypes.CARDINALDIRECTION_EAST,
+	        'W': CardinalDirectionTypes.CARDINALDIRECTION_WEST,
+	        'N': CardinalDirectionTypes.CARDINALDIRECTION_NORTH,
+	        'S': CardinalDirectionTypes.CARDINALDIRECTION_SOUTH}
+	for idx in range(len(path) - 1):
+		(i, j) = path[idx]
+		(ni, nj) = path[idx + 1]
+		if ni == i + 1:
+			m.plot(i, j).setNOfRiver(True, dirs['E'])
+		elif ni == i - 1:
+			m.plot(i - 1, j).setNOfRiver(True, dirs['W'])
+		elif nj == j + 1:
+			m.plot(i - 1, j).setWOfRiver(True, dirs['N'])
+		else:
+			m.plot(i - 1, j - 1).setWOfRiver(True, dirs['S'])
+
 def spireResources(m, spot):
 	"11.1: make sure Ashen Spire has a few resources to work: top up to 3 with food resources that fit the land."
 	ring = spireRing(m, spot)
@@ -1123,6 +1220,7 @@ def afterGeneration():
 			m.plot(x, y).setScriptData(SOURCE_TAG + str(t))
 		if spire is not None:
 			m.plot(spire[0], spire[1]).setScriptData(SPIRE_TAG)
+			spireRiver(m, spire, w, h)
 			spireResources(m, spire)
 	except:
 		import traceback
