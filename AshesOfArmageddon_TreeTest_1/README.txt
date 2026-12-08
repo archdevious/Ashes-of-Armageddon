@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 11.2  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.2 TREE TEST 1  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.2". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.2"
+Folder name: "AshesOfArmageddon_TreeTest_1". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_TreeTest_1"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+TREE TEST 1 (test build: 11.2 plus a new tech tree)
+- The tech tree is sorted into five bands: Magic & Science, Religious, Prestige, Economy, and Strength of Arms. Each tech now follows earlier techs of its own band, so the tree branches instead of running as one long line.
+- 13 columns instead of 21: less scrolling sideways, more scrolling up and down.
+- The mod's own special techs keep their old requirements (Twin Paths, Sworn Steel, Ley Binding, Sworn Muster, Lightforged Oath, the Perpetual techs).
 
 NEW IN 11.2
 - Ashen Spire: the Ashfall around it now falls in patches instead of a solid square, thickening each era.
