@@ -3219,20 +3219,25 @@ def spireFill(sp, era):
 				spireHold(u)
 			sp[role].append(u.getID())
 
+SPIRE_ASH_PCT = (0, 60, 40, 25)     # 11.2: chance a tile 1 / 2 / 3 steps out is ashen: patches, not a clean square
+
 def spireAsh(st, sp, era):
-	"Ashfall on the island around the city, one ring per era (1 to 3 tiles out)."
+	"""Patchy Ashfall on the island around the city, reaching one step further each era (1 to 3 tiles out).
+	Each era rolls again for the tiles still clear, so the patches thicken over time."""
 	r = min(1 + era, 3)
 	(cx, cy) = sp['at']
 	pMap = CyMap()
+	game = gc.getGame()
 	iFall = fallout()
 	for dx in range(-r, r + 1):
 		for dy in range(-r, r + 1):
-			if dx == 0 and dy == 0:
+			d = max(abs(dx), abs(dy))
+			if d == 0:
 				continue
 			q = pMap.plot(cx + dx, cy + dy)
 			if q.isNone() or q.isWater() or q.isPeak() or (q.getX(), q.getY()) not in sp['islset']:
 				continue
-			if q.getFeatureType() != iFall:
+			if q.getFeatureType() != iFall and game.getSorenRandNum(100, "AoA spire ash") < SPIRE_ASH_PCT[d]:
 				placeAshfall(st, q)
 
 def spireGorvath(sp, era):

@@ -22,6 +22,21 @@ gc = CyGlobalContext()
 PLAYLIST = [
 	("AS2D_UNDER_COVER_NIGHT", u"Under Cover of Night"),
 	("AS2D_SOLAR_SAILER", u"Solar Sailer"),
+	("AS2D_WINDS_LOST_SOUL", u"Winds of the Lost Soul"),
+	("AS2D_VIGILANT_WOODS", u"The Vigilant Woods"),
+	("AS2D_WE_RISE_ABOVE", u"We Rise Above"),
+	("AS2D_WIDOWS_HARBOR", u"Widow's Harbor"),
+	("AS2D_VEIL_OF_DARKNESS", u"Veil of Darkness"),
+	("AS2D_DARKNESS_IMMORTAL", u"Darkness Immortal"),
+	("AS2D_LAST_EMBRACE", u"The Last Embrace"),
+	("AS2D_MIST_LOCH", u"Mist Loch"),
+	("AS2D_HIGHLAND_STORM", u"Highland Storm"),
+	("AS2D_THE_SIEGE", u"The Siege"),
+	("AS2D_VENI_VENI", u"Veni, Veni, Emmanuel"),
+	("AS2D_CRYSTAL_FOREST", u"Crystal Forest"),
+	("AS2D_ENIGMA_ABSOLUTE", u"Enigma of the Absolute"),
+	("AS2D_UNDA", u"Unda"),
+	("AS2D_ANDRO", u"Andro"),
 	("AS2D_AOE_CLASSIC_1", u"Conquest"), ("AS2D_AOE_CLASSIC_2", u"Awakening Spirits"),
 	("AS2D_AOE_CLASSIC_3", u"Dawn of a New Age"), ("AS2D_AOE_CLASSIC_4", u"The Wind Gods"),
 	("AS2D_AOE_CLASSIC_5", u"The Emergence"), ("AS2D_AOE_CLASSIC_6", u"The Journey"),
@@ -54,7 +69,9 @@ def FIRST_SONG_I():
 			return k
 	return -1
 
-CIV_FIRST = ("AS2D_SONG_CONQUESTS_FANTASY1", "AS2D_SONG_CIV_III_ANC_EUROPE")   # 10.23: the Civ songs open with these
+CIV_FIRST = ("AS2D_SONG_CONQUESTS_FANTASY1", "AS2D_SONG_CIV_III_ANC_EUROPE")
+# 11.2: played in this order between Under Cover of Night and Solar Sailer
+NIGHT_SET = ("AS2D_VIGILANT_WOODS", "AS2D_WE_RISE_ABOVE", "AS2D_WIDOWS_HARBOR", "AS2D_VEIL_OF_DARKNESS", "AS2D_DARKNESS_IMMORTAL", "AS2D_LAST_EMBRACE", "AS2D_MIST_LOCH", "AS2D_HIGHLAND_STORM", "AS2D_THE_SIEGE", "AS2D_VENI_VENI", "AS2D_CRYSTAL_FOREST", "AS2D_ENIGMA_ABSOLUTE", "AS2D_UNDA", "AS2D_ANDRO", "AS2D_WINDS_LOST_SOUL")   # 10.23: the Civ songs open with these
 LAST_SONG = "AS2D_SOLAR_SAILER"     # 10.18: always the last song of a shuffled pass
 X_RIGHT = 262      # the panel's distance from the right edge of the screen
 Y_TOP = 64
@@ -75,6 +92,21 @@ SCENARIO_ORDER = ("AS2D_SONG_VIKING", "AS2D_ALLEGRI_MISERERE", "AS2D_SHEPPARD_ME
 SONG_FILES = {
 	"AS2D_UNDER_COVER_NIGHT": "Sounds/Custom/UnderCoverOfNight_1",
 	"AS2D_SOLAR_SAILER": "Sounds/Custom/SolarSailer_1",
+	"AS2D_WINDS_LOST_SOUL": "Sounds/Custom/WindsOfTheLostSoul_1",
+	"AS2D_VIGILANT_WOODS": "Sounds/Custom/TheVigilantWoods_1",
+	"AS2D_WE_RISE_ABOVE": "Sounds/Custom/WeRiseAbove_1",
+	"AS2D_WIDOWS_HARBOR": "Sounds/Custom/WidowsHarbor_1",
+	"AS2D_VEIL_OF_DARKNESS": "Sounds/Custom/VeilOfDarkness_1",
+	"AS2D_DARKNESS_IMMORTAL": "Sounds/Custom/DarknessImmortal_1",
+	"AS2D_LAST_EMBRACE": "Sounds/Custom/TheLastEmbrace_1",
+	"AS2D_MIST_LOCH": "Sounds/Custom/MistLoch_1",
+	"AS2D_HIGHLAND_STORM": "Sounds/Custom/HighlandStorm_1",
+	"AS2D_THE_SIEGE": "Sounds/Custom/TheSiege_1",
+	"AS2D_VENI_VENI": "Sounds/Custom/VeniVeniEmmanuel_1",
+	"AS2D_CRYSTAL_FOREST": "Sounds/Custom/CrystalForest_1",
+	"AS2D_ENIGMA_ABSOLUTE": "Sounds/Custom/EnigmaOfTheAbsolute_1",
+	"AS2D_UNDA": "Sounds/Custom/Unda_1",
+	"AS2D_ANDRO": "Sounds/Custom/Andro_1",
 	"AS2D_AOE_CLASSIC_1": "Sounds/AgeOfEmpires/AoeClassic1_1",
 	"AS2D_AOE_CLASSIC_2": "Sounds/AgeOfEmpires/AoeClassic2_1",
 	"AS2D_AOE_CLASSIC_3": "Sounds/AgeOfEmpires/AoeClassic3_1",
@@ -321,8 +353,8 @@ def _era():
 		return 9
 
 def _standardOrder(opening, skip):
-	# 10.23: the 10 AoE songs first, in track order, then the Civ songs: Fantasy I, Ancient Forests, then the
-	# rest by era (shuffled within each), then Under Cover of Night, and Solar Sailer last
+	# the 10 AoE songs first, in track order, then Fantasy I and Ancient Forests, then Under Cover of Night,
+	# the night set (NIGHT_SET, in order), and Solar Sailer last
 	# AoE songs in track order, 1 to 10 (Conquest is track 1)
 	aoe = []
 	for t in range(1, 11):
@@ -334,12 +366,10 @@ def _standardOrder(opening, skip):
 		for k in range(len(PLAYLIST)):
 			if PLAYLIST[k][0] == name and k not in skip:
 				civ.append(k)
-	for e in range(3):
-		part = [k for k in range(len(PLAYLIST)) if songEra(PLAYLIST[k][0]) == e and k not in aoe and k not in skip and k not in civ]
-		random.shuffle(part)
-		civ = civ + part
-	end = [k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == "AS2D_UNDER_COVER_NIGHT"] + \
-		[k for k in range(len(PLAYLIST)) if PLAYLIST[k][0] == LAST_SONG]
+	# 11.2: the other Civ songs are no longer played (only Fantasy I and Ancient Forests stay); the Unbowed
+	# scenario still opens with its own three songs
+	ids = [PLAYLIST[k][0] for k in range(len(PLAYLIST))]
+	end = [ids.index("AS2D_UNDER_COVER_NIGHT")] + [ids.index(n) for n in NIGHT_SET if n in ids] + [ids.index(LAST_SONG)]
 	civ = [k for k in civ if k not in end]
 	return aoe + civ + end
 
