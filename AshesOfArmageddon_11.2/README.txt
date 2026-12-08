@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 11.1  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.2  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.1". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.1"
+Folder name: "AshesOfArmageddon_11.2". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.2"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.2
+- Ashen Spire: the Ashfall around it now falls in patches instead of a solid square, thickening each era.
+- Lost Knowledge has its own icon: a chained, locked tome.
+- Music: the Civ songs are gone except Fantasy I and Ancient Forests. Fifteen new songs play in order between Under Cover of Night and Solar Sailer: Andro, Unda, Enigma of the Absolute, Crystal Forest, Veni, Veni, Emmanuel, The Siege, Mist Loch, Highland Storm, Winds of the Lost Soul, The Last Embrace, Darkness Immortal, Veil of Darkness, Widow's Harbor, We Rise Above, and The Vigilant Woods.
+- The Thousand Spires: shorter tooltip.
+- Antimage I and II: +25% each against Magic and Aegis units (was +20%).
 
 NEW IN 11.1
 - Sundered Realm: Ashen Spire, a barbarian city on the large island, ruled by Gorvath the Ashborn (he never leaves the city). Archers hold the walls, foot guards and riders patrol the island, and Ashfall surrounds it. Each new era (of the most advanced civilization) the Spire's units become that era's units, more join, Gorvath grows stronger and the Ashfall spreads. Lost guards return every 10 turns.
