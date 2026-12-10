@@ -2,7 +2,7 @@
 
 A fantasy overhaul mod for Civilization IV: Beyond the Sword, by Devious and Claude.
 
-**Download the latest version:** [main.zip](https://github.com/archdevious/Ashes-of-Armageddon/archive/refs/heads/main.zip) (latest version: 11.2)
+**Download the latest version:** [main.zip](https://github.com/archdevious/Ashes-of-Armageddon/archive/refs/heads/main.zip) (latest version: 11.3)
 
 Unzip it and copy the `AshesOfArmageddon_...` folder inside into
 `Sid Meier's Civilization IV Beyond the Sword/Beyond the Sword/Mods/`.

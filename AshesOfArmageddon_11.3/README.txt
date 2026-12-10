@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 11.2  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.3  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.2". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.2"
+Folder name: "AshesOfArmageddon_11.3". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.3"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.3
+- Tech screen: each tech has a colored stripe showing its category (Magic & Science, Religious, Prestige, Economy, Strength of Arms), with a key on the bottom bar. The tree itself is unchanged.
+- Lost Knowledge only appears on the Sundered Realm; on other maps it is left off the tech screen and the Civilopedia.
+- Self-Sufficient now requires Second Calling.
 
 NEW IN 11.2
 - Ashen Spire: the Ashfall around it now falls in patches instead of a solid square, thickening each era.
