@@ -42,6 +42,117 @@ def aoaName(iTech, iPlayer):
 
 AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
 
+# 11.3: each tech's category, shown as a colored stripe on its box in the tech screen.
+TECH_CATEGORY = {
+	"TECH_ADVANCED_FLIGHT": "Arms",
+	"TECH_AESTHETICS": "Prestige",
+	"TECH_AGRICULTURE": "Economy",
+	"TECH_ALPHABET": "Magic",
+	"TECH_ANCIENT_CODEX": "Magic",
+	"TECH_ANIMAL_HUSBANDRY": "Economy",
+	"TECH_ARCHERY": "Arms",
+	"TECH_ARTILLERY": "Arms",
+	"TECH_ASSEMBLY_LINE": "Economy",
+	"TECH_ASTRONOMY": "Magic",
+	"TECH_BANKING": "Economy",
+	"TECH_BIOLOGY": "Magic",
+	"TECH_BRONZE_WORKING": "Arms",
+	"TECH_CALENDAR": "Prestige",
+	"TECH_CHEMISTRY": "Magic",
+	"TECH_CIVIL_SERVICE": "Prestige",
+	"TECH_CODE_OF_LAWS": "Prestige",
+	"TECH_COMBUSTION": "Economy",
+	"TECH_COMPASS": "Economy",
+	"TECH_COMPOSITES": "Arms",
+	"TECH_COMPUTERS": "Magic",
+	"TECH_CONSTITUTION": "Prestige",
+	"TECH_CONSTRUCTION": "Prestige",
+	"TECH_CORPORATION": "Economy",
+	"TECH_CURRENCY": "Economy",
+	"TECH_DEMOCRACY": "Prestige",
+	"TECH_DIVINE_RIGHT": "Religious",
+	"TECH_DRAMA": "Prestige",
+	"TECH_ECOLOGY": "Religious",
+	"TECH_ECONOMICS": "Economy",
+	"TECH_EDUCATION": "Magic",
+	"TECH_ELECTRICITY": "Magic",
+	"TECH_ENGINEERING": "Prestige",
+	"TECH_FASCISM": "Prestige",
+	"TECH_FEUDALISM": "Arms",
+	"TECH_FIBER_OPTICS": "Magic",
+	"TECH_FISHING": "Economy",
+	"TECH_FISSION": "Magic",
+	"TECH_FLIGHT": "Arms",
+	"TECH_FUSION": "Magic",
+	"TECH_FUTURE_TECH": "Magic",
+	"TECH_GENETICS": "Religious",
+	"TECH_GUILDS": "Economy",
+	"TECH_GUNPOWDER": "Arms",
+	"TECH_HORSEBACK_RIDING": "Arms",
+	"TECH_HUNTING": "Arms",
+	"TECH_INDUSTRIALISM": "Economy",
+	"TECH_IRON_WORKING": "Arms",
+	"TECH_LASER": "Magic",
+	"TECH_LEY_BINDING": "Magic",
+	"TECH_LEY_LEGACY": "Magic",
+	"TECH_LIBERALISM": "Prestige",
+	"TECH_LIGHTFORGED_OATH": "Religious",
+	"TECH_LITERATURE": "Prestige",
+	"TECH_MACHINERY": "Economy",
+	"TECH_MASONRY": "Prestige",
+	"TECH_MASS_MEDIA": "Prestige",
+	"TECH_MATHEMATICS": "Magic",
+	"TECH_MEDICINE": "Religious",
+	"TECH_MEDITATION": "Religious",
+	"TECH_METAL_CASTING": "Arms",
+	"TECH_MILITARY_SCIENCE": "Arms",
+	"TECH_MILITARY_TRADITION": "Arms",
+	"TECH_MINING": "Arms",
+	"TECH_MONARCHY": "Prestige",
+	"TECH_MONOTHEISM": "Religious",
+	"TECH_MUSIC": "Prestige",
+	"TECH_MYSTICISM": "Magic",
+	"TECH_NATIONALISM": "Prestige",
+	"TECH_OPTICS": "Economy",
+	"TECH_PAPER": "Magic",
+	"TECH_PERPETUAL_COMMERCE": "Economy",
+	"TECH_PERPETUAL_HARMONY": "Religious",
+	"TECH_PERPETUAL_INDUSTRY": "Economy",
+	"TECH_PERPETUAL_LEGION": "Arms",
+	"TECH_PERPETUAL_VITALITY": "Religious",
+	"TECH_PHILOSOPHY": "Magic",
+	"TECH_PHYSICS": "Magic",
+	"TECH_PLASTICS": "Economy",
+	"TECH_POLYTHEISM": "Religious",
+	"TECH_POTTERY": "Economy",
+	"TECH_PRIESTHOOD": "Religious",
+	"TECH_PRINTING_PRESS": "Prestige",
+	"TECH_RADIO": "Prestige",
+	"TECH_RAILROAD": "Economy",
+	"TECH_REFRIGERATION": "Economy",
+	"TECH_REPLACEABLE_PARTS": "Economy",
+	"TECH_RIFLING": "Arms",
+	"TECH_ROBOTICS": "Economy",
+	"TECH_ROCKETRY": "Arms",
+	"TECH_SAILING": "Economy",
+	"TECH_SATELLITES": "Arms",
+	"TECH_SCIENTIFIC_METHOD": "Magic",
+	"TECH_STEALTH": "Arms",
+	"TECH_STEAM_POWER": "Economy",
+	"TECH_STEEL": "Arms",
+	"TECH_SUPERCONDUCTORS": "Magic",
+	"TECH_SWORN_MUSTER": "Arms",
+	"TECH_SWORN_STEEL": "Religious",
+	"TECH_THEOLOGY": "Religious",
+	"TECH_THE_WHEEL": "Economy",
+	"TECH_TWIN_PATHS": "Religious",
+	"TECH_UTOPIA": "Religious",
+	"TECH_WELLBINDING": "Magic",
+	"TECH_WRITING": "Prestige",
+}
+AOA_CAT_ART = "Art/Interface/Buttons/TechTree/Category/"
+AOA_CAT_KEY = (("Magic", "Magic & Science"), ("Religious", "Religious"), ("Prestige", "Prestige"), ("Economy", "Economy"), ("Arms", "Strength of Arms"))
+
 def aoaGone(iTech):
 	"11.2: the Ancient Codex / Lost Knowledge only exists on the Sundered Realm; elsewhere it is left off the screen."
 	try:
@@ -131,6 +242,13 @@ class CvTechChooser:
 		screen.setText( "TechChooserExit", "Background", u"<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, 994, 726, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		screen.setActivation( "TechChooserExit", ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 
+		# 11.3 (Ashes of Armageddon): the key to the category stripes, along the bottom bar
+		iKeyX = 230
+		for (szKey, szName) in AOA_CAT_KEY:
+			screen.addDDSGFC("AoaCatKey" + szKey, AOA_CAT_ART + "Key" + szKey + "_1.dds", iKeyX, 734, 14, 14, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setText("AoaCatText" + szKey, "Background", u"<font=2>" + szName + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iKeyX + 20, 731, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			iKeyX = iKeyX + 30 + 9 * len(szName)
+
 		# Header...
 		szText = u"<font=4>"
 		szText = szText + localText.getText("TXT_KEY_TECH_CHOOSER_TITLE", ()).upper()
@@ -188,6 +306,10 @@ class CvTechChooser:
 			if bAoaHidden:
 				eAoaWidget = WidgetTypes.WIDGET_GENERAL
 			screen.attachPanelAt( "TechList", szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6, iY - 6, self.getXStart() + 6, 12 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, i, -1 )
+			# 11.3: the category stripe down the box's left edge
+			szAoaCat = TECH_CATEGORY.get(gc.getTechInfo(i).getType())
+			if szAoaCat:
+				screen.addDDSGFCAt( "AoaCatStripe" + str(i), szTechRecord, AOA_CAT_ART + "Stripe" + szAoaCat + "_1.dds", iX - 3, iY - 2, 5, 4 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, i, -1, False )
 			screen.setActivation( szTechRecord, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 			screen.hide( szTechRecord )
 			
