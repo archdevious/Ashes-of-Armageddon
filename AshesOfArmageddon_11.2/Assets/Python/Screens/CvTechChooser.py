@@ -41,6 +41,15 @@ def aoaName(iTech, iPlayer):
 	return gc.getTechInfo(iTech).getDescription()
 
 AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
+
+def aoaGone(iTech):
+	"11.2: the Ancient Codex / Lost Knowledge only exists on the Sundered Realm; elsewhere it is left off the screen."
+	try:
+		if gc.getTechInfo(iTech).getType() != "TECH_ANCIENT_CODEX":
+			return False
+		return CyMap().getMapScriptName().find("Sundered") < 0
+	except:
+		return False
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
@@ -172,6 +181,8 @@ class CvTechChooser:
 			if ( iMaxY < iY + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ) ):
 				iMaxY = iY + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT )
 
+			if aoaGone(i):
+				continue
 			bAoaHidden = aoaHidden(i, self.iCivSelected)
 			eAoaWidget = WidgetTypes.WIDGET_TECH_TREE
 			if bAoaHidden:
@@ -700,6 +711,8 @@ class CvTechChooser:
 
 		for i in range(gc.getNumTechInfos()):
 
+			if aoaGone(i):
+				continue
 			if (abChanged[i] or bForce or (bAnyChanged and gc.getPlayer(self.iCivSelected).isResearchingTech(i))):
 				# Create and place a tech in its proper location
 				szTechRecord = "TechRecord" + str(i)

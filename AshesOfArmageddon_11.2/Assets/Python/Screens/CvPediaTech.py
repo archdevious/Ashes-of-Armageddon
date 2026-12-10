@@ -21,6 +21,15 @@ def aoaHidden(iTech):
 	except:
 		return False
 AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
+
+def aoaGone(iTech):
+	"11.2: the Ancient Codex / Lost Knowledge only exists on the Sundered Realm; elsewhere it is left off the screen."
+	try:
+		if gc.getTechInfo(iTech).getType() != "TECH_ANCIENT_CODEX":
+			return False
+		return CyMap().getMapScriptName().find("Sundered") < 0
+	except:
+		return False
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
