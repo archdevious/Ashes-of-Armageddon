@@ -157,7 +157,7 @@ AOA_KEY_W = 150          # width of the fixed key column
 AOA_TOP = 64             # top of the tree area
 AOA_BAND_H = 4 * BOX_INCREMENT_Y_SPACING * PIXEL_INCREMENT      # 168: two rows of techs
 AOA_BAND_Y0 = 5 - 8      # first band starts a little above its first tech
-AOA_PAD = 0              # inner offset of the scroll area (measured in game)
+AOA_PAD = 6
 AOA_CAT_KEY = (("Magic", "Magic & Science"), ("Religious", "Religious"), ("Prestige", "Prestige"), ("Economy", "Economy"), ("Arms", "Strength of Arms"))
 
 def aoaGone(iTech):
