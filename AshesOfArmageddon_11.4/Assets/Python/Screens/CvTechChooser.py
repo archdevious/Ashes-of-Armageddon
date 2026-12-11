@@ -151,6 +151,13 @@ TECH_CATEGORY = {
 	"TECH_WRITING": "Prestige",
 }
 AOA_CAT_ART = "Art/Interface/Buttons/TechTree/Category/"
+# 11.5: the tech screen fills the whole game window; each category has its own two rows (grid rows 4i+1 and
+# 4i+3), tinted across the whole tree, with the category names in a fixed column on the left
+AOA_KEY_W = 150          # width of the fixed key column
+AOA_TOP = 64             # top of the tree area
+AOA_BAND_H = 4 * BOX_INCREMENT_Y_SPACING * PIXEL_INCREMENT      # 168: two rows of techs
+AOA_BAND_Y0 = 5 - 8      # first band starts a little above its first tech
+AOA_PAD = 0              # inner offset of the scroll area (measured in game)
 AOA_CAT_KEY = (("Magic", "Magic & Science"), ("Religious", "Religious"), ("Prestige", "Prestige"), ("Economy", "Economy"), ("Arms", "Strength of Arms"))
 
 def aoaGone(iTech):
@@ -224,7 +231,7 @@ class CvTechChooser:
 			self.m_bSelectedTechDirty = true
 			
 			self.X_ADD_TECH_BUTTON = 10
-			self.Y_ADD_TECH_BUTTON = 731
+			self.Y_ADD_TECH_BUTTON = screen.getYResolution() - 37
 			self.W_ADD_TECH_BUTTON = 150
 			self.H_ADD_TECH_BUTTON = 30
 			self.X_ADVANCED_START_TEXT = self.X_ADD_TECH_BUTTON + self.W_ADD_TECH_BUTTON + 20
@@ -235,34 +242,40 @@ class CvTechChooser:
 			
 		# Here we set the background widget and exit button, and we show the screen
 		screen.showWindowBackground( False )
-		screen.setDimensions(screen.centerX(0), screen.centerY(0), 1024, 768)
-		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, 1024, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addDDSGFC("TechBG", ArtFileMgr.getInterfaceArtInfo("SCREEN_BG_OPAQUE").getPath(), 0, 48, 1024, 672, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, 713, 1024, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
-		screen.setText( "TechChooserExit", "Background", u"<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, 994, 726, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
+		self.aoaW = screen.getXResolution()
+		self.aoaH = screen.getYResolution()
+		W = self.aoaW
+		H = self.aoaH
+		screen.setDimensions(0, 0, W, H)
+		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, W, 55, PanelStyles.PANEL_STYLE_TOPBAR )
+		screen.addDDSGFC("TechBG", ArtFileMgr.getInterfaceArtInfo("SCREEN_BG_OPAQUE").getPath(), 0, 48, W, H - 96, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, H - 55, W, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		screen.setText( "TechChooserExit", "Background", u"<font=4>" + CyTranslator().getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, W - 30, H - 42, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 		screen.setActivation( "TechChooserExit", ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
-
-		# 11.3 (Ashes of Armageddon): the key to the category stripes, along the bottom bar
-		iKeyX = 230
-		for (szKey, szName) in AOA_CAT_KEY:
-			screen.addDDSGFC("AoaCatKey" + szKey, AOA_CAT_ART + "Key" + szKey + "_1.dds", iKeyX, 734, 14, 14, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			screen.setText("AoaCatText" + szKey, "Background", u"<font=2>" + szName + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iKeyX + 20, 731, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			iKeyX = iKeyX + 30 + 9 * len(szName)
 
 		# Header...
 		szText = u"<font=4>"
 		szText = szText + localText.getText("TXT_KEY_TECH_CHOOSER_TITLE", ()).upper()
 		szText = szText + u"</font>"
-		screen.setLabel( "TechTitleHeader", "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, 502, 8, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel( "TechTitleHeader", "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, W / 2, 8, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		# Make the scrollable area for the city list...
-		screen.addScrollPanel( "TechList", u"", 0, 64, 1024, 626, PanelStyles.PANEL_STYLE_EXTERNAL )
+		self.aoaListH = H - 55 - AOA_TOP - 23
+		# the key column only stays lined up if the whole tree fits without scrolling up and down
+		self.aoaKeyFixed = (self.aoaListH >= 5 * AOA_BAND_H + 20)
+		iListX = 0
+		if self.aoaKeyFixed:
+			iListX = AOA_KEY_W
+		screen.addScrollPanel( "TechList", u"", iListX, AOA_TOP, W - iListX, self.aoaListH, PanelStyles.PANEL_STYLE_EXTERNAL )
 		screen.setActivation( "TechList", ActivationTypes.ACTIVATE_NORMAL )
 		screen.hide( "TechList" )
 		
 		# Add the Highlight
 		#screen.addDDSGFC( "TechHighlight", ArtFileMgr.getInterfaceArtInfo("TECH_HIGHLIGHT").getPath(), 0, 0, self.getXStart() + 6, 12 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		#screen.hide( "TechHighlight" )
+
+		# 11.5: the five category rows, then the tech blocks on top of them
+		self.aoaBands()
 
 		# Place the tech blocks
 		self.placeTechs()
@@ -274,6 +287,28 @@ class CvTechChooser:
 		
 		screen.moveToFront( "AddTechButton" )
 	
+	def aoaBands(self):
+		"11.5: tint each category's two rows across the whole tree and label them in the key column."
+		screen = CyGInterfaceScreen( "TechChooser", CvScreenEnums.TECH_CHOOSER )
+		iMaxGX = 1
+		for i in range(gc.getNumTechInfos()):
+			if gc.getTechInfo(i).getGridX() > iMaxGX:
+				iMaxGX = gc.getTechInfo(i).getGridX()
+		iWidth = 30 + iMaxGX * ( ( BOX_INCREMENT_X_SPACING + BOX_INCREMENT_WIDTH ) * PIXEL_INCREMENT ) + 20
+		iBand = 0
+		for (szKey, szName) in AOA_CAT_KEY:
+			iY = AOA_BAND_Y0 + iBand * AOA_BAND_H
+			screen.addDDSGFCAt( "AoaBand" + szKey, "TechList", AOA_CAT_ART + "Band" + szKey + "_1.dds", 0, iY, iWidth, AOA_BAND_H - 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
+			szLabel = u"<font=3b>" + szName + u"</font>"
+			if self.aoaKeyFixed:
+				iSY = AOA_TOP + AOA_PAD + iY
+				screen.addDDSGFC( "AoaKey" + szKey, AOA_CAT_ART + "Label" + szKey + "_1.dds", 4, iSY, AOA_KEY_W - 8, AOA_BAND_H - 2, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel( "AoaKeyText" + szKey, "Background", szLabel, CvUtil.FONT_CENTER_JUSTIFY, AOA_KEY_W / 2, iSY + AOA_BAND_H / 2 - 10, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			else:
+				# small window: the names go inside the tree, at its left edge, and scroll with it
+				screen.setLabelAt( "AoaKeyText" + szKey, "TechList", szLabel, CvUtil.FONT_LEFT_JUSTIFY, 4, iY + 2, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			iBand = iBand + 1
+
 	def placeTechs (self):
 	
 		iMaxX = 0
@@ -306,11 +341,6 @@ class CvTechChooser:
 			if bAoaHidden:
 				eAoaWidget = WidgetTypes.WIDGET_GENERAL
 			screen.attachPanelAt( "TechList", szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6, iY - 6, self.getXStart() + 6, 12 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, i, -1 )
-			# 11.3: the category stripe down the box's left edge
-			szAoaCat = TECH_CATEGORY.get(gc.getTechInfo(i).getType())
-			if szAoaCat:
-				# 11.4: inside the box's frame (11.3 drew it on the frame's edge, where the game clipped it away)
-				screen.addDDSGFCAt( "AoaCatStripe" + str(i), szTechRecord, AOA_CAT_ART + "Key" + szAoaCat + "_1.dds", iX, iY, 4, ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ) - 2, eAoaWidget, i, -1, False )
 			screen.setActivation( szTechRecord, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 			screen.hide( szTechRecord )
 			
