@@ -157,7 +157,7 @@ AOA_KEY_W = 150          # width of the fixed key column
 AOA_TOP = 64             # top of the tree area
 AOA_BAND_H = 4 * BOX_INCREMENT_Y_SPACING * PIXEL_INCREMENT      # 168: two rows of techs
 AOA_BAND_Y0 = 5 - 8      # first band starts a little above its first tech
-AOA_PAD = 6
+AOA_PAD = 10
 AOA_CAT_KEY = (("Magic", "Magic & Science"), ("Religious", "Religious"), ("Prestige", "Prestige"), ("Economy", "Economy"), ("Arms", "Strength of Arms"))
 
 def aoaGone(iTech):
@@ -231,7 +231,7 @@ class CvTechChooser:
 			self.m_bSelectedTechDirty = true
 			
 			self.X_ADD_TECH_BUTTON = 10
-			self.Y_ADD_TECH_BUTTON = screen.getYResolution() - 37
+			self.Y_ADD_TECH_BUTTON = min(screen.getYResolution(), AOA_TOP + 5 * AOA_BAND_H + 20 + 23 + 55) - 37
 			self.W_ADD_TECH_BUTTON = 150
 			self.H_ADD_TECH_BUTTON = 30
 			self.X_ADVANCED_START_TEXT = self.X_ADD_TECH_BUTTON + self.W_ADD_TECH_BUTTON + 20
@@ -243,7 +243,8 @@ class CvTechChooser:
 		# Here we set the background widget and exit button, and we show the screen
 		screen.showWindowBackground( False )
 		self.aoaW = screen.getXResolution()
-		self.aoaH = screen.getYResolution()
+		# crop the screen to just the five rows (no empty space below them)
+		self.aoaH = min(screen.getYResolution(), AOA_TOP + 5 * AOA_BAND_H + 20 + 23 + 55)
 		W = self.aoaW
 		H = self.aoaH
 		screen.setDimensions(0, 0, W, H)
