@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 11.3  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.4  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.3". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.3"
+Folder name: "AshesOfArmageddon_11.4". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.4"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.4
+- Tech tree reorganized: each category has its own two rows, top to bottom: Magic & Science, Religious, Prestige, Economy, Strength of Arms. Prerequisites and costs are unchanged.
+- All the Perpetual techs sit together in the last column, one row per category (Perpetual Industry in Magic & Science, Perpetual Vitality and Perpetual Harmony in Religious, Ley Legacy in Prestige, Perpetual Commerce in Economy, Perpetual Legion in Strength of Arms).
+- The category stripe on each tech is drawn inside the box (in 11.3 it did not show).
 
 NEW IN 11.3
 - Tech screen: each tech has a colored stripe showing its category (Magic & Science, Religious, Prestige, Economy, Strength of Arms), with a key on the bottom bar. The tree itself is unchanged.

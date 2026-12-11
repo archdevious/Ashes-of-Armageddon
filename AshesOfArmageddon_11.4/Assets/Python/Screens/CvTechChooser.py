@@ -42,7 +42,7 @@ def aoaName(iTech, iPlayer):
 
 AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
 
-# 11.3: each tech's category, shown as a colored stripe on its box in the tech screen.
+# 11.4: each tech's category (the tree is laid out in two rows per category), shown as a colored stripe on its box in the tech screen.
 TECH_CATEGORY = {
 	"TECH_ADVANCED_FLIGHT": "Arms",
 	"TECH_AESTHETICS": "Prestige",
@@ -94,7 +94,7 @@ TECH_CATEGORY = {
 	"TECH_IRON_WORKING": "Arms",
 	"TECH_LASER": "Magic",
 	"TECH_LEY_BINDING": "Magic",
-	"TECH_LEY_LEGACY": "Magic",
+	"TECH_LEY_LEGACY": "Prestige",
 	"TECH_LIBERALISM": "Prestige",
 	"TECH_LIGHTFORGED_OATH": "Religious",
 	"TECH_LITERATURE": "Prestige",
@@ -117,7 +117,7 @@ TECH_CATEGORY = {
 	"TECH_PAPER": "Magic",
 	"TECH_PERPETUAL_COMMERCE": "Economy",
 	"TECH_PERPETUAL_HARMONY": "Religious",
-	"TECH_PERPETUAL_INDUSTRY": "Economy",
+	"TECH_PERPETUAL_INDUSTRY": "Magic",
 	"TECH_PERPETUAL_LEGION": "Arms",
 	"TECH_PERPETUAL_VITALITY": "Religious",
 	"TECH_PHILOSOPHY": "Magic",
@@ -309,7 +309,8 @@ class CvTechChooser:
 			# 11.3: the category stripe down the box's left edge
 			szAoaCat = TECH_CATEGORY.get(gc.getTechInfo(i).getType())
 			if szAoaCat:
-				screen.addDDSGFCAt( "AoaCatStripe" + str(i), szTechRecord, AOA_CAT_ART + "Stripe" + szAoaCat + "_1.dds", iX - 3, iY - 2, 5, 4 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, i, -1, False )
+				# 11.4: inside the box's frame (11.3 drew it on the frame's edge, where the game clipped it away)
+				screen.addDDSGFCAt( "AoaCatStripe" + str(i), szTechRecord, AOA_CAT_ART + "Key" + szAoaCat + "_1.dds", iX, iY, 4, ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ) - 2, eAoaWidget, i, -1, False )
 			screen.setActivation( szTechRecord, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 			screen.hide( szTechRecord )
 			
