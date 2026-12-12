@@ -795,7 +795,7 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/jewish/jewish-temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Jewish.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_FLAME_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_JEWISH_CATHEDRAL</Type>
@@ -805,7 +805,7 @@
 			<fInterfaceScale>0.54</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/jewish-cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Jewish.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_FLAME_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_JEWISH_MONASTERY</Type>
@@ -815,7 +815,7 @@
 			<fInterfaceScale>0.71</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Jewish/jewish_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Jewish.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_FLAME_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_JEWISH_SHRINE</Type>
@@ -825,7 +825,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/jewish-shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Jewish.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_FLAME_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CHRISTIAN_TEMPLE</Type>
@@ -835,7 +835,7 @@
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/christian/christian temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_DAWN_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CHRISTIAN_CATHEDRAL</Type>
@@ -845,7 +845,7 @@
 			<fInterfaceScale>0.42</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/christian cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_DAWN_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CHRISTIAN_MONASTERY</Type>
@@ -855,7 +855,7 @@
 			<fInterfaceScale>0.44</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Christian/christian monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_DAWN_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CHRISTIAN_SHRINE</Type>
@@ -865,7 +865,7 @@
 			<fInterfaceScale>0.48</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/christian shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_DAWN_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ISLAMIC_TEMPLE</Type>
@@ -875,7 +875,7 @@
 			<fInterfaceScale>0.69</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/islamic/islamic_temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Islamic.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_HOLLOW_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ISLAMIC_CATHEDRAL</Type>
@@ -885,7 +885,7 @@
 			<fInterfaceScale>0.57</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/islamic_cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Islamic.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_HOLLOW_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ISLAMIC_MONASTERY</Type>
@@ -895,7 +895,7 @@
 			<fInterfaceScale>0.56</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Islamic/islamic_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Islamic.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_HOLLOW_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ISLAMIC_SHRINE</Type>
@@ -905,7 +905,7 @@
 			<fInterfaceScale>0.67</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/Islamic_shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Islamic.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,14</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_HOLLOW_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HINDU_TEMPLE</Type>
@@ -915,7 +915,7 @@
 			<fInterfaceScale>0.52</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/hindu/hindu_temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Hindu.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_WHEEL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HINDU_CATHEDRAL</Type>
@@ -925,7 +925,7 @@
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/hindu_cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Hindu.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_WHEEL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HINDU_MONASTERY</Type>
@@ -935,7 +935,7 @@
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Hindu/Hindu_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Hindu.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_WHEEL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HINDU_SHRINE</Type>
@@ -945,7 +945,7 @@
 			<fInterfaceScale>0.56</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/hindu_shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Hindu.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_WHEEL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BUDDHIST_TEMPLE</Type>
@@ -955,7 +955,7 @@
 			<fInterfaceScale>0.44</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/buddhist/buddhist_temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Buddhist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_WELL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BUDDHIST_CATHEDRAL</Type>
@@ -965,7 +965,7 @@
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/buddhist_cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Buddhist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_WELL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BUDDHIST_MONASTERY</Type>
@@ -975,7 +975,7 @@
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Buddhist/Buddhist_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Buddhist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_WELL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BUDDHIST_SHRINE</Type>
@@ -985,7 +985,7 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/Buddhist_shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Buddhist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,13</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_WELL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CONFUCIAN_TEMPLE</Type>
@@ -995,7 +995,7 @@
 			<fInterfaceScale>0.92</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/confucian/confucian_temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Confuscianist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_SCROLL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CONFUCIAN_CATHEDRAL</Type>
@@ -1005,7 +1005,7 @@
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/confucian_cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Confuscianist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_SCROLL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CONFUCIAN_MONASTERY</Type>
@@ -1015,7 +1015,7 @@
 			<fInterfaceScale>0.56</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Confucian/confucian_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Confuscianist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_SCROLL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CONFUCIAN_SHRINE</Type>
@@ -1025,7 +1025,7 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/confuscian_shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Confuscianist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,12</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_SCROLL_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TAOIST_TEMPLE</Type>
@@ -1035,7 +1035,7 @@
 			<fInterfaceScale>0.76</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/taoist/taoist_temple.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Temple_Taoist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,15</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Temple_TIDE_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TAOIST_CATHEDRAL</Type>
@@ -1045,7 +1045,7 @@
 			<fInterfaceScale>0.53</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/taoist_cathedral.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Taoist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,15</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Cathedral_TIDE_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TAOIST_MONASTERY</Type>
@@ -1055,7 +1055,7 @@
 			<fInterfaceScale>0.48</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monastery/Taoist/Taoist_monastery.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Monastery_Taoist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,2,15</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Monastery_TIDE_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TAOIST_SHRINE</Type>
@@ -1065,7 +1065,7 @@
 			<fInterfaceScale>0.83</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/Taoist_shrine.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Shrine_Taoist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,3,15</Button>
+			<Button>Art/Interface/Buttons/Buildings/AoaFaith_Shrine_TIDE_1.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HEROIC_EPIC</Type>
