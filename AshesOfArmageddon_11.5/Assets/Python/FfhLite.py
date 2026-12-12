@@ -72,7 +72,7 @@ EVENT_EXPIRE       = 3     # turns after which an unanswered event window is for
 RAZE_PENALTY       = 5     # a razed city pushes the counter forward
 WHISPER_CHANCE     = 15    # percent per turn that Whispers at a Mana Source fires while an untriggered source type is yours
 EVENT_CHANCE       = 4     # percent per turn that an eligible one-time event fires
-EVENT_GAP          = 15    # turns between two one-time events for the same player
+EVENT_GAP          = 4     # 11.6: at most one event (Whispers included) every 4 turns for the same player
 ASH_BARGAIN_AGE    = 10    # turns Ashfall must sit unscrubbed before the Ash Bargain event
 STRONG_RATIO       = 1.3   # a Hellspawn force this many times a city's defense assaults it
 BAND_REACH         = 12    # how far from a warband a city counts as within reach
@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "11.5"
+MOD_VERSION        = "11.6"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -4954,6 +4954,153 @@ def eligBargain(st, iPlayer):
 	c = nearest[1]
 	return {'city': c.getID(), 'x': best[1], 'y': best[2]}
 
+
+# ---- 11.6: more one-time events
+FAITH_EV_MANA = 60
+FAITH_EV_CROWNS = 120
+VEIL_SEAL_MANA = 60
+VEIL_DRAW_MANA = 60
+VEIL_AT = 120            # The Veil Thins can only happen once the Armageddon counter reaches this
+TOMB_TURN = 20
+BEAST_TURN = 30
+BATTLE_TURNS = 5         # Echoes of the Old War: a battle in or next to your lands within this many turns
+EV_FAITHS = {"RELIGION_JUDAISM": ("FLAME", "JEWISH"), "RELIGION_CHRISTIANITY": ("DAWN", "CHRISTIAN"),
+             "RELIGION_ISLAM": ("HOLLOW", "ISLAMIC"), "RELIGION_HINDUISM": ("WHEEL", "HINDU"),
+             "RELIGION_BUDDHISM": ("WELL", "BUDDHIST"), "RELIGION_CONFUCIANISM": ("SCROLL", "CONFUCIAN"),
+             "RELIGION_TAOISM": ("TIDE", "TAOIST")}
+
+def ownsUnit(iPlayer, typeName):
+	t = iid(typeName)
+	if t == -1:
+		return False
+	(u, it) = gc.getPlayer(iPlayer).firstUnit(False)
+	while u:
+		if u.getUnitType() == t:
+			return True
+		(u, it) = gc.getPlayer(iPlayer).nextUnit(it, False)
+	return False
+
+def paladinMaxed(iPlayer, faithKey):
+	if not faithKey:
+		return True
+	t = iid("UNIT_AOA_PALADIN_" + faithKey)
+	if t == -1:
+		return True
+	try:
+		return gc.getPlayer(iPlayer).isUnitClassMaxedOut(gc.getUnitInfo(t).getUnitClassType(), 0)
+	except:
+		return False
+
+def eligFaith(rel):
+	"An event for one faith: it is your State religion and you have a city with its temple (its holy city if you own it)."
+	def f(st, iPlayer):
+		r = iid(rel)
+		if r == -1 or gc.getPlayer(iPlayer).getStateReligion() != r:
+			return None
+		(key, pre) = EV_FAITHS[rel]
+		b = iid("BUILDING_%s_TEMPLE" % pre)
+		homes = []
+		for c in cityList(iPlayer):
+			if b != -1 and c.getNumRealBuilding(b) > 0:
+				if isHolyCityOf(c, r):
+					return {'city': c.getID(), 'x': c.getX(), 'y': c.getY(), 'faith': key, 'pre': pre}
+				homes.append(c)
+		if not homes:
+			return None
+		c = pick(homes, "ffhl faith event city")
+		return {'city': c.getID(), 'x': c.getX(), 'y': c.getY(), 'faith': key, 'pre': pre}
+	return f
+
+def eligTomb(st, iPlayer):
+	if gc.getGame().getGameTurn() < TOMB_TURN:
+		return None
+	cities = cityList(iPlayer)
+	if not cities:
+		return None
+	c = pick(cities, "ffhl tomb city")
+	return {'city': c.getID(), 'x': c.getX(), 'y': c.getY()}
+
+def eligVeil(st, iPlayer):
+	if st['arm'] < VEIL_AT:
+		return None
+	cities = cityList(iPlayer)
+	if not cities:
+		return None
+	iFall = fallout()
+	best = None
+	if iFall != -1:
+		for c in cities:
+			for (dx, dy) in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1), (2, 0), (0, 2), (-2, 0), (0, -2)):
+				q = CyMap().plot(c.getX() + dx, c.getY() + dy)
+				if not q.isNone() and q.getFeatureType() == iFall:
+					best = c
+					break
+			if best is not None:
+				break
+	if best is None:
+		best = pick(cities, "ffhl veil city")
+	return {'city': best.getID(), 'x': best.getX(), 'y': best.getY()}
+
+def eligBeast(st, iPlayer):
+	if gc.getGame().getGameTurn() < BEAST_TURN:
+		return None
+	wild = [iid("FEATURE_FOREST"), iid("FEATURE_JUNGLE")]
+	homes = []
+	for c in cityList(iPlayer):
+		n = 0
+		for i in range(21):
+			q = c.getCityIndexPlot(i)
+			if q is not None and not q.isNone() and q.getFeatureType() in wild and q.getFeatureType() != -1:
+				n = n + 1
+		if n >= 3:
+			homes.append(c)
+	if not homes:
+		return None
+	c = pick(homes, "ffhl beast city")
+	return {'city': c.getID(), 'x': c.getX(), 'y': c.getY()}
+
+def eligEchoes(st, iPlayer):
+	b = st.setdefault('battle', {}).get(iPlayer)
+	if b is None or gc.getGame().getGameTurn() - b[0] > BATTLE_TURNS:
+		return None
+	nearest = None
+	for c in cityList(iPlayer):
+		d = dist(c.getX(), c.getY(), b[1], b[2])
+		if nearest is None or d < nearest[0]:
+			nearest = (d, c)
+	if nearest is None:
+		return None
+	c = nearest[1]
+	return {'city': c.getID(), 'x': c.getX(), 'y': c.getY()}
+
+def noteBattle(pLoser):
+	"A unit died in combat: remember it for every human player whose lands are on or next to that tile (Echoes of the Old War)."
+	try:
+		p = pLoser.plot()
+		owners = []
+		for dx in (-1, 0, 1):
+			for dy in (-1, 0, 1):
+				q = CyMap().plot(p.getX() + dx, p.getY() + dy)
+				if q.isNone():
+					continue
+				o = q.getOwner()
+				if o >= 0 and o not in owners and gc.getPlayer(o).isHuman():
+					owners.append(o)
+		if not owners:
+			return
+		st = getState()
+		bt = st.setdefault('battle', {})
+		for o in owners:
+			bt[o] = (gc.getGame().getGameTurn(), p.getX(), p.getY())
+		putState(st)
+	except:
+		logError("noteBattle")
+
+def faithChoices(key, free, mana, crowns):
+	return [("missionary", "%s (a free Missionary)" % free),
+	        ("cleric", "%s (-%d mana, a free Cleric)" % (mana, FAITH_EV_MANA)),
+	        ("paladin", "%s (-%d Crowns, a free Paladin)" % (crowns, FAITH_EV_CROWNS))]
+
 # key: (eligibility function, title, body text with [city], [(choice id, button text), ...])
 ONE_TIME_EVENTS = [
 	("schism", eligSchism, "A Schism",
@@ -4986,6 +5133,47 @@ ONE_TIME_EVENTS = [
 	 [("drive", "Drive the ash off (Armageddon counter +4)"),
 	  ("hold", "Hold the dark back (Armageddon counter -4, more Ashfall)"),
 	  ("nothing", "Do nothing (the city is unhappy for 5 turns)")]),
+	("faith_flame", eligFaith("RELIGION_JUDAISM"), "The Forge-Fire Falters",
+	 "The sacred flame in [city] has burned for a hundred years. Tonight it shrinks to a coal. The smiths swear someone fed it water. The priests swear the fire is hungry for something better than coal, and they are looking at the crowd.",
+	 faithChoices("FLAME", "Send a preacher to rekindle the faith elsewhere", "Pour mana into the coals", "Buy the finest ore in the realm")),
+	("faith_dawn", eligFaith("RELIGION_CHRISTIANITY"), "The Long Dawn",
+	 "For three days the sun has hung on the horizon over [city] and refused to rise. The faithful call it a blessing. The farmers call it a curse. A girl in the square says the light is waiting for someone to prove they deserve it.",
+	 faithChoices("DAWN", "Send pilgrims to spread the word", "Answer the light with your own", "Arm a champion to stand in it")),
+	("faith_hollow", eligFaith("RELIGION_ISLAM"), "The Black Noon",
+	 "At midday the sun over [city] goes black, and nobody screams. The sworn kneel in the streets with their eyes open, drinking in the dark. When the light returns, the shadows in the city no longer match the people who cast them.",
+	 faithChoices("HOLLOW", "Let the sworn walk among the other realms", "Drink what the darkness left behind", "Forge a blade in the shadow")),
+	("faith_wheel", eligFaith("RELIGION_HINDUISM"), "The Returning Soul",
+	 "A child in [city] names every soldier buried outside the walls, and how each one died. She remembers standing beside them at the end, in another life. She says she was sent back to finish the war they lost.",
+	 faithChoices("WHEEL", "Let her tell the story in foreign lands", "Wake the rest of her memory", "Give her old soul a new sword")),
+	("faith_well", eligFaith("RELIGION_BUDDHISM"), "The Spring Overflows",
+	 "The holy spring at [city] floods the temple floor, and the water glows. The Keepers say it has never done this. One of them drank from it and now speaks in two voices. The second voice is giving orders.",
+	 faithChoices("WELL", "Carry jars of it to other cities", "Let the second voice teach you", "Temper armor in the water")),
+	("faith_scroll", eligFaith("RELIGION_CONFUCIANISM"), "The Lost Codex",
+	 "Scribes in [city] find a book of law older than the realm. It names every crime, and every punishment, and the names of those who will commit them. Some of those names are written in your court.",
+	 faithChoices("SCROLL", "Send copies abroad", "Read the pages that were sealed", "Appoint someone to enforce it")),
+	("faith_tide", eligFaith("RELIGION_TAOISM"), "The Drowned Bell",
+	 "Fishermen off [city] hear a temple bell ringing beneath the waves. Every night it rings once more than the night before. The old priests say when it reaches a hundred, the sea will remember what it swallowed.",
+	 faithChoices("TIDE", "Let the fishermen spread the tale", "Pour your mana into the waves to echo the rings across the sea", "Send your most faithful champion to dive for it")),
+	("tomb", eligTomb, "The Elder's Tomb",
+	 "Diggers near [city] break into a sealed vault older than any kingdom. The walls are carved with the Elders' script, and the air inside is warm. At the far end, behind a door with no handle, something is breathing slowly in its sleep.",
+	 [("open", "Open the door (a free Elder Artifact in the nearest city that has none, 25% chance of a Hellspawn raid)"),
+	  ("reseal", "Reseal the tomb (+30 Legacy in the city)"),
+	  ("sell", "Sell the map to a collector (+60 Crowns)")]),
+	("veil", eligVeil, "The Veil Thins",
+	 "The sky over [city] has turned the color of a bruise. At night the stars are wrong, and people wake up speaking words they never learned. The Veil between the realms is wearing through, and something on the other side is pressing its face against it.",
+	 [("seal", "Seal the Veil with rites (-60 mana, Armageddon counter -20)"),
+	  ("draw", "Draw power through the tear (+60 mana, Armageddon counter +5)"),
+	  ("evacuate", "Evacuate the land (the city is unhappy for 5 turns)")]),
+	("beast", eligBeast, "A Beast of Legend",
+	 "Hunters near [city] come back pale and empty-handed. They found tracks as wide as a cart and trees stripped bare to twice a man's height. Whatever made them is still out there, and it has started circling the city at night.",
+	 [("hunt", "Hunt it down (units in the city get +4 experience, 20% chance one of them dies)"),
+	  ("tame", "Tame it (a free tamed Bear, needs a Beastmaster)"),
+	  ("driveoff", "Drive it off (nothing happens)")]),
+	("echoes", eligEchoes, "Echoes of the Old War",
+	 "The ground near [city] gives up its dead. Rain has washed away a hillside and uncovered a forgotten battlefield, the bones still in their ranks, rusted weapons still in their hands. At dusk, the soldiers of [city] swear they hear the old army marching.",
+	 [("bury", "Bury the fallen with honor (+30 Legacy in the city)"),
+	  ("loot", "Loot the field (+60 Crowns, the city is unhappy for 5 turns)"),
+	  ("raise", "Raise the fallen (a free Risen Soldier, Armageddon counter +2)")]),
 ]
 
 def eventDef(key):
@@ -5051,11 +5239,19 @@ def startOneTimeEvent(st, iPlayer, key, ctx):
 		labels.append(label)
 	# a choice you cannot pay for is not offered
 	gold = gc.getPlayer(iPlayer).getGold()
-	costs = {"crush": 75, "hire": 100, "drill": 40, "rest": 60, "join": 50}
+	costs = {"crush": 75, "hire": 100, "drill": 40, "rest": 60, "join": 50, "paladin": FAITH_EV_CROWNS}
+	manaCosts = {"cleric": FAITH_EV_MANA, "seal": VEIL_SEAL_MANA}
+	myMana = st['mana'].get(iPlayer, 0)
 	keepOpts = []
 	keepLabels = []
 	for i in range(len(opts)):
 		if opts[i] in costs and gold < costs[opts[i]]:
+			continue
+		if opts[i] in manaCosts and myMana < manaCosts[opts[i]]:
+			continue
+		if opts[i] == "paladin" and paladinMaxed(iPlayer, ctx.get('faith')):
+			continue
+		if opts[i] == "tame" and not ownsUnit(iPlayer, BEASTMASTER):
 			continue
 		keepOpts.append(opts[i])
 		keepLabels.append(labels[i])
@@ -5096,6 +5292,9 @@ def checkEvents(st, iPlayer):
 		del st['evctx'][iPlayer]
 		logNote("an unanswered event window was forgotten")
 	pMap = CyMap()
+	now = gc.getGame().getGameTurn()
+	if now - st['evlast'].get(iPlayer, -999) < EVENT_GAP:
+		return
 	# the key event: Whispers at a Mana Source (a kind counts as done once you have answered it)
 	done = st['whisper'].get(iPlayer, [])
 	for idx in range(len(st['nodes'])):
@@ -5106,12 +5305,10 @@ def checkEvents(st, iPlayer):
 		if pMap.plot(x, y).getOwner() != iPlayer:
 			continue
 		if gc.getGame().getSorenRandNum(100, "ffhl whispers") < WHISPER_CHANCE:
-			startWhispers(st, iPlayer, idx, t, x, y)
+			if startWhispers(st, iPlayer, idx, t, x, y):
+				st['evlast'][iPlayer] = now
 			return
 	# the one-time events
-	now = gc.getGame().getGameTurn()
-	if now - st['evlast'].get(iPlayer, -999) < EVENT_GAP:
-		return
 	finished = st['evdone'].get(iPlayer, [])
 	order = []
 	for e in ONE_TIME_EVENTS:
@@ -5347,6 +5544,126 @@ def resolveEvent(st, iPlayer, ctx, opt):
 		if c is not None:
 			addTimer(st, iPlayer, c.getID(), -1, 5)
 		return "You tell her the realm will manage. The people grumble as the grey drifts through their streets. (the city is unhappy for 5 turns)"
+
+	if key[:6] == "faith_":
+		return faithResolve(st, iPlayer, ctx, opt, c)
+
+	if key == "tomb":
+		if opt == "open":
+			text = tombOpen(st, iPlayer, c)
+			if game.getSorenRandNum(100, "ffhl tomb raid") < 25:
+				if spawnRift(st, iPlayer, x, y, raidSize(st['arm'])):
+					text = text + "\n\nThe thing behind the door was not asleep after all. Hellspawn raiders pour out of the tomb!"
+			return text
+		if opt == "reseal":
+			if c is not None:
+				c.changeCulture(iPlayer, 30, True)
+			return "You seal the door with lead and prayers and set a guard over it. Pilgrims come to stand outside and listen. (+30 Legacy in the city)"
+		pPlayer.changeGold(60)
+		return "A collector from a distant court pays well and asks no questions. You hope he never opens it. (+60 Crowns)"
+
+	if key == "veil":
+		if opt == "seal":
+			if st['mana'].get(iPlayer, 0) < VEIL_SEAL_MANA:
+				return "You do not have the mana for the rites."
+			st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) - VEIL_SEAL_MANA
+			st['arm'] = max(0, st['arm'] - 20)
+			return "Your mages pour their power into the sky until it bleeds back to blue. The thing on the other side withdraws. For now. (-60 mana, Armageddon counter -20)"
+		if opt == "draw":
+			st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) + VEIL_DRAW_MANA
+			st['arm'] = st['arm'] + 5
+			return "You put your hand to the tear and drink. Power floods in, and something on the other side smiles. (+60 mana, Armageddon counter +5)"
+		if c is not None:
+			addTimer(st, iPlayer, c.getID(), -1, 5)
+		return "You order the land emptied. The people go, but they do not go quietly. (the city is unhappy for 5 turns)"
+
+	if key == "beast":
+		if opt == "hunt":
+			lost = ""
+			if c is not None:
+				p = c.plot()
+				fighters = []
+				for i in range(p.getNumUnits()):
+					u = p.getUnit(i)
+					if u.getOwner() == iPlayer and u.baseCombatStr() > 0:
+						fighters.append(u)
+				for u in fighters:
+					u.changeExperience(4, -1, False, False, False)
+				if fighters and game.getSorenRandNum(100, "ffhl beast loss") < 20:
+					u = pick(fighters, "ffhl beast victim")
+					lost = "\n\nThe beast took one of the hunters with it. Your %s did not come back." % gc.getUnitInfo(u.getUnitType()).getDescription()
+					u.kill(False, -1)
+			return "Your hunters bring it down after three days in the forest, and they come back changed. (units in the city get +4 experience)" + lost
+		if opt == "tame":
+			if c is not None:
+				u = freeUnit(iPlayer, "UNIT_TAMED_BEAR", c.getX(), c.getY())
+				if u is not None:
+					givePromotion(u, SELF_SUFFICIENT)
+			return "Your Beastmaster walks into the forest alone and comes back with it on a rope of braided bark. (a free tamed Bear)"
+		return "Drums and torches drive it deep into the wild. The nights grow quiet again."
+
+	if key == "echoes":
+		if opt == "bury":
+			if c is not None:
+				c.changeCulture(iPlayer, 30, True)
+			return "Your priests give the old army the rites it never had. The marching stops. (+30 Legacy in the city)"
+		if opt == "loot":
+			pPlayer.changeGold(60)
+			if c is not None:
+				addTimer(st, iPlayer, c.getID(), -1, 5)
+			return "Your soldiers strip the field of everything that will sell. The city does not sleep well after. (+60 Crowns, the city is unhappy for 5 turns)"
+		if c is not None:
+			freeUnit(iPlayer, RISEN_SOLDIER, c.getX(), c.getY())
+		st['arm'] = st['arm'] + 2
+		return "One of the fallen climbs out of the mud, picks up its sword, and turns to face you, waiting for orders. (a free Risen Soldier, Armageddon counter +2)"
+	return ""
+
+RISEN_SOLDIER = "UNIT_AOA_RISEN_SOLDIER"
+
+def tombOpen(st, iPlayer, c):
+	"The Elder's Tomb: a free Elder Artifact in the nearest city without one, or just the Emberfall upgrade if every city has one."
+	b = iid("BUILDING_ELDER_ARTIFACT")
+	best = None
+	if c is not None and b != -1:
+		for cc in cityList(iPlayer):
+			if cc.getNumRealBuilding(b) > 0:
+				continue
+			d = dist(cc.getX(), cc.getY(), c.getX(), c.getY())
+			if best is None or d < best[0]:
+				best = (d, cc)
+	# emberGrant keeps its own copy of the saved state: save ours first, then take back the updated one
+	putState(st)
+	emberGrant(iPlayer, 'artifact', "The Elder's Tomb")
+	fresh = getState()
+	st.clear()
+	st.update(fresh)
+	if best is not None:
+		best[1].setNumRealBuilding(b, 1)
+		return "Behind the door you find no monster, only a relic of the Elders, humming in the dark. It is carried to %s. (a free Elder Artifact)" % best[1].getName()
+	return "Behind the door you find a relic of the Elders, but every city of yours already keeps one. Its secrets still teach you something. (an Emberfall card upgrade)"
+
+def faithResolve(st, iPlayer, ctx, opt, c):
+	"The faith events: a free Missionary, a Cleric for mana, or a Paladin for crowns."
+	faith = ctx.get('faith')
+	pre = ctx.get('pre')
+	if c is None or not faith:
+		return ""
+	if opt == "missionary":
+		u = freeUnit(iPlayer, "UNIT_%s_MISSIONARY" % pre, c.getX(), c.getY())
+		return "A preacher sets out from %s with the faith on his lips. (a free Missionary)" % c.getName()
+	if opt == "cleric":
+		if st['mana'].get(iPlayer, 0) < FAITH_EV_MANA:
+			return "You do not have the mana."
+		st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) - FAITH_EV_MANA
+		freeUnit(iPlayer, "UNIT_AOA_CLERIC_" + faith, c.getX(), c.getY())
+		return "The power you pour out does not go to waste. A Cleric rises from the crowd in %s to carry it. (-%d mana, a free Cleric)" % (c.getName(), FAITH_EV_MANA)
+	if opt == "paladin":
+		if paladinMaxed(iPlayer, faith):
+			return "Your order already has every Paladin it may keep."
+		if not spendGold(iPlayer, FAITH_EV_CROWNS):
+			return "You cannot afford it."
+		freeUnit(iPlayer, "UNIT_AOA_PALADIN_" + faith, c.getX(), c.getY())
+		return "A champion kneels in %s and rises a Paladin of the faith. (-%d Crowns, a free Paladin)" % (c.getName(), FAITH_EV_CROWNS)
 	return ""
 
 # ---------------------------------------------------------------- Twin Paths: buildings, heroes, wonders
@@ -8874,6 +9191,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			wheelReturn(argsList[1])
 		except:
 			logError("wheelReturn")
+		noteBattle(argsList[1])
 		try:
 			spells().combatWon(argsList[0])
 		except:

@@ -35,7 +35,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ANGKOR_WAT_AOA_HELP</Tag>
-		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]Your team's Missionaries, Clerics, and Paladins get one extra use of each limited faith action</English>
+		<English>[ICON_BULLET]+2 mana per turn[NEWLINE][ICON_BULLET]All religious units can use their faith actions a second time</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SHWEDAGON_PAYA_AOA_HELP</Tag>

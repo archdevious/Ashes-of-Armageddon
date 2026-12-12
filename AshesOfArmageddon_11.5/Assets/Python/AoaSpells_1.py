@@ -102,8 +102,11 @@ for _k in range(5):
 FAITHS = {'DAWN': ("CHRISTIAN", "RELIGION_CHRISTIANITY"), 'HOLLOW': ("ISLAMIC", "RELIGION_ISLAM"), 'WELL': ("BUDDHIST", "RELIGION_BUDDHISM"),
           'WHEEL': ("HINDU", "RELIGION_HINDUISM"), 'FLAME': ("JEWISH", "RELIGION_JUDAISM"), 'SCROLL': ("CONFUCIAN", "RELIGION_CONFUCIANISM"),
           'TIDE': ("TAOIST", "RELIGION_TAOISM")}
-# faith actions: 0 clear Ashfall, 1 spread Ashfall, 2 raise temple, 3 raise monastery
-ACT_NAMES = ("Cleanse Ashfall", "Spread Ashfall", "Raise Temple", "Raise Monastery")
+# faith actions: 0 clear Ashfall, 1 spread Ashfall, 2 raise temple, 3 raise monastery, 4 a hero's summon (11.6)
+ACT_NAMES = ("Cleanse Ashfall", "Spread Ashfall", "Raise Temple", "Raise Monastery", "Summon")
+RISEN = "UNIT_AOA_RISEN_SOLDIER"
+ANCESTOR_NAME = "UNIT_AOA_ANCESTOR_SPIRIT"
+HERO_SUMMON = {"UNIT_DREAD_MARSHAL": RISEN, "UNIT_EMBER_PRELATE": ANCESTOR_NAME}
 STAR_CHILD = "UNIT_AOA_STAR_CHILD"
 ANCESTOR = "UNIT_AOA_ANCESTOR_SPIRIT"
 SPIRIT_SHIFT = "PROMOTION_SPIRIT_SHIFT"
@@ -541,6 +544,12 @@ def dominateTargets(pUnit):
 def faithActions(pUnit):
 	"Faith actions this unit could use now: list of (action number, can use?, reason)."
 	name = typeName(pUnit)
+	if name in HERO_SUMMON:
+		d = udata(pUnit)
+		if summonsUsed(pUnit) < actLimit(pUnit.getOwner(), pUnit):
+			acted = actedThisTurn(pUnit, d) or not pUnit.canMove()
+			return [(4, why(acted, ""))]
+		return []
 	f = faithOf(name)
 	if f is None:
 		return []
@@ -788,6 +797,8 @@ def actionButton(a, pUnit):
 			return gc.getBuildInfo(iid("BUILD_SCRUB_ASHFALL")).getButton()
 		if a == 1:
 			return gc.getBuildInfo(iid("BUILD_SPREAD_ASHFALL")).getButton()
+		if a == 4:
+			return gc.getUnitInfo(iid(HERO_SUMMON[typeName(pUnit)])).getButton()
 		f = faithOf(typeName(pUnit))
 		kind = "TEMPLE"
 		if a == 3:
@@ -848,6 +859,10 @@ def widgetHelp(iData1, iData2):
 	return u""
 
 def actionHelp(a, pUnit):
+	if a == 4:
+		if typeName(pUnit) == "UNIT_DREAD_MARSHAL":
+			return "Summons a Risen Soldier on this tile (strength 7, -25% defense). Free. Uses this unit's turn. %s" % usesLeftText(pUnit)
+		return "Summons an Ancestor Spirit on this tile (strength 10). It fades after %d turns. Free. Uses this unit's turn. %s" % (ANCESTOR_TURNS, usesLeftText(pUnit))
 	pal = isPaladin(typeName(pUnit))
 	if a == 0:
 		if pal:
@@ -1528,12 +1543,54 @@ SPELL_DO = {"devotion": doDevotion, "shadow": doShadow, "mending": doMending, "h
             "ancestors": doAncestors, "earthshake": doEarthShake, "flameball": doFlameball, "worldbreaker": doWorldbreaker}
 
 # ---------------------------------------------------------------- faith actions
+def summonsUsed(pUnit):
+	"Kept per player and hero in the saved state, so a hero brought back to life does not get his summons again."
+	try:
+		st = F().peekState()
+		return st.get('herosum', {}).get("%d:%s" % (pUnit.getOwner(), typeName(pUnit)), 0)
+	except:
+		return 0
+
+def usesLeftText(pUnit):
+	n = actLimit(pUnit.getOwner(), pUnit) - summonsUsed(pUnit)
+	if n == 1:
+		return "1 use left."
+	return "%d uses left." % n
+
+def heroSummon(pUnit):
+	"11.6: the Dread Marshal raises a Risen Soldier, the Ember Prelate calls one Ancestor Spirit (strength 10, 5 turns)."
+	iPlayer = pUnit.getOwner()
+	d = udata(pUnit)
+	name = typeName(pUnit)
+	u = newUnit(iPlayer, HERO_SUMMON[name], pUnit.getX(), pUnit.getY())
+	if u is None or u.isNone():
+		return
+	u.finishMoves()
+	st = F().getState()
+	if name == "UNIT_EMBER_PRELATE":
+		u.setBaseCombatStr(ANCESTOR_BASE)
+		st.setdefault('anc', []).append((iPlayer, u.getID(), gc.getGame().getGameTurn() + ANCESTOR_TURNS))
+		text = "The Ember Prelate calls, and an Ancestor Spirit answers for %d turns." % ANCESTOR_TURNS
+	else:
+		text = "The Dread Marshal speaks a word over the ground, and a Risen Soldier claws its way out."
+	hs = st.setdefault('herosum', {})
+	k = "%d:%s" % (iPlayer, name)
+	hs[k] = hs.get(k, 0) + 1
+	F().putState(st)
+	d['t'] = gc.getGame().getGameTurn()
+	uput(pUnit, d)
+	pUnit.finishMoves()
+	note(iPlayer, text, pUnit.getX(), pUnit.getY())
+
 def faithAct(pUnit, a):
 	ok = False
 	for (aa, block) in faithActions(pUnit):
 		if aa == a and not block:
 			ok = True
 	if not ok:
+		return
+	if a == 4:
+		heroSummon(pUnit)
 		return
 	name = typeName(pUnit)
 	f = faithOf(name)

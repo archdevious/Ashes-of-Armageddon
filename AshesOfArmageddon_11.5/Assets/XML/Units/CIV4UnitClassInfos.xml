@@ -1293,6 +1293,15 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_AOA_ANCESTOR_SPIRIT</DefaultUnit>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_AOA_RISEN_SOLDIER</Type>
+			<Description>TXT_KEY_UNIT_AOA_RISEN_SOLDIER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_AOA_RISEN_SOLDIER</DefaultUnit>
+		</UnitClassInfo>
 
 
 

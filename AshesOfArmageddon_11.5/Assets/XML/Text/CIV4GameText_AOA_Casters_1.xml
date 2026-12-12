@@ -535,7 +535,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_PEDIA</Tag>
-		<English>Two Ancestor Spirits answer the Spirit spell Call the Ancestors and fade after 5 turns. They start at strength 10; each time the same caster calls them again they come 1 stronger, up to 30. The caster cannot call them again while any of its spirits remain.</English>
+		<English>Two Ancestor Spirits answer the Spirit spell Call the Ancestors and fade after 5 turns. The Ember Prelate can also call a single one, at strength 10. They start at strength 10; each time the same caster calls them again they come 1 stronger, up to 30. The caster cannot call them again while any of its spirits remain.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_STRATEGY</Tag>
@@ -543,7 +543,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AOA_ANCESTOR_SPIRIT_HELP</Tag>
-		<English>[ICON_BULLET]Summoned in pairs by Call the Ancestors; fades after 5 turns</English>
+		<English>[ICON_BULLET]Summoned in pairs by Call the Ancestors, or one at a time by the Ember Prelate; fades after 5 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SOURCE_CELESTIAL</Tag>
@@ -791,7 +791,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SECOND_CALLING_HELP</Tag>
-		<English>[ICON_BULLET]This unit can use each of its limited faith actions (such as spreading its faith) one more time. Adds to The Thousand Spires, so up to 3.[NEWLINE][ICON_BULLET]On the Ember Prelate or the Dread Marshal: the first time he falls, he rises again by himself in his wonder's city 3 turns later, without the Rekindling.</English>
+		<English>[ICON_BULLET]This unit can use each of its limited faith actions (such as spreading its faith) one more time. Adds to The Thousand Spires, so up to 3.[NEWLINE][ICON_BULLET]On the Ember Prelate or the Dread Marshal: one more summon, and the first time he falls, he rises again by himself in his wonder's city 3 turns later, without the Rekindling.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WARD_LINE</Tag>

@@ -379,7 +379,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DREAD_MARSHAL_HELP</Tag>
-		<English>[ICON_BULLET]+4 mana when he wins a fight[NEWLINE][ICON_BULLET]Can spread Ashfall on his tile (one turn), even outside your borders[NEWLINE][ICON_BULLET]When built: Armageddon counter +3[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
+		<English>[ICON_BULLET]+4 mana when he wins a fight[NEWLINE][ICON_BULLET]Can spread Ashfall on his tile (one turn), even outside your borders[NEWLINE][ICON_BULLET]Can summon a Risen Soldier once[NEWLINE][ICON_BULLET]When built: Armageddon counter +3[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
 		<French>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</French>
 		<German>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</German>
 		<Italian>Hero (one in the world). Built in the city with The Doomforge. +50% strength when defending on Ashfall and when attacking into Ashfall. Gains 4 mana when he wins a fight. Can spread Ashfall on his tile (one turn), even outside your borders. Building him raises the Armageddon counter by 3. The Rekindling revives him. Needs no strategic resource.</Italian>
@@ -411,7 +411,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EMBER_PRELATE_HELP</Tag>
-		<English>[ICON_BULLET]Each win lowers the Armageddon counter by 3[NEWLINE][ICON_BULLET]Cleans Ashfall from every tile he enters[NEWLINE][ICON_BULLET]When built: +20 mana[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
+		<English>[ICON_BULLET]Each win lowers the Armageddon counter by 3[NEWLINE][ICON_BULLET]Cleans Ashfall from every tile he enters[NEWLINE][ICON_BULLET]Can summon an Ancestor Spirit once (it fades after 5 turns)[NEWLINE][ICON_BULLET]When built: +20 mana[NEWLINE][ICON_BULLET]The Rekindling revives him</English>
 		<French>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</French>
 		<German>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</German>
 		<Italian>Hero (one in the world). Built in the city with The Hallowed Bastion. +20% strength against the Hellspawn raid units, Soulpikes, Soulmauls and the Dread Marshal. Each win lowers the Armageddon counter by 3. Cleans Ashfall from every tile he enters. Building him gives +20 mana. The Rekindling revives him. Needs no strategic resource.</Italian>
@@ -680,5 +680,21 @@
 		<German>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</German>
 		<Italian>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</Italian>
 		<Spanish>"A blade is made twice: once by the smith, and once by the oath. The second forging never cools."  - Smiths' Oath</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_RISEN_SOLDIER</Tag>
+		<English>Risen Soldier</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_RISEN_SOLDIER_PEDIA</Tag>
+		<English>The dead of the old wars do not always stay down. Raised from forgotten battlefields, a Risen Soldier strikes hard and feels nothing, but its rotted armor holds poorly when the blows come back. It cannot be trained: the Dread Marshal summons it, and Echoes of the Old War can raise one.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_RISEN_SOLDIER_STRATEGY</Tag>
+		<English>Attack with it; do not leave it to hold a line.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_RISEN_SOLDIER_HELP</Tag>
+		<English>[ICON_BULLET]Cannot be trained; summoned by the Dread Marshal or raised by an event</English>
 	</TEXT>
 </Civ4GameText>
