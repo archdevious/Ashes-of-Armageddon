@@ -65,4 +65,32 @@
 		<Tag>TXT_KEY_PROMOTION_WHEEL_MARK_HELP</Tag>
 		<English>[ICON_BULLET]Killed in battle, this unit returns once in the Hall of Heroes city, whole, with its experience and promotions (without this mark)</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_FLAME</Tag>
+		<English>A sacred fire is kindled, and the faithful gather at the forge to keep it burning.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_DAWN</Tag>
+		<English>Light breaks over the ash. The Dawnlight calls the faithful to stand against the dark.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_HOLLOW</Tag>
+		<English>The sun goes black and hungry, and its cult swears to feed the dark that is coming.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_WHEEL</Tag>
+		<English>All that dies returns. The Wheel turns, and its heroes walk again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_WELL</Tag>
+		<English>The Keepers find the hidden springs where mana wells up from the deep.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_SCROLL</Tag>
+		<English>Law is written and sealed. The Scroll brings order, learning, and balance.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AOA_FAITH_FOUNDED_TIDE</Tag>
+		<English>Beneath every calm sea a current runs, and its followers ride it to distant shores.</English>
+	</TEXT>
 </Civ4GameText>

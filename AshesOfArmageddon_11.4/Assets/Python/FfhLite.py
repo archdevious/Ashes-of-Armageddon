@@ -7922,18 +7922,24 @@ def selfSufficientSync(iPlayer):
 			_tamedTypes[iid(rec[1])] = 1
 		_tamedTypes[iid("UNIT_AOA_PALADIN_SCROLL")] = 1     # starts Self-Sufficient (catches ones from before 10.21)
 	n = 0
+	nOut = 0
 	(u, it) = pPlayer.firstUnit(False)
 	while u:
+		bFree = False
 		if u.isHasPromotion(pro):
-			n = n + 1
+			bFree = True
 		elif u.getUnitType() in _tamedTypes:
 			u.setHasPromotion(pro, True)      # beasts and Scroll Paladins from before 10.21
+			bFree = True
+		if bFree:
 			n = n + 1
+			if u.plot().getOwner() != iPlayer:
+				nOut = nOut + 1
 		(u, it) = pPlayer.nextUnit(it, False)
 	_selfSuff[iPlayer] = n
-	upkeepRefund(iPlayer, n + _legionFree.get(iPlayer, 0))
+	upkeepRefund(iPlayer, n + _legionFree.get(iPlayer, 0), nOut)
 
-def upkeepRefund(iPlayer, nFree):
+def upkeepRefund(iPlayer, nFree, nOut=0):
 	"""10.23: pay back the gold upkeep of nFree units (Self-Sufficient ones and Legion's), worked out the way
 	the game works out unit upkeep: the units past the free allowance cost the bill evenly, and these units
 	count as paid ones first. Never more than this turn's whole unit bill."""
@@ -7941,21 +7947,34 @@ def upkeepRefund(iPlayer, nFree):
 		return
 	pPlayer = gc.getPlayer(iPlayer)
 	cost = pPlayer.calculateUnitCost()
-	if cost <= 0:
-		return
-	units = pPlayer.getNumUnits()
-	paid = units
+	refund = 0
+	if cost > 0:
+		units = pPlayer.getNumUnits()
+		paid = units
+		try:
+			allow = gc.getHandicapInfo(pPlayer.getHandicapType()).getFreeUnits() + pPlayer.getBaseFreeUnits()
+			allow = allow + pPlayer.getTotalPopulation() * pPlayer.getFreeUnitsPopulationPercent() // 100
+			paid = units - allow
+		except:
+			pass
+		if paid > 0:
+			refund = cost * min(nFree, paid) // paid
+			if refund > cost:
+				refund = cost
+	# 11.5: also pay back their share of the supply cost for units outside your borders,
+	# and the inflation the game adds on top of both
+	if nOut > 0:
+		try:
+			supply = pPlayer.calculateUnitSupply()
+			outside = pPlayer.getNumOutsideUnits()
+			if supply > 0 and outside > 0:
+				refund = refund + supply * min(nOut, outside) // outside
+		except:
+			pass
 	try:
-		allow = gc.getHandicapInfo(pPlayer.getHandicapType()).getFreeUnits() + pPlayer.getBaseFreeUnits()
-		allow = allow + pPlayer.getTotalPopulation() * pPlayer.getFreeUnitsPopulationPercent() // 100
-		paid = units - allow
+		refund = refund * (100 + pPlayer.calculateInflationRate()) // 100
 	except:
 		pass
-	if paid <= 0:
-		return
-	refund = cost * min(nFree, paid) // paid
-	if refund > cost:
-		refund = cost
 	if refund > 0:
 		pPlayer.changeGold(refund)
 

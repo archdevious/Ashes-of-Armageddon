@@ -55,7 +55,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SELF_SUFFICIENT_HELP</Tag>
-		<English>[ICON_BULLET]Its crown upkeep is paid back at the start of each turn[NEWLINE][ICON_BULLET]Religious (Support) can learn it after Second Calling</English>
+		<English>[ICON_BULLET]Its crown upkeep, including supply outside your borders, is paid back at the start of each turn[NEWLINE][ICON_BULLET]Religious (Support) can learn it after Second Calling</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ARTEMIS_AOA_HELP</Tag>
