@@ -6686,11 +6686,11 @@
 	<TEXT>
 		<Tag>TXT_KEY_VICTORY_SCREEN_BUILDING</Tag>
 		<!-- %s1 = TXT_KEY_BUILDING_   -->
-		<English>Build %d1 %s2</English>
-		<French>Construire : %d1 %s2</French>
-		<German>%d1 x %s2 errichten</German>
-		<Italian>Costruire %d1 %s2:2</Italian>
-		<Spanish>Construir %d1 %s2:2</Spanish>
+		<English>Build %s1 %s2</English>
+		<French>Construire : %s1 %s2</French>
+		<German>%s1 x %s2 errichten</German>
+		<Italian>Costruire %s1 %s2:2</Italian>
+		<Spanish>Construir %s1 %s2:2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VICTORY_SCREEN_ELECTION</Tag>
