@@ -4,14 +4,19 @@ BeginGame
 	Speed=GAMESPEED_NORMAL
 	Calendar=CALENDAR_DEFAULT
 	Option=GAMEOPTION_NEW_RANDOM_SEED
+	Option=GAMEOPTION_PERMANENT_ALLIANCES
+	ForceControl=FORCECONTROL_SPEED
+	ForceControl=FORCECONTROL_OPTIONS
+	ForceControl=FORCECONTROL_VICTORIES
 	Victory=VICTORY_CONQUEST
+	Victory=VICTORY_DOMINATION
 	GameTurn=0
 	MaxTurns=0
 	MaxCityElimination=0
 	NumAdvancedStartPoints=0
 	TargetScore=0
 	StartYear=-1000
-	Description=Ashen Crossing (2 vs 2): a mountain wall splits Korthmar, and the Ashen Hold guards its only open pass. Players 1 and 2 are one team, 3 and 4 the other. Take the Hold and keep it for 100 turns.
+	Description=A mountain wall splits Korthmar, two allied realms on each side. In the widest ash-choked pass, the cultists of the Ashen Hold guard lost Elder lore. Whoever holds the Hold when the century turns rules both sides of the wall.
 	ModPath=
 EndGame
 BeginTeam
@@ -34,7 +39,6 @@ BeginTeam
 	Tech=TECH_ANIMAL_HUSBANDRY
 	Tech=TECH_BRONZE_WORKING
 	Tech=TECH_TWIN_PATHS
-	ContactWithTeam=1
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -57,15 +61,50 @@ BeginTeam
 	Tech=TECH_ANIMAL_HUSBANDRY
 	Tech=TECH_BRONZE_WORKING
 	Tech=TECH_TWIN_PATHS
-	ContactWithTeam=0
 	RevealMap=0
 EndTeam
 BeginTeam
 	TeamID=2
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_TWIN_PATHS
 	RevealMap=0
 EndTeam
 BeginTeam
 	TeamID=3
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_TWIN_PATHS
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -504,12 +543,14 @@ BeginMap
 EndMap
 BeginPlot
 	x=0,y=0
+	ScriptData=AOA_CROSSING
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
 	x=1,y=0
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_COPPER
+	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -519,6 +560,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=0
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -570,7 +612,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=0
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
@@ -646,6 +688,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=0
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -656,7 +699,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=30,y=0
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_COPPER
+	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -735,18 +779,19 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=1
-	TerrainType=TERRAIN_OCEAN
-	PlotType=3
-EndPlot
-BeginPlot
-	x=14,y=1
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
-	x=15,y=1
-	TerrainType=TERRAIN_PLAINS
+	x=14,y=1
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
+EndPlot
+BeginPlot
+	x=15,y=1
+	BonusType=BONUS_STONE
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=16,y=1
@@ -762,7 +807,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=1
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
@@ -913,6 +958,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=2
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -923,8 +969,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=17,y=2
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
 EndPlot
 BeginPlot
 	x=18,y=2
@@ -1025,8 +1071,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=3
-	TerrainType=TERRAIN_DESERT
-	PlotType=2
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=6,y=3
@@ -1060,8 +1106,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=3
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	BonusType=BONUS_SHEEP
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=12,y=3
@@ -1080,13 +1127,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=3
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
 EndPlot
 BeginPlot
 	x=16,y=3
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
 EndPlot
 BeginPlot
 	x=17,y=3
@@ -1105,8 +1152,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=3
-	TerrainType=TERRAIN_COAST
-	PlotType=3
+	BonusType=BONUS_SHEEP
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=21,y=3
@@ -1140,8 +1188,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=26,y=3
-	TerrainType=TERRAIN_DESERT
-	PlotType=2
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=27,y=3
@@ -1196,15 +1244,14 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=4
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=4
 	isWOfRiver
 	RiverNSDirection=2
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1233,19 +1280,20 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=4
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=12,y=4
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
 BeginPlot
 	x=13,y=4
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
-	PlotType=2
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=14,y=4
@@ -1254,13 +1302,15 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=4
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=0
+	PlotType=1
 EndPlot
 BeginPlot
 	x=16,y=4
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=0
+	PlotType=2
 EndPlot
 BeginPlot
 	x=17,y=4
@@ -1270,17 +1320,18 @@ EndPlot
 BeginPlot
 	x=18,y=4
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
-	PlotType=2
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=19,y=4
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
 BeginPlot
 	x=20,y=4
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1311,13 +1362,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=4
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=26,y=4
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1368,23 +1418,21 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=4,y=5
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=5,y=5
 	isWOfRiver
 	RiverNSDirection=2
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=6,y=5
 	isNOfRiver
 	RiverWEDirection=1
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1405,7 +1453,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=10,y=5
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_WHEAT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1466,7 +1515,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=21,y=5
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_WHEAT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1491,19 +1541,17 @@ BeginPlot
 	RiverWEDirection=3
 	isWOfRiver
 	RiverNSDirection=2
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=26,y=5
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=27,y=5
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1549,7 +1597,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=4,y=6
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1573,11 +1621,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=6
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=9,y=6
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
@@ -1648,12 +1697,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=6
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
 BeginPlot
 	x=23,y=6
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1677,7 +1727,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=27,y=6
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1703,7 +1753,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=7
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1752,13 +1802,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=7
-	BonusType=BONUS_CORN
-	TerrainType=TERRAIN_GRASS
+	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
 BeginPlot
 	x=9,y=7
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1782,7 +1831,7 @@ BeginPlot
 	x=13,y=7
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=14,y=7
@@ -1828,13 +1877,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=7
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=23,y=7
-	BonusType=BONUS_CORN
-	TerrainType=TERRAIN_GRASS
+	TerrainType=TERRAIN_DESERT
 	PlotType=2
 EndPlot
 BeginPlot
@@ -1883,22 +1931,23 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=31,y=7
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=0,y=8
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=1,y=8
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_PIG
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=2,y=8
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_DESERT
 	PlotType=1
 EndPlot
 BeginPlot
@@ -1918,7 +1967,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=6,y=8
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_CORN
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2040,7 +2090,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=8
-	TerrainType=TERRAIN_DESERT
+	BonusType=BONUS_CORN
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2060,17 +2111,18 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=8
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_DESERT
 	PlotType=1
 EndPlot
 BeginPlot
 	x=30,y=8
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_PIG
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=31,y=8
-	TerrainType=TERRAIN_DESERT
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2458,8 +2510,7 @@ BeginPlot
 	x=4,y=11
 	isWOfRiver
 	RiverNSDirection=2
-	BonusType=BONUS_PIG
-	TerrainType=TERRAIN_GRASS
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2586,8 +2637,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=27,y=11
-	BonusType=BONUS_PIG
-	TerrainType=TERRAIN_GRASS
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2622,7 +2672,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=12
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -2662,8 +2712,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=12
+	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=9,y=12
@@ -2717,7 +2768,7 @@ BeginPlot
 	x=18,y=12
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=19,y=12
@@ -2743,8 +2794,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=23,y=12
+	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=24,y=12
@@ -2783,7 +2835,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=30,y=12
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -2794,12 +2846,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=13
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=1,y=13
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -2811,30 +2863,30 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=3,y=13
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 EndPlot
 BeginPlot
 	x=4,y=13
 	isWOfRiver
 	RiverNSDirection=2
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=5,y=13
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=6,y=13
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_PIG
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=7,y=13
-	BonusType=BONUS_COAL
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -2871,7 +2923,7 @@ EndPlot
 BeginPlot
 	x=14,y=13
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=0
+	PlotType=1
 EndPlot
 BeginPlot
 	x=15,y=13
@@ -2886,7 +2938,7 @@ EndPlot
 BeginPlot
 	x=17,y=13
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=0
+	PlotType=1
 EndPlot
 BeginPlot
 	x=18,y=13
@@ -2921,30 +2973,30 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=24,y=13
-	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 EndPlot
 BeginPlot
 	x=25,y=13
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_PIG
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=26,y=13
 	isWOfRiver
 	RiverNSDirection=2
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=27,y=13
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=28,y=13
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -2956,12 +3008,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=30,y=13
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=31,y=13
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2977,7 +3029,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=14
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -2989,7 +3041,7 @@ BeginPlot
 	x=4,y=14
 	isWOfRiver
 	RiverNSDirection=2
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3014,7 +3066,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=9,y=14
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_COW
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3032,13 +3085,13 @@ BeginPlot
 	x=12,y=14
 	BonusType=BONUS_ALUMINUM
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=13,y=14
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=0
 EndPlot
 BeginPlot
 	x=14,y=14
@@ -3070,7 +3123,7 @@ BeginPlot
 	x=19,y=14
 	BonusType=BONUS_ALUMINUM
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3086,7 +3139,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=14
-	TerrainType=TERRAIN_PLAINS
+	BonusType=BONUS_COW
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3113,7 +3167,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=27,y=14
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3123,7 +3177,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=14
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3144,18 +3198,19 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=1,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=2,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=3,y=15
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	BonusType=BONUS_IRON
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=4,y=15
@@ -3167,7 +3222,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=5,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3179,8 +3234,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=15
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	BonusType=BONUS_COPPER
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=8,y=15
@@ -3201,7 +3257,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3211,7 +3267,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=13,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3240,7 +3296,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3251,7 +3307,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3273,8 +3329,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=24,y=15
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	BonusType=BONUS_COPPER
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=25,y=15
@@ -3287,7 +3344,7 @@ BeginPlot
 	x=26,y=15
 	isWOfRiver
 	RiverNSDirection=2
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3298,17 +3355,18 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=15
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	BonusType=BONUS_IRON
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
 EndPlot
 BeginPlot
 	x=29,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=30,y=15
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3330,38 +3388,37 @@ EndPlot
 BeginPlot
 	x=2,y=16
 	ScriptData=AOA_SOURCE:0
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=3,y=16
-	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=1
+	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=5,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=6,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=7,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=8,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3383,12 +3440,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=12,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=13,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3417,12 +3474,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=19,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3444,39 +3501,38 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=23,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=24,y=16
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=25,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=26,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=27,y=16
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=28,y=16
-	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=1
+	PlotType=2
 EndPlot
 BeginPlot
 	x=29,y=16
 	ScriptData=AOA_SOURCE:0
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3492,7 +3548,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3503,7 +3559,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3535,13 +3591,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=8,y=17
-	BonusType=BONUS_COPPER
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
 EndPlot
 BeginPlot
 	x=9,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3551,7 +3606,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3563,7 +3618,7 @@ EndPlot
 BeginPlot
 	x=13,y=17
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=0
 EndPlot
 BeginPlot
 	x=14,y=17
@@ -3599,7 +3654,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3609,14 +3664,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
 BeginPlot
 	x=23,y=17
-	BonusType=BONUS_COPPER
-	TerrainType=TERRAIN_TUNDRA
-	PlotType=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
 EndPlot
 BeginPlot
 	x=24,y=17
@@ -3647,7 +3701,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=29,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3658,7 +3712,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=31,y=17
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
@@ -3673,23 +3727,23 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=2,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=3,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=4,y=18
 	BonusType=BONUS_SILVER
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=5,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3699,17 +3753,17 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=8,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=9,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3719,7 +3773,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3730,7 +3784,7 @@ EndPlot
 BeginPlot
 	x=13,y=18
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=0
 EndPlot
 BeginPlot
 	x=14,y=18
@@ -3755,7 +3809,7 @@ EndPlot
 BeginPlot
 	x=18,y=18
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=0
 EndPlot
 BeginPlot
 	x=19,y=18
@@ -3764,7 +3818,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3774,17 +3828,17 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=23,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=24,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3794,23 +3848,23 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=26,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=27,y=18
 	BonusType=BONUS_SILVER
-	TerrainType=TERRAIN_TUNDRA
+	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=28,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
 	x=29,y=18
-	TerrainType=TERRAIN_SNOW
+	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 EndPlot
 BeginPlot
@@ -3825,12 +3879,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=19
-	ScriptData=AOA_CROSSING
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
 BeginPlot
 	x=1,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
@@ -3856,6 +3910,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=6,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
@@ -3881,6 +3936,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=11,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
@@ -3926,6 +3982,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
@@ -3951,6 +4008,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=25,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot
@@ -3976,6 +4034,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=30,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 EndPlot

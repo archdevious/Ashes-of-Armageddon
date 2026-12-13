@@ -31,8 +31,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_FLAME_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_FLAME_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_FLAME_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_FLAME_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_FLAME_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Judaism/Jud_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_JEWISH_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_JEWISH</Sound>
@@ -62,8 +62,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_DAWN_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_DAWN_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_DAWN_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_DAWN_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_DAWN_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Christianity/Chr_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_CHRISTIAN_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_CHRISTIAN</Sound>
@@ -93,8 +93,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_HOLLOW_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_HOLLOW_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_HOLLOW_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_HOLLOW_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_HOLLOW_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Islam/Isl_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_ISLAMIC_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_ISLAMIC</Sound>
@@ -124,8 +124,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_WHEEL_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_WHEEL_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_WHEEL_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_WHEEL_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_WHEEL_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Hinduism/Hin_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_HINDU_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_HINDU</Sound>
@@ -155,8 +155,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_WELL_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_WELL_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_WELL_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_WELL_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_WELL_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Buddhism/Bud_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_BUDDHIST_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_BUDDHIST</Sound>
@@ -186,8 +186,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_SCROLL_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_SCROLL_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_SCROLL_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_SCROLL_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_SCROLL_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Confucianism/Con_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_CONFUCIAN_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_CONFUCIAN</Sound>
@@ -217,8 +217,8 @@
 				<iStateReligionCommerce>1</iStateReligionCommerce>
 			</StateReligionCommerces>
 			<Button>Art/Interface/Buttons/Religions/AoaFaith_TIDE_1.dds</Button>
-			<TechButton>Art/Interface/Buttons/Religions/AoaFaith_TIDE_1.dds</TechButton>
-			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaith_TIDE_1.dds</GenericTechButton>
+			<TechButton>Art/Interface/Buttons/Religions/AoaFaithTech_TIDE_1.dds</TechButton>
+			<GenericTechButton>Art/Interface/Buttons/Religions/AoaFaithTech_TIDE_1.dds</GenericTechButton>
 			<MovieFile>Art/Movies/Religion/Taoism/Tao_Found.nif</MovieFile>
 			<MovieSound>AS2D_BUILD_TAOIST_MOVIE</MovieSound>
 			<Sound>AS2D_BUILD_TAOIST</Sound>

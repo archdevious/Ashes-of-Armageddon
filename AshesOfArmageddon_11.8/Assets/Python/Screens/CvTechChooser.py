@@ -60,7 +60,7 @@ TECH_CATEGORY = {
 	"TECH_CALENDAR": "Prestige",
 	"TECH_CHEMISTRY": "Magic",
 	"TECH_CIVIL_SERVICE": "Prestige",
-	"TECH_CODE_OF_LAWS": "Prestige",
+	"TECH_CODE_OF_LAWS": "Religious",
 	"TECH_COMBUSTION": "Economy",
 	"TECH_COMPASS": "Economy",
 	"TECH_COMPOSITES": "Arms",
@@ -85,7 +85,7 @@ TECH_CATEGORY = {
 	"TECH_FLIGHT": "Arms",
 	"TECH_FUSION": "Magic",
 	"TECH_FUTURE_TECH": "Magic",
-	"TECH_GENETICS": "Religious",
+	"TECH_GENETICS": "Magic",
 	"TECH_GUILDS": "Economy",
 	"TECH_GUNPOWDER": "Arms",
 	"TECH_HORSEBACK_RIDING": "Arms",
@@ -120,7 +120,7 @@ TECH_CATEGORY = {
 	"TECH_PERPETUAL_INDUSTRY": "Magic",
 	"TECH_PERPETUAL_LEGION": "Arms",
 	"TECH_PERPETUAL_VITALITY": "Religious",
-	"TECH_PHILOSOPHY": "Magic",
+	"TECH_PHILOSOPHY": "Religious",
 	"TECH_PHYSICS": "Magic",
 	"TECH_PLASTICS": "Economy",
 	"TECH_POLYTHEISM": "Religious",
@@ -146,9 +146,9 @@ TECH_CATEGORY = {
 	"TECH_THEOLOGY": "Religious",
 	"TECH_THE_WHEEL": "Economy",
 	"TECH_TWIN_PATHS": "Religious",
-	"TECH_UTOPIA": "Religious",
+	"TECH_UTOPIA": "Prestige",
 	"TECH_WELLBINDING": "Magic",
-	"TECH_WRITING": "Prestige",
+	"TECH_WRITING": "Magic",
 }
 AOA_CAT_ART = "Art/Interface/Buttons/TechTree/Category/"
 # 11.5: the tech screen fills the whole game window; each category has its own two rows (grid rows 4i+1 and
@@ -158,7 +158,7 @@ AOA_TOP = 64             # top of the tree area
 AOA_BAND_H = 4 * BOX_INCREMENT_Y_SPACING * PIXEL_INCREMENT      # 168: two rows of techs
 AOA_BAND_Y0 = 5 - 8      # first band starts a little above its first tech
 AOA_PAD = 10
-AOA_CAT_KEY = (("Magic", "Magic & Science"), ("Religious", "Religious"), ("Prestige", "Prestige"), ("Economy", "Economy"), ("Arms", "Strength of Arms"))
+AOA_CAT_KEY = (("Magic", "Arcana"), ("Religious", "Faith"), ("Prestige", "Prestige"), ("Economy", "Industry"), ("Arms", "Warcraft"))
 
 def aoaGone(iTech):
 	"11.2: the Ancient Codex / Lost Knowledge only exists on the Sundered Realm; elsewhere it is left off the screen."
@@ -955,6 +955,8 @@ class CvTechChooser:
 					# j is the pre-req, i is the tech...
 					xDiff = gc.getTechInfo(i).getGridX() - gc.getTechInfo(eTech).getGridX()
 					yDiff = gc.getTechInfo(i).getGridY() - gc.getTechInfo(eTech).getGridY()
+					if xDiff <= 0:
+						continue      # 11.8: an "either/or" prerequisite placed later in the tree gets no line drawn backwards
 
 					if (yDiff == 0):
 						screen.addDDSGFCAt( self.getNextWidgetName(), "TechList", ARROW_X, iX + self.getXStart(), iY + self.getYStart(3), self.getWidth(xDiff), 8, WidgetTypes.WIDGET_GENERAL, -1, -1, False )

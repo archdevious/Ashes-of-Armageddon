@@ -27,7 +27,7 @@ NORTH = (0, 2)                          # the northern players (west, east)
 SOUTH = (1, 3)                          # the southern players
 PASSES = ((14, 15, 17, 16), (14, 5, 17, 6))    # north pass, south pass: x0, y0, x1, y1 (all Ashfall)
 PASS_SIDES = ((12, 13), (18, 19))       # the columns just outside the wall: west side, east side
-SERPENTS = ((5, 0), (26, 0), (16, 0))
+SERPENTS = ((5, 0), (26, 0), (12, 0))
 TURTLES = ((10, 2), (21, 2))
 YEARS = 80                              # the calendar starts this many years later (the Classical age)
 START_ARM = 20
@@ -149,6 +149,9 @@ def gameStart():
 	F().putState(st)
 	game = gc.getGame()
 	pMap = CyMap()
+	# 0. the two alliances: players 1 and 2 share a team, 3 and 4 the other (the scenario file asks for this,
+	#    but the game's setup screens can hand every player a team of its own)
+	allianceTeams()
 	# 1. every civ founds its capital on its starting spot (the southern capitals need to exist for their holy cities)
 	caps = {}
 	for i in range(4):
@@ -241,6 +244,25 @@ def gameStart():
 	for (x, y) in TURTLES:
 		give(pBarb.getID(), iid("UNIT_WILD_TURTLE"), x, y, 1, UnitAITypes.UNITAI_ANIMAL)
 	F().aoaLog("crossing: set up, %d capitals" % len(caps))
+
+def allianceTeams():
+	for (a, b) in ((0, 1), (2, 3)):
+		pa = gc.getPlayer(a)
+		pb = gc.getPlayer(b)
+		if not pa.isAlive() or not pb.isAlive() or pa.getTeam() == pb.getTeam():
+			continue
+		try:
+			gc.getTeam(pa.getTeam()).addTeam(pb.getTeam())
+		except:
+			F().logError("crossing teams")
+	# the alliances start at peace with each other and know each other
+	try:
+		t0 = gc.getPlayer(0).getTeam()
+		t1 = gc.getPlayer(2).getTeam()
+		if t0 != t1:
+			gc.getTeam(t0).meet(t1, False)
+	except:
+		F().logError("crossing meet")
 
 def makeHoly(eRel, c):
 	if eRel == -1 or c is None:

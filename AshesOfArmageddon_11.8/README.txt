@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 11.7  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.8  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.7". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.7"
+Folder name: "AshesOfArmageddon_11.8". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.8"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.8
+- Tech tree rebuilt: every tech sits in the first column where it can be researched (an either/or requirement counts by its earliest option), moved a column later only when it costs far more than the rest of its column. The tree is 19 columns instead of 23; prerequisites and costs are unchanged. Lines are no longer drawn backwards from an either/or prerequisite placed later in the tree.
+- Tech categories renamed: Arcana, Faith, Prestige, Industry, Warcraft. All seven faith-founding techs are in the Faith rows (Lawbinding and Sage Wisdom moved there); Calligraphy and Bloodweaving moved to Arcana, Common Hearth to Prestige.
+- Techs that found a faith show a square faith icon again instead of a round one.
+- Ashen Crossing fixes: the scenario now starts properly (opening, capitals, holy cities, the Ashen Hold, sea beasts, timer, raids); players 1 and 2 and players 3 and 4 are joined as teams; every player gets the starting techs; Conquest and Domination victories, Permanent Alliances, and Normal speed are locked in (difficulty can still be chosen).
+- Ashen Crossing map: better capital sites (4 resources in the north, 3 in the south, 3 tundra or 3 desert around each), a milder north with a few glaciers, less desert, more oases, food and production for every city site, mostly plains hills in the south and grassland hills in the north, stronger corner islands, the middle island grown into a peninsula off the south pass with open sea below it, a ragged mountain wall, and a new description.
 
 NEW IN 11.7
 - Arcane Ballista (Scholar Halls, 130 production): +1 mana. Open the city and press Fire: the strongest enemy unit on a tile up to 4 away loses 50% of its health (Gunpowder units 62%) and can die. Once per turn, 100 mana a shot. With Beam Magic the range is 8, and shots beyond 4 tiles cost 150 mana. Computer civs build at most one and fire on their own turn.
@@ -13,12 +20,12 @@ NEW IN 11.7
 - New scenario, Ashen Crossing (2 vs 2; players 1 and 2 against 3 and 4): a mountain wall splits Korthmar into a cold, iron-rich north and a desert south with rich rivers and luxuries. Classical start, two settlers each. The southern capitals hold the Eternal Wheel and Keepers of the Wellspring (a temple, Missionary, and Cleric each); the northern capitals get a Warhall and a small army. The barbarian Ashen Hold guards the center pass with walls, an Arcane Ballista (a free shot every 3 turns), and the Flamebound Covenant's holy city. The first team to take it gains Lost Knowledge (+25% mana), the counter rises by 10, the other team declares war and gains 2 Ashsworn per capital, and a 100-turn timer starts: whoever holds the Hold when it ends wins (a Domination victory). Every 10 turns, the team without the Hold gains 1 Ashsworn per capital. The Hold cannot be razed. Hellspawn raid through a side pass each time the counter reaches 40, 80, 120, and so on, striking both sides of the wall. Sea serpents and giant turtles roam the southern sea.
 
 NEW IN 11.4
-- Tech tree reorganized: each category has its own two rows, top to bottom: Magic & Science, Religious, Prestige, Economy, Strength of Arms. Prerequisites and costs are unchanged.
-- All the Perpetual techs sit together in the last column, one row per category (Perpetual Industry in Magic & Science, Perpetual Vitality and Perpetual Harmony in Religious, Ley Legacy in Prestige, Perpetual Commerce in Economy, Perpetual Legion in Strength of Arms).
+- Tech tree reorganized: each category has its own two rows, top to bottom: Magic & Science, Religious, Prestige, Economy, Warcraft. Prerequisites and costs are unchanged.
+- All the Perpetual techs sit together in the last column, one row per category (Perpetual Industry in Magic & Science, Perpetual Vitality and Perpetual Harmony in Religious, Ley Legacy in Prestige, Perpetual Commerce in Economy, Perpetual Legion in Warcraft).
 - The category stripe on each tech is drawn inside the box (in 11.3 it did not show).
 
 NEW IN 11.3
-- Tech screen: each tech has a colored stripe showing its category (Magic & Science, Religious, Prestige, Economy, Strength of Arms), with a key on the bottom bar. The tree itself is unchanged.
+- Tech screen: each tech has a colored stripe showing its category (Magic & Science, Religious, Prestige, Economy, Warcraft), with a key on the bottom bar. The tree itself is unchanged.
 - Lost Knowledge only appears on the Sundered Realm; on other maps it is left off the tech screen and the Civilopedia.
 - Self-Sufficient now requires Second Calling.
 
