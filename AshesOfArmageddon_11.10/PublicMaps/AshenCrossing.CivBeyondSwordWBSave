@@ -1484,13 +1484,12 @@ BeginPlot
 	x=15,y=5
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=16,y=5
-	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=0
 EndPlot
 BeginPlot
 	x=17,y=5
@@ -1654,7 +1653,7 @@ BeginPlot
 	x=14,y=6
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=15,y=6
@@ -1672,7 +1671,7 @@ BeginPlot
 	x=17,y=6
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=18,y=6
@@ -3274,7 +3273,7 @@ BeginPlot
 	x=14,y=15
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=15,y=15
@@ -3464,7 +3463,7 @@ BeginPlot
 	x=16,y=16
 	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
 	TerrainType=TERRAIN_TUNDRA
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=17,y=16

@@ -152,6 +152,8 @@ def gameStart():
 	pMap = CyMap()
 	# 0. 11.9: Play a Scenario can leave slots empty; an empty slot gets an AI civ so both alliances are there
 	fillSlots()
+	# 11.10: the map size can bring a fifth civ into Play a Scenario; the Crossing is for four, so any extra civ is removed
+	removeExtras()
 	# the two alliances: players 1 and 2 share a team, 3 and 4 the other (the scenario file asks for this,
 	#    but the game's setup screens can hand every player a team of its own)
 	allianceTeams()
@@ -179,6 +181,10 @@ def gameStart():
 			F().aoaLog("crossing: player %d could not found a capital" % i)
 			continue
 		caps[i] = c
+		try:
+			c.setPopulation(2)      # 11.10: every capital starts at size 2
+		except:
+			F().logError("crossing capital size")
 		if settlers:
 			settlers[0].kill(False, -1)
 			settlers = settlers[1:]
@@ -202,10 +208,6 @@ def gameStart():
 	order = [0, 1]
 	if game.getSorenRandNum(2, "AoA crossing faiths") == 1:
 		order = [1, 0]
-	# 11.9: the three ancient faiths are taken from the start, so the game never hands them out
-	for (rel, temple, missionary, cleric) in FAITHS:
-		makeHoly(iid(rel), None)
-	makeHoly(iid(HOLD_FAITH), None)
 	south = []
 	for i in SOUTH:
 		if caps.get(i) is not None:
@@ -317,6 +319,31 @@ def fillSlots():
 			break
 		give(i, civUnit(i, "UNITCLASS_SETTLER"), x, y, 1, UnitAITypes.UNITAI_SETTLE)
 
+def removeExtras():
+	"Removes every civ beyond the four (its units and any city) before the game begins."
+	for i in range(4, gc.getMAX_CIV_PLAYERS()):
+		p = gc.getPlayer(i)
+		if not p.isAlive():
+			continue
+		try:
+			units = []
+			(u, it) = p.firstUnit(False)
+			while u:
+				units.append(u)
+				(u, it) = p.nextUnit(it, False)
+			for u in units:
+				u.kill(False, -1)
+			cities = []
+			(c, it) = p.firstCity(False)
+			while c:
+				cities.append(c)
+				(c, it) = p.nextCity(it, False)
+			for c in cities:
+				c.kill()
+			F().aoaLog("crossing: removed extra civ %d" % i)
+		except:
+			F().logError("crossing remove extra civ")
+
 def allianceTeams():
 	for (a, b) in ((0, 1), (2, 3)):
 		pa = gc.getPlayer(a)
@@ -337,19 +364,20 @@ def allianceTeams():
 		F().logError("crossing meet")
 
 def makeHoly(eRel, c):
-	"""Sets a faith's holy city by hand. Its slot is marked taken first, so the game never offers it again as an
-	unfounded faith (that is what handed faiths out a few turns in)."""
-	if eRel == -1:
+	"""Founds a faith in city c the way the game does when a tech founds it (the faith counts as founded, so the game
+	never hands it out again). The city's owner has only this city at game start, so the faith lands there."""
+	if eRel == -1 or c is None:
 		return
 	game = gc.getGame()
 	try:
-		game.setReligionSlotTaken(eRel, True)
+		if game.getReligionGameTurnFounded(eRel) < 0:
+			gc.getPlayer(c.getOwner()).foundReligion(eRel, eRel, False)
 	except:
-		F().logError("crossing faith slot")
-	if c is None:
-		return
+		F().logError("crossing found faith")
 	try:
-		game.setHolyCity(eRel, c, False)
+		h = game.getHolyCity(eRel)
+		if h is None or h.isNone() or h.getX() != c.getX() or h.getY() != c.getY():
+			game.setHolyCity(eRel, c, False)
 	except:
 		F().logError("crossing holy city")
 	try:
@@ -413,6 +441,10 @@ def gameTurn(iTurn):
 				st = F().getState()
 				guardsFill(st['cross'])
 				F().putState(st)
+				# 11.10: an Axeman joins the garrison at the start (not counted among the guards, so it is never replaced)
+				eAxe = iid("UNIT_AXEMAN")
+				if eAxe != -1:
+					give(pBarb.getID(), eAxe, HOLD[0], HOLD[1], 1, UnitAITypes.UNITAI_CITY_DEFENSE)
 	else:
 		since = iTurn - cr['taken']
 		if hc is not None and since > 0 and since % REINFORCE == 0 and since < HOLD_TURNS:

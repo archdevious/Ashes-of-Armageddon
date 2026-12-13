@@ -1,9 +1,15 @@
-ASHES OF ARMAGEDDON 11.9  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.10 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.9". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.9"
+Folder name: "AshesOfArmageddon_11.10". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.10"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.10
+- Ashen Crossing: fixed the error at game start; the three starting faiths are now founded the way a tech founds them, so they count as founded from the first turn.
+- Ashen Crossing: Play a Scenario no longer adds a fifth civ next to the Ashen Hold.
+- Ashen Crossing: every capital starts at size 2, and the Ashen Hold starts with an Axeman.
+- Ashen Crossing map: hills in both side passes, and a mountain and more hills in the south pass.
 
 NEW IN 11.9
 - New advisor buttons for the mod's six screens (Ritual, Mana, Prophecy, Chronicle, Throne Room, Emberfall), drawn in the style of the vanilla advisor buttons. The top bar grows to fit them as they appear during the game.
