@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 11.7: Arcane Ballista, Spellward, Ashen Renewal -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ARCANE_BALLISTA</Tag>
+		<English>Arcane Ballista</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ARCANE_BALLISTA_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn[NEWLINE][ICON_BULLET]Once per turn, fires at the strongest enemy unit on a tile up to 4 away: it loses 50% of its health (Gunpowder units 62%) and can die. Costs 100 mana[NEWLINE][ICON_BULLET]With Beam Magic its range is 8; a shot beyond 4 tiles costs 150 mana[NEWLINE][ICON_BULLET]Spellward units can block a shot[NEWLINE][ICON_BULLET]Computer civs build at most one</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ARCANE_BALLISTA_STRATEGY</Tag>
+		<English>Build it in border cities. Open the city and press Fire to pick a target.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ARCANE_BALLISTA_PEDIA</Tag>
+		<English>The scholars of the great halls learned that a bolt of bound mana flies farther than any arrow, if the bow is a tower and the string is a ley line. An Arcane Ballista is a spire of runed stone crowned with a crystal lens. When the city's mages pour their stored mana into it, the lens hurls a lance of light that can cut a knight from his saddle four leagues away. It is a costly weapon, and every shot drains the realm's reserves, but few armies camp in sight of one for long.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_SPELLWARD</Tag>
+		<English>Spellward</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_SPELLWARD_HELP</Tag>
+		<English>[ICON_BULLET]50% chance to block enemy spells aimed at this tile, protecting every unit on it[NEWLINE][ICON_BULLET]Apprentices, Adepts, and Archmages only</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_ASHEN_RENEWAL</Tag>
+		<English>Ashen Renewal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_ASHEN_RENEWAL_HELP</Tag>
+		<English>Turns an unimproved Desert or Tundra tile inside your borders into Plains. Costs 70 mana when it finishes. Not on Oasis or Floodplains.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ASHEN_RENEWAL</Tag>
+		<English>Ashen Renewal</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ASHEN_RENEWAL_PEDIA</Tag>
+		<English>Ash Engineers learned that the same ash that poisons a field can, with enough mana poured into it, wake dead ground. Sand and frozen earth are turned, seeded with ash and bound to the ley lines until they hold soil again. The work leaves no mark but the plains it makes.</English>
+	</TEXT>
+</Civ4GameText>
