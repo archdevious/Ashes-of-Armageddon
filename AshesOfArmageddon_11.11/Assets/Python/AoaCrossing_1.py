@@ -153,10 +153,22 @@ def gameStart():
 	# 0. 11.9: Play a Scenario can leave slots empty; an empty slot gets an AI civ so both alliances are there
 	fillSlots()
 	# 11.10: the map size can bring a fifth civ into Play a Scenario; the Crossing is for four, so any extra civ is removed
-	removeExtras()
+	bScenario = removeExtras()
 	# the two alliances: players 1 and 2 share a team, 3 and 4 the other (the scenario file asks for this,
 	#    but the game's setup screens can hand every player a team of its own)
 	allianceTeams()
+	# 11.11: random starts in Play a Scenario. Each team (slots 1+2, slots 3+4) gets the west or the east side at random, and within a team
+	# who takes the northern or the southern capital is random too; allies always share a side.
+	# Only in Play a Scenario (it always seats you in slot 1, and brings a fifth civ we just removed); in Custom Game you
+	# choose your slot, so every civ keeps the spot of the slot it took.
+	if bScenario:
+		(north, south) = shuffleStarts()
+	else:
+		(north, south) = ([NORTH[0], NORTH[1]], [SOUTH[0], SOUTH[1]])
+	st = F().getState()
+	st['cross']['north'] = north
+	st['cross']['south'] = south
+	F().putState(st)
 	# 1. every civ founds its capital on its starting spot (the southern capitals need to exist for their holy cities)
 	caps = {}
 	for i in range(4):
@@ -164,6 +176,8 @@ def gameStart():
 		if not p.isAlive():
 			continue
 		sp = p.getStartingPlot()
+		if i in _dealt:
+			sp = pMap.plot(_dealt[i][0], _dealt[i][1])      # 11.11: the spot dealt by shuffleStarts
 		if sp is None or sp.isNone():
 			continue
 		eSettler = civUnit(i, "UNITCLASS_SETTLER")
@@ -209,7 +223,7 @@ def gameStart():
 	if game.getSorenRandNum(2, "AoA crossing faiths") == 1:
 		order = [1, 0]
 	south = []
-	for i in SOUTH:
+	for i in south:
 		if caps.get(i) is not None:
 			south.append(i)
 	if not south:
@@ -218,7 +232,7 @@ def gameStart():
 		if not south:
 			break
 		# if a southern capital is missing, the other southern capital (or any capital) holds both faiths
-		i = SOUTH[k]
+		i = south[k]
 		if caps.get(i) is None:
 			i = south[0]
 		c = caps.get(i)
@@ -235,7 +249,7 @@ def gameStart():
 		give(i, iid(missionary), c.getX(), c.getY(), 1, UnitAITypes.UNITAI_MISSIONARY)
 		give(i, iid(cleric), c.getX(), c.getY(), 1)
 	# 3. the northern capitals: a Warhall and a small army
-	for i in NORTH:
+	for i in north:
 		c = caps.get(i)
 		if c is None:
 			continue
@@ -255,6 +269,10 @@ def gameStart():
 			st = F().getState()
 			guardsFill(st['cross'])
 			F().putState(st)
+			# 11.10: an Axeman joins the garrison at the start (not counted among the guards, so it is never replaced)
+			eAxe = iid("UNIT_AXEMAN")
+			if eAxe != -1:
+				give(pBarb.getID(), eAxe, HOLD[0], HOLD[1], 1, UnitAITypes.UNITAI_CITY_DEFENSE)
 	# 5. the sea beasts
 	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
 	for (x, y) in SERPENTS:
@@ -319,12 +337,55 @@ def fillSlots():
 			break
 		give(i, civUnit(i, "UNITCLASS_SETTLER"), x, y, 1, UnitAITypes.UNITAI_SETTLE)
 
+_dealt = {}
+
+def shuffleStarts():
+	"""Deals the four start spots: returns (north, south), each the [west, east] player. Moves every unit a player has
+	to its new spot and makes it the player's starting plot."""
+	game = gc.getGame()
+	pairs = [[0, 1], [2, 3]]
+	if game.getSorenRandNum(2, "AoA crossing sides") == 1:
+		pairs = [[2, 3], [0, 1]]           # pairs[0] takes the west side, pairs[1] the east
+	for pr in pairs:
+		if game.getSorenRandNum(2, "AoA crossing north") == 1:
+			pr.reverse()                   # pr[0] takes the north, pr[1] the south
+	north = [pairs[0][0], pairs[1][0]]
+	south = [pairs[0][1], pairs[1][1]]
+	spots = {north[0]: STARTS[0], south[0]: STARTS[1], north[1]: STARTS[2], south[1]: STARTS[3]}
+	_dealt.clear()
+	_dealt.update(spots)
+	pMap = CyMap()
+	for i in range(4):
+		p = gc.getPlayer(i)
+		if not p.isAlive():
+			continue
+		(x, y) = spots[i]
+		try:
+			p.setStartingPlot(pMap.plot(x, y), True)
+		except:
+			F().logError("crossing start plot")
+		units = []
+		(u, it) = p.firstUnit(False)
+		while u:
+			units.append(u)
+			(u, it) = p.nextUnit(it, False)
+		for u in units:
+			if u.getX() != x or u.getY() != y:
+				try:
+					u.setXY(x, y, False, True, False)
+				except:
+					F().logError("crossing move unit")
+	return (north, south)
+
 def removeExtras():
-	"Removes every civ beyond the four (its units and any city) before the game begins."
+	"""Removes every civ beyond the four (its units and any city) before the game begins. Returns True if there was one:
+	only Play a Scenario brings a fifth civ (the map size asks for five), Custom Game seats exactly four."""
+	found = False
 	for i in range(4, gc.getMAX_CIV_PLAYERS()):
 		p = gc.getPlayer(i)
 		if not p.isAlive():
 			continue
+		found = True
 		try:
 			units = []
 			(u, it) = p.firstUnit(False)
@@ -343,6 +404,7 @@ def removeExtras():
 			F().aoaLog("crossing: removed extra civ %d" % i)
 		except:
 			F().logError("crossing remove extra civ")
+	return found
 
 def allianceTeams():
 	for (a, b) in ((0, 1), (2, 3)):
@@ -441,10 +503,6 @@ def gameTurn(iTurn):
 				st = F().getState()
 				guardsFill(st['cross'])
 				F().putState(st)
-				# 11.10: an Axeman joins the garrison at the start (not counted among the guards, so it is never replaced)
-				eAxe = iid("UNIT_AXEMAN")
-				if eAxe != -1:
-					give(pBarb.getID(), eAxe, HOLD[0], HOLD[1], 1, UnitAITypes.UNITAI_CITY_DEFENSE)
 	else:
 		since = iTurn - cr['taken']
 		if hc is not None and since > 0 and since % REINFORCE == 0 and since < HOLD_TURNS:
@@ -486,9 +544,9 @@ def passRaid(st, k):
 	for side in (0, 1):
 		# the target: the player on this side of the wall whose capital is nearest the pass (north pass: the northern player)
 		if k == 0:
-			iTarget = NORTH[side]
+			iTarget = st['cross'].get('north', NORTH)[side]
 		else:
-			iTarget = SOUTH[side]
+			iTarget = st['cross'].get('south', SOUTH)[side]
 		p = gc.getPlayer(iTarget)
 		if not p.isAlive():
 			continue

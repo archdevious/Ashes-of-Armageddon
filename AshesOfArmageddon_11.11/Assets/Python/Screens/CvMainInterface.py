@@ -310,30 +310,30 @@ class CvMainInterface:
 		
 		# Ritual Advisor button (Fall from Heaven Lite): sits just left of the advisor row
 		szRitualArt = "Art/Interface/Buttons/Advisors/RitualBrazier_1.dds"
-		screen.setImageButton( "RitualAdvisorButton", szRitualArt, xResolution - 277 - iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "RitualAdvisorButton", szRitualArt, xResolution - 277 - iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7790, -1 )
 		screen.hide( "RitualAdvisorButton" )
 		screen.hide( "ManaAdvisorButton" )
 
 		# Mana Advisor button (Ashes of Armageddon): just left of the Ritual Advisor button
 		szManaArt = "Art/Interface/Buttons/Advisors/ManaCrystal_1.dds"
-		screen.setImageButton( "ManaAdvisorButton", szManaArt, xResolution - 277 - 2 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "ManaAdvisorButton", szManaArt, xResolution - 277 - 2 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7791, -1 )
 		screen.hide( "ManaAdvisorButton" )
 
 		# Prophecy Advisor button (Ashes of Armageddon): just left of the Mana Advisor button
 		szProphecyArt = "Art/Interface/Buttons/Advisors/ProphecyHourglass_1.dds"
-		screen.setImageButton( "ProphecyAdvisorButton", szProphecyArt, xResolution - 277 - 3 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "ProphecyAdvisorButton", szProphecyArt, xResolution - 277 - 3 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7792, -1 )
 		screen.hide( "ProphecyAdvisorButton" )
 
 		# Chronicle button (Ashes of Armageddon): just left of the Prophecy Advisor button; only shown once you have a chronicler
-		screen.setImageButton( "ChronicleAdvisorButton", "Art/Interface/Buttons/Advisors/ChronicleQuill_1.dds", xResolution - 277 - 4 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "ChronicleAdvisorButton", "Art/Interface/Buttons/Advisors/ChronicleQuill_1.dds", xResolution - 277 - 4 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7793, -1 )
 		screen.hide( "ChronicleAdvisorButton" )
 
 		# Throne Room button (Ashes of Armageddon): placed by showAoaButtons; only shown once Stonecraft is known
-		screen.setImageButton( "ThroneAdvisorButton", "Art/Interface/Buttons/Advisors/ThroneCrown_1.dds", xResolution - 277 - 5 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "ThroneAdvisorButton", "Art/Interface/Buttons/Advisors/ThroneCrown_1.dds", xResolution - 277 - 5 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7794, -1 )
 		screen.hide( "ThroneAdvisorButton" )
 
 		# Emberfall button (Ashes of Armageddon): placed by showAoaButtons; only shown once you have met another ruler
-		screen.setImageButton( "EmberfallAdvisorButton", "Art/Interface/Buttons/Advisors/EmberfallCard_1.dds", xResolution - 277 - 6 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setImageButton( "EmberfallAdvisorButton", "Art/Interface/Buttons/Advisors/EmberfallCard_1.dds", xResolution - 277 - 6 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7795, -1 )
 		screen.hide( "EmberfallAdvisorButton" )
 		
 		# City Tabs

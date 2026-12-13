@@ -523,6 +523,10 @@ class CvGameUtils:
 		
 	def getWidgetHelp(self, argsList):
 		eWidgetType, iData1, iData2, bOption = argsList
+		# 11.11: the mod's advisor buttons on the top bar, shown like the game's own advisor popups
+		if eWidgetType == WidgetTypes.WIDGET_PYTHON and iData1 >= 7790 and iData1 <= 7795:
+			names = ( u"Ritual Advisor", u"Mana Advisor", u"Prophecy Advisor", u"Chronicle", u"Throne Room", u"Emberfall" )
+			return u"<color=80,200,235,255>" + names[iData1 - 7790] + u"</color>"
 		# 9.6: the spell and faith buttons on the bottom bar
 		if eWidgetType == WidgetTypes.WIDGET_PYTHON and iData1 >= 7700 and iData1 < 7770:
 			try:
