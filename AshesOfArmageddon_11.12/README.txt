@@ -1,9 +1,15 @@
-ASHES OF ARMAGEDDON 11.11 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.12 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.11". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.11"
+Folder name: "AshesOfArmageddon_11.12". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.12"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.12
+- Fixed the faith icons on the city bar showing the wrong symbols (a red circle, a red square, another faith's icon).
+- Rituals: every ritual cast raises the price of all rituals by 10 on every game speed.
+- Ashen Crossing: the two starting faiths go to the two southern capitals again (with random starts they could go to the wrong civs).
+- Ashen Crossing: with random starts, the map no longer shows you the land around your slot's original spot.
 
 NEW IN 11.11
 - The mod's advisor buttons show their name when you hover over them, like the game's own advisor buttons.

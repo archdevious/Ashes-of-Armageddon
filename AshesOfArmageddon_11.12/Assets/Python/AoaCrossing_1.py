@@ -222,19 +222,19 @@ def gameStart():
 	order = [0, 1]
 	if game.getSorenRandNum(2, "AoA crossing faiths") == 1:
 		order = [1, 0]
-	south = []
+	alive = []                          # the southern players whose capital exists
 	for i in south:
 		if caps.get(i) is not None:
-			south.append(i)
-	if not south:
-		south = caps.keys()
+			alive.append(i)
+	if not alive:
+		alive = caps.keys()
 	for k in range(2):
-		if not south:
+		if not alive:
 			break
 		# if a southern capital is missing, the other southern capital (or any capital) holds both faiths
 		i = south[k]
 		if caps.get(i) is None:
-			i = south[0]
+			i = alive[0]
 		c = caps.get(i)
 		(rel, temple, missionary, cleric) = FAITHS[order[k]]
 		eRel = iid(rel)
@@ -279,6 +279,10 @@ def gameStart():
 		give(pBarb.getID(), iid("UNIT_WILD_SERPENT"), x, y, 1, UnitAITypes.UNITAI_ANIMAL)
 	for (x, y) in TURTLES:
 		give(pBarb.getID(), iid("UNIT_WILD_TURTLE"), x, y, 1, UnitAITypes.UNITAI_ANIMAL)
+	# 11.12: the game showed every civ the land around its slot's spot before the starts were dealt; once everyone is in
+	# place, each team keeps only the tiles it can see now (otherwise you would see where the old spots were)
+	if bScenario:
+		fogReset()
 	F().aoaLog("crossing: set up, %d capitals" % len(caps))
 
 STARTS = ((5, 14), (5, 6), (26, 14), (26, 6))   # players 1-4: north-west, south-west, north-east, south-east
@@ -376,6 +380,24 @@ def shuffleStarts():
 				except:
 					F().logError("crossing move unit")
 	return (north, south)
+
+def fogReset():
+	"Hides from every civ team each tile it has seen but cannot see now."
+	pMap = CyMap()
+	teams = []
+	for i in range(4):
+		p = gc.getPlayer(i)
+		if p.isAlive() and p.getTeam() not in teams:
+			teams.append(p.getTeam())
+	for k in range(pMap.numPlots()):
+		q = pMap.plotByIndex(k)
+		for t in teams:
+			try:
+				if q.isRevealed(t, False) and not q.isVisible(t, False):
+					q.setRevealed(t, False, False, -1)
+			except:
+				F().logError("crossing fog")
+				return
 
 def removeExtras():
 	"""Removes every civ beyond the four (its units and any city) before the game begins. Returns True if there was one:
