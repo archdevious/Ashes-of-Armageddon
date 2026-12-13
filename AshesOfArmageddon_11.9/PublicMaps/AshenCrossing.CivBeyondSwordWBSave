@@ -1,7 +1,7 @@
 Version=11
 BeginGame
 	Era=ERA_CLASSICAL
-	Speed=GAMESPEED_NORMAL
+	Speed=GAMESPEED_QUICK
 	Calendar=CALENDAR_DEFAULT
 	Option=GAMEOPTION_NEW_RANDOM_SEED
 	Option=GAMEOPTION_PERMANENT_ALLIANCES
@@ -534,7 +534,7 @@ BeginMap
 	bottom latitude=10
 	wrap X=0
 	wrap Y=0
-	world size=WORLDSIZE_DUEL
+	world size=WORLDSIZE_SMALL
 	climate=CLIMATE_TEMPERATE
 	sealevel=SEALEVEL_MEDIUM
 	num plots written=640

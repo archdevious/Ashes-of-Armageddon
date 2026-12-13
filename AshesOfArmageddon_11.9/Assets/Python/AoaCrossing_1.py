@@ -29,7 +29,7 @@ PASSES = ((14, 15, 17, 16), (14, 5, 17, 6))    # north pass, south pass: x0, y0,
 PASS_SIDES = ((12, 13), (18, 19))       # the columns just outside the wall: west side, east side
 SERPENTS = ((5, 0), (26, 0), (12, 0))
 TURTLES = ((10, 2), (21, 2))
-YEARS = 80                              # the calendar starts this many years later (the Classical age)
+YEARS = 80                              # the calendar starts this many years later (the Age of Banners)
 START_ARM = 20
 HOLD_TURNS = 100                        # after the first capture, whoever holds the Hold this many turns later wins
 REINFORCE = 10                          # every this many turns, the team without the Hold gets 1 Ashsworn per capital
@@ -43,12 +43,12 @@ HOLD_FAITH = "RELIGION_JUDAISM"         # the Flamebound Covenant
 LORE = ("ASHEN CROSSING\n\n"
 	"Before the Elders vanished, a single wall of mountains split the land of Korthmar in two: frozen holds rich in iron to the north, "
 	"and sun-scorched river valleys rich in incense and gold to the south. Two alliances now face each other across that wall, "
-	"each joining a northern hold with a southern faith. The Classical age has begun, and with it the old peace is wearing thin.\n\n"
+	"each joining a northern hold with a southern faith. The Age of Banners has begun, and with it the old peace is wearing thin.\n\n"
 	"Only three passes cut through the stone, and ash now drifts through all of them. In the widest stands the Ashen Hold, a fortress "
 	"of cultists who guard Elder lore that has been lost to the world. Whoever breaks its gates will claim that lore, but the cultists "
 	"remember their enemies, and those who fall may find new masters.\n\n"
 	"The ash is rising. The passes will not stay quiet for long.\n\n"
-	"Take the Ashen Hold. From the day it first falls, whoever holds it 100 years later wins. The Hold cannot be razed.")
+	"Take the Ashen Hold. A hundred years after its gates first break, whoever holds it will rule Korthmar forever. Its walls will never be torn down.")
 
 TAKEN = ("THE ASHEN HOLD HAS FALLEN\n\n"
 	"Smoke pours from the broken gates of the Ashen Hold. Deep in its vaults lies the Elder lore the cultists hoarded for three centuries, "
@@ -61,7 +61,7 @@ TAKEN = ("THE ASHEN HOLD HAS FALLEN\n\n"
 	"- The Armageddon Counter rises by 10\n"
 	"- %s declares war, and 2 Ashsworn join each of its capitals\n"
 	"- Every 10 turns, 1 Ashsworn joins each capital of the team that does not hold the Hold\n"
-	"- After 100 turns, the team holding the Ashen Hold wins")
+	"- After 100 turns, whoever holds the Ashen Hold rules Korthmar")
 
 _is = [None]
 
@@ -146,10 +146,13 @@ def gameStart():
 		return
 	st['cross'] = {'taken': -1, 'owner': -1, 'raids': 0, 'pass': 0, 'last': -1, 'over': 0, 'guards': [], 'era': -1}
 	st['arm'] = START_ARM
+	st['ashmax'] = START_ARM        # 11.9: starting at 20 does not drop the first Ashfall on every civ on turn 1; the next comes at 28
 	F().putState(st)
 	game = gc.getGame()
 	pMap = CyMap()
-	# 0. the two alliances: players 1 and 2 share a team, 3 and 4 the other (the scenario file asks for this,
+	# 0. 11.9: Play a Scenario can leave slots empty; an empty slot gets an AI civ so both alliances are there
+	fillSlots()
+	# the two alliances: players 1 and 2 share a team, 3 and 4 the other (the scenario file asks for this,
 	#    but the game's setup screens can hand every player a team of its own)
 	allianceTeams()
 	# 1. every civ founds its capital on its starting spot (the southern capitals need to exist for their holy cities)
@@ -199,11 +202,24 @@ def gameStart():
 	order = [0, 1]
 	if game.getSorenRandNum(2, "AoA crossing faiths") == 1:
 		order = [1, 0]
+	# 11.9: the three ancient faiths are taken from the start, so the game never hands them out
+	for (rel, temple, missionary, cleric) in FAITHS:
+		makeHoly(iid(rel), None)
+	makeHoly(iid(HOLD_FAITH), None)
+	south = []
+	for i in SOUTH:
+		if caps.get(i) is not None:
+			south.append(i)
+	if not south:
+		south = caps.keys()
 	for k in range(2):
+		if not south:
+			break
+		# if a southern capital is missing, the other southern capital (or any capital) holds both faiths
 		i = SOUTH[k]
+		if caps.get(i) is None:
+			i = south[0]
 		c = caps.get(i)
-		if c is None:
-			continue
 		(rel, temple, missionary, cleric) = FAITHS[order[k]]
 		eRel = iid(rel)
 		makeHoly(eRel, c)
@@ -245,6 +261,62 @@ def gameStart():
 		give(pBarb.getID(), iid("UNIT_WILD_TURTLE"), x, y, 1, UnitAITypes.UNITAI_ANIMAL)
 	F().aoaLog("crossing: set up, %d capitals" % len(caps))
 
+STARTS = ((5, 14), (5, 6), (26, 14), (26, 6))   # players 1-4: north-west, south-west, north-east, south-east
+
+def fillSlots():
+	"Gives every empty slot of the four an AI civ (a random civ nobody else plays) on its fixed start."
+	game = gc.getGame()
+	used = []
+	for i in range(4):
+		if gc.getPlayer(i).isAlive():
+			used.append(gc.getPlayer(i).getCivilizationType())
+	for i in range(4):
+		p = gc.getPlayer(i)
+		if p.isAlive():
+			continue
+		civs = []
+		for c in range(gc.getNumCivilizationInfos()):
+			ci = gc.getCivilizationInfo(c)
+			if ci.isAIPlayable() and c not in used:
+				civs.append(c)
+		if not civs:
+			continue
+		eCiv = civs[game.getSorenRandNum(len(civs), "AoA crossing civ")]
+		leaders = []
+		for l in range(gc.getNumLeaderHeadInfos()):
+			if gc.getCivilizationInfo(eCiv).isLeaders(l):
+				leaders.append(l)
+		if not leaders:
+			continue
+		eLeader = leaders[game.getSorenRandNum(len(leaders), "AoA crossing leader")]
+		try:
+			game.addPlayer(i, eLeader, eCiv)
+		except:
+			F().logError("crossing add player")
+			continue
+		p = gc.getPlayer(i)
+		if not p.isAlive():
+			F().aoaLog("crossing: slot %d could not be filled" % i)
+			continue
+		used.append(eCiv)
+		(x, y) = STARTS[i]
+		try:
+			p.setStartingPlot(CyMap().plot(x, y), True)
+		except:
+			F().logError("crossing start plot")
+		# the same starting techs as the civs already in the game
+		iTeam = p.getTeam()
+		for j in range(4):
+			q = gc.getPlayer(j)
+			if j == i or not q.isAlive() or q.getTeam() == iTeam:
+				continue
+			pFrom = gc.getTeam(q.getTeam())
+			for t in range(gc.getNumTechInfos()):
+				if pFrom.isHasTech(t) and not gc.getTeam(iTeam).isHasTech(t):
+					gc.getTeam(iTeam).setHasTech(t, True, i, False, False)
+			break
+		give(i, civUnit(i, "UNITCLASS_SETTLER"), x, y, 1, UnitAITypes.UNITAI_SETTLE)
+
 def allianceTeams():
 	for (a, b) in ((0, 1), (2, 3)):
 		pa = gc.getPlayer(a)
@@ -265,28 +337,33 @@ def allianceTeams():
 		F().logError("crossing meet")
 
 def makeHoly(eRel, c):
-	if eRel == -1 or c is None:
+	"""Sets a faith's holy city by hand. Its slot is marked taken first, so the game never offers it again as an
+	unfounded faith (that is what handed faiths out a few turns in)."""
+	if eRel == -1:
 		return
 	game = gc.getGame()
 	try:
 		game.setReligionSlotTaken(eRel, True)
 	except:
-		pass
-	try:
-		c.setHasReligion(eRel, True, False, False)
-	except:
-		F().logError("crossing religion")
+		F().logError("crossing faith slot")
+	if c is None:
+		return
 	try:
 		game.setHolyCity(eRel, c, False)
 	except:
 		F().logError("crossing holy city")
+	try:
+		if not c.isHasReligion(eRel):
+			c.setHasReligion(eRel, True, False, False)
+	except:
+		F().logError("crossing religion")
 
 # ---------------------------------------------------------------- the Hold's garrison while the barbarians hold it
 def guardCount(era):
 	return min(1 + max(era, 1), 4)
 
 def guardsFill(cr):
-	"Bring the Hold's defenders up to this era's number (2 in the Classical age, up to 4); a new era replaces them."
+	"Bring the Hold's defenders up to this era's number (2 in the Age of Banners, up to 4); a new era replaces them."
 	hc = holdCity()
 	if hc is None or hc.getOwner() != gc.getBARBARIAN_PLAYER():
 		return

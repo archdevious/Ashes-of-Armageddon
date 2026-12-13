@@ -1,9 +1,16 @@
-ASHES OF ARMAGEDDON 11.8  (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.9  (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.8". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.8"
+Folder name: "AshesOfArmageddon_11.9". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.9"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.9
+- New advisor buttons for the mod's six screens (Ritual, Mana, Prophecy, Chronicle, Throne Room, Emberfall), drawn in the style of the vanilla advisor buttons. The top bar grows to fit them as they appear during the game.
+- Fixed text running over faith symbols in messages, and faith symbols sometimes showing as corporation symbols.
+- Ashen Crossing: the three starting faiths count as founded from the first turn, so the game no longer hands out faiths a few turns in. If a southern capital is missing, the other southern capital holds both faiths.
+- Ashen Crossing: Play a Scenario now fills all four players (the map is Small size instead of Duel; any empty slot also gets a computer civ). Quick speed is locked in.
+- Ashen Crossing: the first Ashfall comes when the counter reaches 28, not on the first turn. The opening and the capture message speak of the Age of Banners and of ruling Korthmar.
 
 NEW IN 11.8
 - Tech tree rebuilt: every tech sits in the first column where it can be researched (an either/or requirement counts by its earliest option), moved a column later only when it costs far more than the rest of its column. The tree is 19 columns instead of 23; prerequisites and costs are unchanged. Lines are no longer drawn backwards from an either/or prerequisite placed later in the tree.
@@ -17,7 +24,7 @@ NEW IN 11.7
 - Spellward: a level-up promotion for Apprentices, Adepts, and Archmages. Each Spellward unit on a tile has a 50% chance to block an enemy spell or Ballista shot aimed at it (Starfall, Flameball, Worldbreaker, Lightning Bolt, Dominate), protecting the whole tile. Earth Shake is not blocked.
 - Spell attacks and Ballista shots now show an explosion on each tile they hit.
 - Ashen Renewal (Ash Engineer): turns an unimproved Desert or Tundra tile inside your borders into Plains in 4 turns, for 70 mana when it finishes. Not on Oasis or Floodplains.
-- New scenario, Ashen Crossing (2 vs 2; players 1 and 2 against 3 and 4): a mountain wall splits Korthmar into a cold, iron-rich north and a desert south with rich rivers and luxuries. Classical start, two settlers each. The southern capitals hold the Eternal Wheel and Keepers of the Wellspring (a temple, Missionary, and Cleric each); the northern capitals get a Warhall and a small army. The barbarian Ashen Hold guards the center pass with walls, an Arcane Ballista (a free shot every 3 turns), and the Flamebound Covenant's holy city. The first team to take it gains Lost Knowledge (+25% mana), the counter rises by 10, the other team declares war and gains 2 Ashsworn per capital, and a 100-turn timer starts: whoever holds the Hold when it ends wins (a Domination victory). Every 10 turns, the team without the Hold gains 1 Ashsworn per capital. The Hold cannot be razed. Hellspawn raid through a side pass each time the counter reaches 40, 80, 120, and so on, striking both sides of the wall. Sea serpents and giant turtles roam the southern sea.
+- New scenario, Ashen Crossing (2 vs 2; players 1 and 2 against 3 and 4): a mountain wall splits Korthmar into a cold, iron-rich north and a desert south with rich rivers and luxuries. Age of Banners start, two settlers each. The southern capitals hold the Eternal Wheel and Keepers of the Wellspring (a temple, Missionary, and Cleric each); the northern capitals get a Warhall and a small army. The barbarian Ashen Hold guards the center pass with walls, an Arcane Ballista (a free shot every 3 turns), and the Flamebound Covenant's holy city. The first team to take it gains Lost Knowledge (+25% mana), the counter rises by 10, the other team declares war and gains 2 Ashsworn per capital, and a 100-turn timer starts: whoever holds the Hold when it ends wins (a Domination victory). Every 10 turns, the team without the Hold gains 1 Ashsworn per capital. The Hold cannot be razed. Hellspawn raid through a side pass each time the counter reaches 40, 80, 120, and so on, striking both sides of the wall. Sea serpents and giant turtles roam the southern sea.
 
 NEW IN 11.4
 - Tech tree reorganized: each category has its own two rows, top to bottom: Magic & Science, Religious, Prestige, Economy, Warcraft. Prerequisites and costs are unchanged.

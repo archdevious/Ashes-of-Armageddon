@@ -228,10 +228,17 @@ class CvMainInterface:
 		screen.setStyle( "InterfaceTopLeft", "Panel_Game_HudTL_Style" )
 		screen.hide( "InterfaceTopLeft" )
 
-		# Top Right Background
-		screen.addPanel( "InterfaceTopRight", u"", u"", True, False, xResolution - 286, -2, 286, 60, PanelStyles.PANEL_STYLE_STANDARD)
+		# Top Right Background (Ashes of Armageddon: widened so the six mod buttons sit inside the bar with the advisors)
+		# Ashes of Armageddon: the bar is wide enough for the Ritual and Mana buttons; it grows one button at a time
+		# (InterfaceTopRight1-4) as the Prophecy, Chronicle, Throne Room and Emberfall buttons appear (see showAoaButtons)
+		screen.addPanel( "InterfaceTopRight", u"", u"", True, False, xResolution - 336, -2, 336, 60, PanelStyles.PANEL_STYLE_STANDARD)
 		screen.setStyle( "InterfaceTopRight", "Panel_Game_HudTR_Style" )
 		screen.hide( "InterfaceTopRight" )
+		for iExtra in range( 1, 5 ):
+			szPanel = "InterfaceTopRight%d" % iExtra
+			screen.addPanel( szPanel, u"", u"", True, False, xResolution - 336 - 25 * iExtra, -2, 336 + 25 * iExtra, 60, PanelStyles.PANEL_STYLE_STANDARD)
+			screen.setStyle( szPanel, "Panel_Game_HudTR_Style" )
+			screen.hide( szPanel )
 
 		iBtnWidth	= 28
 		iBtnAdvance = 25
@@ -302,27 +309,18 @@ class CvMainInterface:
 			screen.hide( "EspionageAdvisorButton" )
 		
 		# Ritual Advisor button (Fall from Heaven Lite): sits just left of the advisor row
-		try:
-			szRitualArt = gc.getUnitInfo(gc.getInfoTypeForString("UNIT_SCIENTIST")).getButton()
-		except:
-			szRitualArt = ""
+		szRitualArt = "Art/Interface/Buttons/Advisors/RitualBrazier_1.dds"
 		screen.setImageButton( "RitualAdvisorButton", szRitualArt, xResolution - 277 - iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.hide( "RitualAdvisorButton" )
 		screen.hide( "ManaAdvisorButton" )
 
 		# Mana Advisor button (Ashes of Armageddon): just left of the Ritual Advisor button
-		try:
-			szManaArt = gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_UNIVERSITY")).getButton()
-		except:
-			szManaArt = ""
+		szManaArt = "Art/Interface/Buttons/Advisors/ManaCrystal_1.dds"
 		screen.setImageButton( "ManaAdvisorButton", szManaArt, xResolution - 277 - 2 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.hide( "ManaAdvisorButton" )
 
 		# Prophecy Advisor button (Ashes of Armageddon): just left of the Mana Advisor button
-		try:
-			szProphecyArt = gc.getUnitInfo(gc.getInfoTypeForString("UNIT_EMBER_PRELATE")).getButton()
-		except:
-			szProphecyArt = ""
+		szProphecyArt = "Art/Interface/Buttons/Advisors/ProphecyHourglass_1.dds"
 		screen.setImageButton( "ProphecyAdvisorButton", szProphecyArt, xResolution - 277 - 3 * iBtnAdvance, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.hide( "ProphecyAdvisorButton" )
 
@@ -883,6 +881,11 @@ class CvMainInterface:
 
 	# Ashes of Armageddon: the Prophecy, Chronicle and Throne Room buttons appear one by one (Twin Paths in reach,
 	# a chronicler recruited, Stonecraft learned). Shown buttons sit side by side with no gaps.
+	def hideTopRight( self, screen ):
+		screen.hide( "InterfaceTopRight" )
+		for iExtra in range( 1, 5 ):
+			screen.hide( "InterfaceTopRight%d" % iExtra )
+
 	def showAoaButtons( self, screen ):
 		names = [ "ProphecyAdvisorButton", "ChronicleAdvisorButton", "ThroneAdvisorButton", "EmberfallAdvisorButton" ]
 		flags = [ 0, 0, 0, 0 ]
@@ -904,6 +907,13 @@ class CvMainInterface:
 			xRes = screen.getXResolution()
 		except:
 			xRes = 1024
+		# the bar: the base panel, or the one wide enough for the extra buttons shown
+		iShown = flags[0] + flags[1] + flags[2] + flags[3]
+		self.hideTopRight( screen )
+		if iShown == 0:
+			screen.show( "InterfaceTopRight" )
+		else:
+			screen.show( "InterfaceTopRight%d" % iShown )
 		for n in range( 4 ):
 			if flags[n]:
 				try:
@@ -948,7 +958,7 @@ class CvMainInterface:
 			screen.hide( "MiniMapPanel" )
 			screen.hide( "InterfaceTopLeft" )
 			screen.hide( "InterfaceTopCenter" )
-			screen.hide( "InterfaceTopRight" )
+			self.hideTopRight( screen )
 			screen.hide( "TurnLogButton" )
 			screen.hide( "EspionageAdvisorButton" )
 			screen.hide( "DomesticAdvisorButton" )
@@ -976,7 +986,7 @@ class CvMainInterface:
 			screen.show( "MiniMapPanel" )
 			screen.hide( "InterfaceTopLeft" )
 			screen.hide( "InterfaceTopCenter" )
-			screen.hide( "InterfaceTopRight" )
+			self.hideTopRight( screen )
 			screen.hide( "TurnLogButton" )
 			screen.hide( "EspionageAdvisorButton" )
 			screen.hide( "DomesticAdvisorButton" )
@@ -1043,7 +1053,7 @@ class CvMainInterface:
 			screen.show( "MiniMapPanel" )
 			screen.hide( "InterfaceTopLeft" )
 			screen.hide( "InterfaceTopCenter" )
-			screen.hide( "InterfaceTopRight" )
+			self.hideTopRight( screen )
 			screen.hide( "TurnLogButton" )
 			screen.hide( "EspionageAdvisorButton" )
 			screen.hide( "DomesticAdvisorButton" )
