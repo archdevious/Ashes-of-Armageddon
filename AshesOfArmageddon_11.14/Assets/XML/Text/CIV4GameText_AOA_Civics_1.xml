@@ -323,7 +323,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_PEDIA</Tag>
-		<English>The realm binds itself to the great rituals rather than to any one source. Its rites grow costly more slowly, though no source is its favorite.</English>
+		<English>The realm binds itself to the great rituals rather than to any one source. Rituals cast under the pact raise their prices by half as much, though no source is its favorite.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_STRATEGY</Tag>
@@ -331,7 +331,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Each ritual cast raises the price of all rituals by 5 instead of 10[NEWLINE][ICON_BULLET]No favorite source</English>
+		<English>[ICON_BULLET]Each ritual you cast while in this pact raises the price of all rituals by 5 instead of 10[NEWLINE][ICON_BULLET]No favorite source</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ASH_HARVEST</Tag>

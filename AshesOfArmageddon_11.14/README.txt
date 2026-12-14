@@ -1,9 +1,13 @@
-ASHES OF ARMAGEDDON 11.13 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.14 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.13". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.13"
+Folder name: "AshesOfArmageddon_11.14". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.14"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.14
+- Pact of Rites: only rituals cast while in the pact add 5 to ritual prices; the price added by earlier casts stays as it was.
+- The Maulbearer, Shaolin Monk, and Frostrunner now cost 80 hammers (was 70).
 
 NEW IN 11.13
 - Civics reworked into five columns: Prestige, Warcraft, Arcana, Industry, and Faith. Each column is ordered by its unlocking technology, and every civic has a new or reworked icon.

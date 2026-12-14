@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "11.13"
+MOD_VERSION        = "11.14"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -3597,8 +3597,9 @@ def oathBuilt(pCity, iOwner):
 	The cost of a ritual is its base + a flat extra + a step for every ritual the player has cast, so the count is reset."""
 	st = getState()
 	rit = st['rituals']
-	saved = costStep(iOwner) * rit.get(iOwner, 0)
+	saved = ritualAdded(st, iOwner)
 	rit[iOwner] = 0
+	st.setdefault('ritadd', {})[iOwner] = 0
 	putState(st)
 	x = pCity.getX()
 	y = pCity.getY()
@@ -3875,6 +3876,13 @@ def isQuick():
 
 RITES_STEP = 5    # 11.13: the Pact of Rites
 
+def ritualAdded(st, iPlayer):
+	"What the player's casts so far have added to every ritual price. Each cast adds the step in force when it was cast."
+	ra = st.setdefault('ritadd', {})
+	if iPlayer not in ra:
+		ra[iPlayer] = RITUAL_COST_STEP_SLOW * st['rituals'].get(iPlayer, 0)
+	return ra[iPlayer]
+
 def costStep(iPlayer=-1):
 	"How much every ritual cast adds to the price of every ritual (5 for a player in the Pact of Rites)."
 	if iPlayer != -1 and hasCivic(iPlayer, "CIVIC_PACT_RITES"):
@@ -3927,7 +3935,7 @@ def ritualPrice(st, iPlayer, r):
 	start = r[2]
 	if not isQuick():
 		start = RITUAL_START_SLOW.get(r[0], r[2] + costExtra())
-	price = start + costStep(iPlayer) * st['rituals'].get(iPlayer, 0)
+	price = start + ritualAdded(st, iPlayer)
 	if r[0] in ("veilward", "seal") and hasTraitName(iPlayer, "TRAIT_RADIANT"):
 		price = (price * 3) // 4        # 10.6: Radiant
 	if r[0] == "rekindle":
@@ -4113,7 +4121,10 @@ def castRitual(st, iPlayer, key):
 	if not ok:
 		st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) + price
 		return (False, text)
+	ritualAdded(st, iPlayer)
 	st['rituals'][iPlayer] = st['rituals'].get(iPlayer, 0) + 1
+	# 11.13: each cast adds the step in force when it is cast (5 under the Pact of Rites, 10 otherwise)
+	st['ritadd'][iPlayer] = st['ritadd'].get(iPlayer, 0) + costStep(iPlayer)
 	if iPlayer not in st['last']:
 		st['last'][iPlayer] = {}
 	st['last'][iPlayer][key] = gc.getGame().getGameTurn()
