@@ -1,9 +1,13 @@
-ASHES OF ARMAGEDDON 11.14 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.15 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.14". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.14"
+Folder name: "AshesOfArmageddon_11.15". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.15"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.15
+- Fixed: opening the Elder's Tomb could wipe the mod's saved game data, breaking every mana feature ("KeyError: 'nodes'") and replaying opening messages. The mod now also refuses to save its data if the mana sources are missing.
+- Civic tooltips are shorter: one line per Way, Pact of Rites reads "Ritual cost increase reduced by 5", the pacts no longer mention a favorite source, and each faith civic lists the State religion it needs last.
 
 NEW IN 11.14
 - Pact of Rites: only rituals cast while in the pact add 5 to ritual prices; the price added by earlier casts stays as it was.

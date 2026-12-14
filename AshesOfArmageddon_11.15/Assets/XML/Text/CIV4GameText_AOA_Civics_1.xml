@@ -99,15 +99,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_THEOCRACY_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Needs Dawnlight Communion as your State religion[NEWLINE][ICON_BULLET]+1 [ICON_HAPPY] in every city while the Armageddon counter is under 20[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% slower</English>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] in every city while the Armageddon counter is under 20[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% slower[NEWLINE][ICON_BULLET]Needs Dawnlight Communion as your State religion</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Needs the Cult of the Hollow Sun as your State religion[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% faster</English>
+		<English>[ICON_BULLET]The Armageddon counter rises 25% faster[NEWLINE][ICON_BULLET]Needs the Cult of the Hollow Sun as your State religion</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Needs the Keepers of the Wellspring as your State religion[NEWLINE][ICON_BULLET]Each Ley Well gives +4 mana (10 in all) and +5 [ICON_GOLD] a turn</English>
+		<English>[ICON_BULLET]Each Ley Well gives +4 mana (10 in all) and +5 [ICON_GOLD] a turn[NEWLINE][ICON_BULLET]Needs the Keepers of the Wellspring as your State religion</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_AOA_HELP</Tag>
@@ -119,7 +119,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Needs the Order of the Harmonious Scroll as your State religion[NEWLINE][ICON_BULLET]Every other civilization's attitude toward you +2</English>
+		<English>[ICON_BULLET]Every other civilization's attitude toward you +2[NEWLINE][ICON_BULLET]Needs the Order of the Harmonious Scroll as your State religion</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACIFISM_AOA_HELP</Tag>
@@ -155,7 +155,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BOW_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Archer units are built 25% faster[NEWLINE][ICON_BULLET]Archer units start with +2 experience</English>
+		<English>[ICON_BULLET]Archer units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BLADE</Tag>
@@ -171,7 +171,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BLADE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Melee units are built 25% faster[NEWLINE][ICON_BULLET]Melee units start with +2 experience</English>
+		<English>[ICON_BULLET]Melee units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_HORSE</Tag>
@@ -187,7 +187,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_HORSE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Mounted units are built 25% faster[NEWLINE][ICON_BULLET]Mounted units start with +2 experience</English>
+		<English>[ICON_BULLET]Mounted units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL</Tag>
@@ -203,7 +203,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Religious (Support) and Religious (Combat) units are built 25% faster[NEWLINE][ICON_BULLET]Religious (Support) and Religious (Combat) units start with +2 experience</English>
+		<English>[ICON_BULLET]Religious units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_STAFF</Tag>
@@ -219,7 +219,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_STAFF_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Magical (Mage) and Magical (Combat) units are built 25% faster[NEWLINE][ICON_BULLET]Magical (Mage) and Magical (Combat) units start with +2 experience</English>
+		<English>[ICON_BULLET]Magical units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FIRE</Tag>
@@ -235,7 +235,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FIRE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Gunpowder units are built 25% faster[NEWLINE][ICON_BULLET]Gunpowder units start with +2 experience</English>
+		<English>[ICON_BULLET]Gunpowder units: +25% production, +2 experience</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL</Tag>
@@ -247,11 +247,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_STRATEGY</Tag>
-		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Celestial is your favorite source[NEWLINE][ICON_BULLET]Celestial spells cost 25% less[NEWLINE][ICON_BULLET]Celestial Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+		<English>[ICON_BULLET]Celestial spells cost 25% less[NEWLINE][ICON_BULLET]Celestial Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_LIFE</Tag>
@@ -263,11 +263,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_LIFE_STRATEGY</Tag>
-		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_LIFE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Life is your favorite source[NEWLINE][ICON_BULLET]Life spells cost 25% less[NEWLINE][ICON_BULLET]Life Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+		<English>[ICON_BULLET]Life spells cost 25% less[NEWLINE][ICON_BULLET]Life Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_MIND</Tag>
@@ -279,11 +279,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_MIND_STRATEGY</Tag>
-		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_MIND_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Mind is your favorite source[NEWLINE][ICON_BULLET]Mind spells cost 25% less[NEWLINE][ICON_BULLET]Mind Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+		<English>[ICON_BULLET]Mind spells cost 25% less[NEWLINE][ICON_BULLET]Mind Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT</Tag>
@@ -295,11 +295,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_STRATEGY</Tag>
-		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Spirit is your favorite source[NEWLINE][ICON_BULLET]Spirit spells cost 25% less[NEWLINE][ICON_BULLET]Spirit Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+		<English>[ICON_BULLET]Spirit spells cost 25% less[NEWLINE][ICON_BULLET]Spirit Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL</Tag>
@@ -311,11 +311,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_STRATEGY</Tag>
-		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Primal is your favorite source[NEWLINE][ICON_BULLET]Primal spells cost 25% less[NEWLINE][ICON_BULLET]Primal Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+		<English>[ICON_BULLET]Primal spells cost 25% less[NEWLINE][ICON_BULLET]Primal Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES</Tag>
@@ -323,15 +323,15 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_PEDIA</Tag>
-		<English>The realm binds itself to the great rituals rather than to any one source. Rituals cast under the pact raise their prices by half as much, though no source is its favorite.</English>
+		<English>The realm binds itself to the great rituals rather than to any one source. Rituals cast under the pact raise their prices by half as much, though no source's spells or Ley Wells are strengthened.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_STRATEGY</Tag>
-		<English>Take it when you plan to cast many rituals. You give up a favorite source while it lasts.</English>
+		<English>Take it when you plan to cast many rituals. While it lasts, no source pact strengthens your spells or Ley Wells.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_RITES_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Each ritual you cast while in this pact raises the price of all rituals by 5 instead of 10[NEWLINE][ICON_BULLET]No favorite source</English>
+		<English>[ICON_BULLET]Ritual cost increase reduced by 5</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ASH_HARVEST</Tag>

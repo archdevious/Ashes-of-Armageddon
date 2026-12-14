@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "11.14"
+MOD_VERSION        = "11.15"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -1980,6 +1980,10 @@ def getState():
 
 def putState(st):
 	global _cacheStr, _cacheSt
+	if 'nodes' not in st:
+		# 11.15: never save a state that has lost its mana sources (that would break every mana feature for good)
+		logError("putState: state without mana sources not saved")
+		return
 	t0 = time.clock()
 	s = PREFIX + pickle.dumps(st)
 	gc.getGame().setScriptData(s)
@@ -5819,8 +5823,9 @@ def tombOpen(st, iPlayer, c):
 	putState(st)
 	emberGrant(iPlayer, 'artifact', "The Elder's Tomb")
 	fresh = getState()
-	st.clear()
-	st.update(fresh)
+	if fresh is not st:          # 11.15: the cached state can be this very dict; clearing it then wiped the whole save
+		st.clear()
+		st.update(fresh)
 	if best is not None:
 		best[1].setNumRealBuilding(b, 1)
 		return "Behind the door you find no monster, only a relic of the Elders, humming in the dark. It is carried to %s. (a free Elder Artifact)" % best[1].getName()
