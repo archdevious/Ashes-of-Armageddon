@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon 10.0: the civilization update -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BYZANTIUM_PEDIA</Tag>
+		<English>The Dominion of Galdanar was founded on a simple, shining idea: that light and truth belong to everyone, and that someone must carry them into the dark places of the world. Its founders swore to spread that light by peace where peace was possible and by strength where it was not, and the Dominion still claims that oath as its reason for being. Its knights ride beneath banners of gold and white, its courts hold even lords to the letter of the law, and its priests teach that a just realm is the Veil's best guard.[NEWLINE][NEWLINE]When the Elders vanished, Galdanar did not mourn them for long. Its scholars turned their eyes to the Celestial Nexus, where the stars still answer those who know how to ask, and the Dominion declared itself the heir to the Elders' watch. Some say Galdanar has kept that charge with honor. Others say the Dominion has grown so sure of its own righteousness that it no longer asks who the "evil-doers" are before it marches on them. Whether Galdanar is the last true shield of the world or an empire of self-righteous zealots depends on the hand that guides it.[NEWLINE][NEWLINE][BOLD]Favorite source: Celestial.[\BOLD] Celestial spells cost their casters 25% less mana, and each Celestial Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Human.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_CELT_PEDIA</Tag>
+		<English>The Guardians of Sylvalon keep no borders against strangers. Anyone may come to the deep groves and live among them, so long as they swear the sacred duty: to protect the living world, its forests, its rivers and its beasts, above any crown or coin. The druids of Sylvalon live quietly and apart, and they rarely meddle in the affairs of other realms.[NEWLINE][NEWLINE]That changed when the Elders disappeared. The Guardians saw the Veil begin to fray and the first Ashfall settle on the land, and they came to believe that the Life Fountains were the last pure hearts of the world, left in their keeping by the Elders themselves. To the Guardians, every Life Fountain is sacred ground, and sacred ground cannot be trusted to farmers, kings or mages who would drain it for their own ends. They mean to guard every Fountain at any cost, and they believe in their bones that they alone should hold them, whatever the rest of the world thinks of that.[NEWLINE][NEWLINE][BOLD]Favorite source: Life.[\BOLD] Life spells cost their casters 25% less mana, and each Life Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Elven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_PEDIA</Tag>
+		<English>The Dwarves of Irengoth were once miners and smiths like their kin, until the dragons came for their halls one time too many. Rather than dig deeper and hope, the clans of Irengoth turned their forges to war. Generation after generation, they honed themselves into the most feared dragon slayers in the world, and the old songs whisper that they may have hunted the great wyrms to extinction.[NEWLINE][NEWLINE]The disappearance of the Elders only hardened them. With the Veil wearing thin and raiders stirring in every wild place, Irengoth's war-chiefs swore that no barbarian, beast or Hellspawn would ever threaten their mountains again, and they turned the raw fury of the Primal Convergence to that purpose. The clans march out to scour the lands around them of every enemy who might do them harm. The only question that remains is whether they will stop when the last enemy falls, or whether they will decide that the dwarven people can only be truly safe once the whole world is under their boot.[NEWLINE][NEWLINE][BOLD]Favorite source: Primal.[\BOLD] Primal spells cost their casters 25% less mana, and each Primal Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Dwarven.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_INDIA_PEDIA</Tag>
+		<English>The Eshmoril Coven began as a fellowship of scholars sworn to master every kind of knowledge, the safe and the forbidden alike. When study alone was not enough, they reached through the Veil and struck pacts with the things that dwell beyond it, trading favors for secrets no mortal mind was meant to hold. Those pacts are broken now, but the hunger that made them never faded, and the Coven still means to master the cosmos one hidden truth at a time.[NEWLINE][NEWLINE]When the Elders vanished, the Coven saw not a catastrophe but an open door. It slipped into a loose league of independent city-states, placing its members in their councils, temples and counting-houses, until every city answered to it without knowing. Officially those cities are free; in truth, the Coven rules them all from the shadows, guided by the voices of the Mind Mirrors. Whether it now seeks to tear down the thinning Veil and claim the secrets beyond, or whether its old pacts taught it the folly of such ambition, depends on the hand that guides it.[NEWLINE][NEWLINE][BOLD]Favorite source: Mind.[\BOLD] Mind spells cost their casters 25% less mana, and each Mind Ley Well they own gives +1 [ICON_FOOD], +1 [ICON_PRODUCTION] and +1 [ICON_GOLD] on its tile.[NEWLINE][NEWLINE][BOLD]Race: Multiracial.[\BOLD] See [LINK=CONCEPT_AOA_26]Races and Traits[\LINK].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BYZANTINE_HIPPODROME_HELP</Tag>
+		<English>[ICON_BULLET]Paladins trained in this city start with +4 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BYZANTINE_CATAPHRACT_PEDIA</Tag>
+		<English>The Radiant Knights are the Dominion's answer to every darkness: heavy horsemen in gilded plate who ride where the law of Galdanar has not yet reached. Each swears to carry the light, by peace if possible and by the lance if not.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR_PEDIA</Tag>
+		<English>Forest Wardens are the sworn swords of Sylvalon. They know every root and hollow of the deep woods, and a foe who follows them under the trees rarely finds his way out again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BABYLON_BOWMAN_PEDIA</Tag>
+		<English>The Dwarven Shortbow is short enough to draw in a tunnel and stiff enough to punch through dragon scale. Irengoth's archers train with it from childhood.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BYZANTINE_HIPPODROME_PEDIA</Tag>
+		<English>The Citadel of Truth is where Galdanar's judges sit, its laws are written and its Paladins swear their oaths. Its halls keep the city orderly and its towers keep the faith bright.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BABYLON_GARDEN_PEDIA</Tag>
+		<English>In the Dwarven Arena, young warriors of Irengoth fight wooden dragons, then iron ones, then each other. The crowds roar for every bout, and every soldier who leaves its gates has already bled for his clan.</English>
+	</TEXT>
+</Civ4GameText>

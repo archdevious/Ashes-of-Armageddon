@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon: the civics (Faith civics since 9.2; the 11.13 rework added Warcraft, Arcana, Hearth Craft, Ash Harvest) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS</Tag>
+		<English>First Rites</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_PEDIA</Tag>
+		<English>The oldest rites, kept by the hearth of the first city. Every realm begins here. A faith's own civic opens once its founding technology is known and that faith is your State religion.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_STRATEGY</Tag>
+		<English>First Rites is where every realm begins. When a faith becomes your State religion, take its own civic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN</Tag>
+		<English>Vigil of Dawn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_PEDIA</Tag>
+		<English>The civic of Dawnlight Communion, open only while it is your State religion. Each Holy Shrine gives +1 [ICON_HAPPY] in its city. Every city has +1 [ICON_HAPPY] while the Armageddon counter is under 20. The Armageddon counter rises 25% slower.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_STRATEGY</Tag>
+		<English>The Vigil keeps the lamps lit and the dark at bay. It buys you time, and the happiness fades once the counter reaches 20.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS</Tag>
+		<English>Rule of Cinders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_PEDIA</Tag>
+		<English>The civic of the Cult of the Hollow Sun, open only while it is your State religion. You can hurry production by sacrificing population. Each Blasphemous Altar gives +1 [ICON_HAPPY] in its city. The Armageddon counter rises 25% faster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_STRATEGY</Tag>
+		<English>The Rule of Cinders spends people and time freely. The faster the counter climbs, the sooner the Hellspawn come.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD</Tag>
+		<English>Ley Concord</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_PEDIA</Tag>
+		<English>The civic of the Keepers of the Wellspring, open only while it is your State religion. Each Ley Well gives +4 mana, for 10 in all, and +5 [ICON_GOLD] a turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_STRATEGY</Tag>
+		<English>The Concord pays best to a realm with many Ley Wells, and its upkeep is high.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES</Tag>
+		<English>Cycle of Ages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_PEDIA</Tag>
+		<English>The civic of the Eternal Wheel, open only while it is your State religion. Every city gets +10% culture (Legacy), +10% Great Person births and +1 [ICON_HEALTHY].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_STRATEGY</Tag>
+		<English>The Cycle turns slowly but brings great minds back again and again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL</Tag>
+		<English>Oath of the Anvil</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_PEDIA</Tag>
+		<English>The civic of the Flamebound Covenant, open only while it is your State religion. Mines and Quarries give +1 [ICON_PRODUCTION].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_STRATEGY</Tag>
+		<English>The Oath rewards a realm with many Mines and Quarries.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY</Tag>
+		<English>Edict of Harmony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_PEDIA</Tag>
+		<English>The civic of the Order of the Harmonious Scroll, open only while it is your State religion. City maintenance is 25% lower (both the distance and the number-of-cities costs). Every other civilization's attitude toward you is +2 while this civic is active.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_STRATEGY</Tag>
+		<English>The Edict makes a wide realm cheaper to hold, and it costs little to keep.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES</Tag>
+		<English>Covenant of Tides</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_PEDIA</Tag>
+		<English>The civic of the Way of the Hidden Current, open only while it is your State religion. Every city has +1 trade route. Each Tidehaven gives +1 [ICON_HAPPY] in its city.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_STRATEGY</Tag>
+		<English>The Covenant favors coasts and rivers where trade flows freely.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_THEOCRACY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs Dawnlight Communion as your State religion[NEWLINE][ICON_BULLET]+1 [ICON_HAPPY] in every city while the Armageddon counter is under 20[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% slower</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Cult of the Hollow Sun as your State religion[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% faster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Keepers of the Wellspring as your State religion[NEWLINE][ICON_BULLET]Each Ley Well gives +4 mana (10 in all) and +5 [ICON_GOLD] a turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Eternal Wheel as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Flamebound Covenant as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Order of the Harmonious Scroll as your State religion[NEWLINE][ICON_BULLET]Every other civilization's attitude toward you +2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACIFISM_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Way of the Hidden Current as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DESPOTISM_PEDIA</Tag>
+		<English>Before crowns and councils, the realm kept the memory of the Elders. Their old lore still stirs the Veil, and a little mana gathers to those who remember.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DESPOTISM_AOA_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Tag>
+		<English>Every village keeps its own fires and its own skills. The first works of a young realm rise quickly when the hearths are tended.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Elder Artifacts, Tithe Posts and Mudder's Huts are built 25% faster</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW</Tag>
+		<English>Way of the Bow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_PEDIA</Tag>
+		<English>The realm trains its young to the bow from childhood. Its archers are drilled before they ever see a war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Archer units are built 25% faster[NEWLINE][ICON_BULLET]Archer units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE</Tag>
+		<English>Way of the Blade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_PEDIA</Tag>
+		<English>Steel is the realm's first answer. Every village keeps a training yard, and every blade is sworn before it is drawn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Melee units are built 25% faster[NEWLINE][ICON_BULLET]Melee units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE</Tag>
+		<English>Way of the Horse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_PEDIA</Tag>
+		<English>The realm breeds riders as other lands breed farmers. Its horsemen learn the saddle before they learn to walk.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Mounted units are built 25% faster[NEWLINE][ICON_BULLET]Mounted units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL</Tag>
+		<English>Way of the Faithful</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_PEDIA</Tag>
+		<English>Faith marches with the realm's armies. Its clerics, paladins and missionaries are trained in the temples from youth.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Religious (Support) and Religious (Combat) units are built 25% faster[NEWLINE][ICON_BULLET]Religious (Support) and Religious (Combat) units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF</Tag>
+		<English>Way of the Staff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_PEDIA</Tag>
+		<English>The realm's war is fought with mana. Its mages and Aegis are schooled in the colleges before they are sent to battle.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Magical (Mage) and Magical (Combat) units are built 25% faster[NEWLINE][ICON_BULLET]Magical (Mage) and Magical (Combat) units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE</Tag>
+		<English>Way of Fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_PEDIA</Tag>
+		<English>Fire Powder has changed the realm's wars. Its gunners are drilled in volleys until the smoke is second nature.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Gunpowder units are built 25% faster[NEWLINE][ICON_BULLET]Gunpowder units start with +2 experience</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL</Tag>
+		<English>Nexus Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_PEDIA</Tag>
+		<English>A pact with the power of the Celestial Nexus. The realm's mages draw first on Celestial mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_STRATEGY</Tag>
+		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Celestial is your favorite source[NEWLINE][ICON_BULLET]Celestial spells cost 25% less[NEWLINE][ICON_BULLET]Celestial Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE</Tag>
+		<English>Fountain Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_PEDIA</Tag>
+		<English>A pact with the power of the Life Fountain. The realm's mages draw first on Life mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_STRATEGY</Tag>
+		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Life is your favorite source[NEWLINE][ICON_BULLET]Life spells cost 25% less[NEWLINE][ICON_BULLET]Life Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND</Tag>
+		<English>Mirror Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_PEDIA</Tag>
+		<English>A pact with the power of the Mind Mirror. The realm's mages draw first on Mind mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_STRATEGY</Tag>
+		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Mind is your favorite source[NEWLINE][ICON_BULLET]Mind spells cost 25% less[NEWLINE][ICON_BULLET]Mind Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT</Tag>
+		<English>Gate Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_PEDIA</Tag>
+		<English>A pact with the power of the Spirit Gate. The realm's mages draw first on Spirit mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_STRATEGY</Tag>
+		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Spirit is your favorite source[NEWLINE][ICON_BULLET]Spirit spells cost 25% less[NEWLINE][ICON_BULLET]Spirit Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL</Tag>
+		<English>Convergence Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_PEDIA</Tag>
+		<English>A pact with the power of the Primal Convergence. The realm's mages draw first on Primal mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_STRATEGY</Tag>
+		<English>Each realm begins in its favorite source's pact. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Primal is your favorite source[NEWLINE][ICON_BULLET]Primal spells cost 25% less[NEWLINE][ICON_BULLET]Primal Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES</Tag>
+		<English>Pact of Rites</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_PEDIA</Tag>
+		<English>The realm binds itself to the great rituals rather than to any one source. Its rites grow costly more slowly, though no source is its favorite.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_STRATEGY</Tag>
+		<English>Take it when you plan to cast many rituals. You give up a favorite source while it lasts.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Each ritual cast raises the price of all rituals by 5 instead of 10[NEWLINE][ICON_BULLET]No favorite source</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST</Tag>
+		<English>Ash Harvest</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_PEDIA</Tag>
+		<English>Where others see ruin, the realm sees ore. Its engineers sift the ash for metal and sell what they find.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_STRATEGY</Tag>
+		<English>Take it when ash covers much of your land.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Ash in your borders: +2 [ICON_PRODUCTION], +3 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_FALLOUT_PEDIA</Tag>
+		<English>Ash from the Armageddon has buried this land. An Ashfall tile always yields 1 [ICON_PRODUCTION] and 1 [ICON_COMMERCE] and no [ICON_FOOD], whatever lies beneath. It costs 2 moves to cross, harms the health of nearby cities, and nothing can be built on it until it is scrubbed. Under Ash Harvest, ash in your borders yields 3 [ICON_PRODUCTION] and 4 [ICON_COMMERCE].</English>
+	</TEXT>
+</Civ4GameText>
