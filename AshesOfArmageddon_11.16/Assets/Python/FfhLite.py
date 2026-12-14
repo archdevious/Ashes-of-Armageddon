@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "11.15"
+MOD_VERSION        = "11.16"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -8046,8 +8046,6 @@ def hasCivic(iPlayer, name):
 # ---------------------------------------------------------------- 11.13: the Warcraft and Industry civics
 MEMORY_CIVIC = "CIVIC_DESPOTISM"     # Memory of the Elders
 MEMORY_MANA = 1
-WAY_PCT = 25                         # the Ways and Hearth Craft: 25% more hammers on their items
-WAY_XP = 2
 WAYS = {"CIVIC_WAY_BOW": ("UNITCOMBAT_ARCHER",),
         "CIVIC_WAY_BLADE": ("UNITCOMBAT_MELEE",),
         "CIVIC_WAY_HORSE": ("UNITCOMBAT_MOUNTED",),
@@ -8057,10 +8055,11 @@ WAYS = {"CIVIC_WAY_BOW": ("UNITCOMBAT_ARCHER",),
         "CIVIC_WAY_FIRE": ("UNITCOMBAT_GUN",)}
 HEARTH_CIVIC = "CIVIC_DECENTRALIZATION"   # Hearth Craft
 HEARTH_CLASSES = ("BUILDINGCLASS_ELDER_ARTIFACT", "BUILDINGCLASS_THE_TITHE_POST", "BUILDINGCLASS_MUDDERS_HUT")
+HEARTH_PCT = 30                      # 11.16: on completing a Hearth Craft building, 30% of its cost back as hammers
 _wayCombat = {}
 
-def wayCombats(iPlayer):
-	"The unit combat numbers the player's Warcraft Way speeds up, or ()."
+def wayCivic(iPlayer):
+	"The player's Warcraft Way civic number, or -1."
 	if not _wayCombat:
 		for name in WAYS.keys():
 			c = iid(name)
@@ -8068,42 +8067,33 @@ def wayCombats(iPlayer):
 				_wayCombat[c] = [iid(x) for x in WAYS[name]]
 				_wayCombat['opt'] = gc.getCivicInfo(c).getCivicOptionType()
 	if 'opt' not in _wayCombat:
-		return ()
+		return -1
 	try:
-		return _wayCombat.get(gc.getPlayer(iPlayer).getCivics(_wayCombat['opt']), ())
+		c = gc.getPlayer(iPlayer).getCivics(_wayCombat['opt'])
 	except:
-		return ()
-
-def civicBoost(iPlayer):
-	"Once a turn per player: (unit combats sped up, building classes sped up), or None when neither civic applies."
-	combats = wayCombats(iPlayer)
-	classes = ()
-	if hasCivic(iPlayer, HEARTH_CIVIC):
-		classes = [iid(x) for x in HEARTH_CLASSES]
-	if not combats and not classes:
-		return None
-	return (combats, classes)
-
-def civicHammers(c, boost):
-	"A city building a unit of its Way, or a Hearth Craft building, gets 25% more hammers this turn."
-	try:
-		(combats, classes) = boost
-		hit = False
-		if combats and c.isProductionUnit():
-			hit = gc.getUnitInfo(c.getProductionUnit()).getUnitCombatType() in combats
-		elif classes and c.isProductionBuilding():
-			hit = gc.getBuildingInfo(c.getProductionBuilding()).getBuildingClassType() in classes
-		if hit:
-			extra = c.getCurrentProductionDifference(True, False) * WAY_PCT // 100
-			if extra > 0:
-				c.changeProduction(extra)
-	except:
-		logError("civicHammers")
+		return -1
+	if c in _wayCombat:
+		return c
+	return -1
 
 def wayUnitBuilt(pCity, pUnit):
-	"A unit of the owner's Warcraft Way starts with +2 experience."
-	if pUnit.getUnitCombatType() in wayCombats(pUnit.getOwner()):
-		pUnit.changeExperience(WAY_XP, -1, False, False, False)
+	"11.16: a unit of the owner's Warcraft Way gets that Way's promotion (+10% strength), and keeps it."
+	c = wayCivic(pUnit.getOwner())
+	if c != -1 and pUnit.getUnitCombatType() in _wayCombat[c]:
+		givePromotion(pUnit, "PROMOTION_" + gc.getCivicInfo(c).getType()[6:])
+
+def hearthBuilt(pCity, iBuilding):
+	"11.16: under Hearth Craft, finishing an Elder Artifact, Tithe Post or Mudder's Hut gives 30% of its cost as hammers."
+	iPlayer = pCity.getOwner()
+	if not hasCivic(iPlayer, HEARTH_CIVIC):
+		return
+	if gc.getBuildingInfo(iBuilding).getBuildingClassType() not in [iid(x) for x in HEARTH_CLASSES]:
+		return
+	n = gc.getBuildingInfo(iBuilding).getProductionCost() * gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getConstructPercent() * HEARTH_PCT // 10000
+	if n > 0:
+		pCity.changeProduction(n)
+		if gc.getPlayer(iPlayer).isHuman():
+			fadeMessage(iPlayer, u"Hearth Craft: +%d%c in %s." % (n, gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar(), pCity.getName()), pCity.getX(), pCity.getY())
 
 def concordCrowns(iPlayer):
 	"10.4: crowns Ley Concord will pay this player at the start of the next turn (for the top-bar gold rate)."
@@ -9338,6 +9328,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		except:
 			logError("faithBuildingBuilt")
 		try:
+			hearthBuilt(argsList[0], argsList[1])
+		except:
+			logError("hearthBuilt")
+		try:
 			if gc.getBuildingInfo(argsList[1]).getType() == HUNTRESS:
 				huntressBuilt(argsList[0])
 		except:
@@ -9865,12 +9859,9 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		pMap = CyMap()
 
 		income = 0
-		boost = civicBoost(iPlayer)
 		(c, it) = pPlayer.firstCity(False)
 		while c:
 			income = income + cityMana(c)
-			if boost:
-				civicHammers(c, boost)
 			(c, it) = pPlayer.nextCity(it, False)
 
 		idx = 0

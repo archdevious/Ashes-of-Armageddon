@@ -139,7 +139,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Elder Artifacts, Tithe Posts and Mudder's Huts are built 25% faster</English>
+		<English>[ICON_BULLET]Finishing an Elder Artifact, Tithe Post or Mudder's Hut returns 30% of its cost as [ICON_PRODUCTION] toward the city's next build</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BOW</Tag>
@@ -155,7 +155,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BOW_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Archer units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Archer units get the Way of the Bow promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BLADE</Tag>
@@ -171,7 +171,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_BLADE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Melee units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Melee units get the Way of the Blade promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_HORSE</Tag>
@@ -187,7 +187,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_HORSE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Mounted units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Mounted units get the Way of the Horse promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL</Tag>
@@ -203,7 +203,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Religious units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Religious units get the Way of the Faithful promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_STAFF</Tag>
@@ -219,7 +219,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_STAFF_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Magical units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Magical units get the Way of the Staff promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FIRE</Tag>
@@ -235,7 +235,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WAY_FIRE_AOA_HELP</Tag>
-		<English>[ICON_BULLET]Gunpowder units: +25% production, +2 experience</English>
+		<English>[ICON_BULLET]New Gunpowder units get the Way of Fire promotion (+10% [ICON_STRENGTH])</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL</Tag>
@@ -352,5 +352,29 @@
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_FALLOUT_PEDIA</Tag>
 		<English>Ash from the Armageddon has buried this land. An Ashfall tile always yields 1 [ICON_PRODUCTION] and 1 [ICON_COMMERCE] and no [ICON_FOOD], whatever lies beneath. It costs 2 moves to cross, harms the health of nearby cities, and nothing can be built on it until it is scrubbed. Under Ash Harvest, ash in your borders yields 3 [ICON_PRODUCTION] and 4 [ICON_COMMERCE].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_BOW</Tag>
+		<English>Way of the Bow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_BLADE</Tag>
+		<English>Way of the Blade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_HORSE</Tag>
+		<English>Way of the Horse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_FAITHFUL</Tag>
+		<English>Way of the Faithful</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_STAFF</Tag>
+		<English>Way of the Staff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_FIRE</Tag>
+		<English>Way of Fire</English>
 	</TEXT>
 </Civ4GameText>

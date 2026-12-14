@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 11.15 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 11.16 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.15". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.15"
+Folder name: "AshesOfArmageddon_11.16". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_11.16"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 11.16
+- Fixed: city bars showed the wrong icons (wrong faith, low-gold and famine symbols in place of trade and defense).
+- Warcraft Ways: new units of your Way's type get that Way's promotion, +10% strength, and keep it. The +25% production and +2 experience are gone.
+- Hearth Craft: finishing an Elder Artifact, Tithe Post, or Mudder's Hut returns 30% of its cost as hammers toward the city's next build (replaces 25% faster).
 
 NEW IN 11.15
 - Fixed: opening the Elder's Tomb could wipe the mod's saved game data, breaking every mana feature ("KeyError: 'nodes'") and replaying opening messages. The mod now also refuses to save its data if the mana sources are missing.
