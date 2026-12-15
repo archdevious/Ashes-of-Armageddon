@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Ashes of Armageddon: the civics (Faith civics since 9.2; the 11.13 rework added Warcraft, Arcana, Hearth Craft, Ash Harvest) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS</Tag>
+		<English>First Rites</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_PEDIA</Tag>
+		<English>The oldest rites, kept by the hearth of the first city. Every realm begins here. A faith's own civic opens once its founding technology is known and that faith is your State religion.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLD_WAYS_STRATEGY</Tag>
+		<English>First Rites is where every realm begins. When a faith becomes your State religion, take its own civic.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN</Tag>
+		<English>Vigil of Dawn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_PEDIA</Tag>
+		<English>The civic of Dawnlight Communion, open only while it is your State religion. Each Holy Shrine gives +1 [ICON_HAPPY] in its city. Every city has +1 [ICON_HAPPY] while the Armageddon counter is under 20. The Armageddon counter rises 25% slower.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_VIGIL_OF_DAWN_STRATEGY</Tag>
+		<English>The Vigil keeps the lamps lit and the dark at bay. It buys you time, and the happiness fades once the counter reaches 20.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS</Tag>
+		<English>Rule of Cinders</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_PEDIA</Tag>
+		<English>The civic of the Cult of the Hollow Sun, open only while it is your State religion. You can hurry production by sacrificing population. Each Blasphemous Altar gives +1 [ICON_HAPPY] in its city. The Armageddon counter rises 25% faster.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_STRATEGY</Tag>
+		<English>The Rule of Cinders spends people and time freely. The faster the counter climbs, the sooner the Hellspawn come.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD</Tag>
+		<English>Ley Concord</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_PEDIA</Tag>
+		<English>The civic of the Keepers of the Wellspring, open only while it is your State religion. Each Ley Well gives +4 mana, for 10 in all, and +5 [ICON_GOLD] a turn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_STRATEGY</Tag>
+		<English>The Concord pays best to a realm with many Ley Wells, and its upkeep is high.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES</Tag>
+		<English>Cycle of Ages</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_PEDIA</Tag>
+		<English>The civic of the Eternal Wheel, open only while it is your State religion. Every city gets +10% culture (Legacy), +10% Great Person births and +1 [ICON_HEALTHY].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CYCLE_OF_AGES_STRATEGY</Tag>
+		<English>The Cycle turns slowly but brings great minds back again and again.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL</Tag>
+		<English>Oath of the Anvil</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_PEDIA</Tag>
+		<English>The civic of the Flamebound Covenant, open only while it is your State religion. Mines and Quarries give +1 [ICON_PRODUCTION].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_STRATEGY</Tag>
+		<English>The Oath rewards a realm with many Mines and Quarries.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY</Tag>
+		<English>Edict of Harmony</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_PEDIA</Tag>
+		<English>The civic of the Order of the Harmonious Scroll, open only while it is your State religion. City maintenance is 25% lower (both the distance and the number-of-cities costs). Every other civilization's attitude toward you is +2 while this civic is active.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_STRATEGY</Tag>
+		<English>The Edict makes a wide realm cheaper to hold, and it costs little to keep.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES</Tag>
+		<English>Covenant of Tides</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_PEDIA</Tag>
+		<English>The civic of the Way of the Hidden Current, open only while it is your State religion. Every city has +1 trade route. Each Tidehaven gives +1 [ICON_HAPPY] in its city.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COVENANT_OF_TIDES_STRATEGY</Tag>
+		<English>The Covenant favors coasts and rivers where trade flows freely.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_THEOCRACY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]+1 [ICON_HAPPY] in every city while the Armageddon counter is under 20[NEWLINE][ICON_BULLET]The Armageddon counter rises 25% slower[NEWLINE][ICON_BULLET]Needs Dawnlight Communion as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULE_OF_CINDERS_AOA_HELP</Tag>
+		<English>[ICON_BULLET]The Armageddon counter rises 25% faster[NEWLINE][ICON_BULLET]Needs the Cult of the Hollow Sun as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LEY_CONCORD_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Each Ley Well gives +4 mana (10 in all) and +5 [ICON_GOLD] a turn[NEWLINE][ICON_BULLET]Needs the Keepers of the Wellspring as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ORGANIZED_RELIGION_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Eternal Wheel as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OATH_OF_THE_ANVIL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Flamebound Covenant as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_EDICT_OF_HARMONY_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Every other civilization's attitude toward you +2[NEWLINE][ICON_BULLET]Needs the Order of the Harmonious Scroll as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACIFISM_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Needs the Way of the Hidden Current as your State religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DESPOTISM_PEDIA</Tag>
+		<English>Before crowns and councils, the realm kept the memory of the Elders. Their old lore still stirs the Veil, and a little mana gathers to those who remember.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DESPOTISM_AOA_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_PEDIA</Tag>
+		<English>Every village keeps its own fires and its own skills. The first works of a young realm rise quickly when the hearths are tended.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Finishing an Elder Artifact, Tithe Post or Mudder's Hut returns 30% of its cost as [ICON_PRODUCTION] toward the city's next build</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW</Tag>
+		<English>Way of the Bow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_PEDIA</Tag>
+		<English>The realm trains its young to the bow from childhood. Its archers are drilled before they ever see a war.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BOW_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Archer units get the Way of the Bow promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE</Tag>
+		<English>Way of the Blade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_PEDIA</Tag>
+		<English>Steel is the realm's first answer. Every village keeps a training yard, and every blade is sworn before it is drawn.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_BLADE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Melee units get the Way of the Blade promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE</Tag>
+		<English>Way of the Horse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_PEDIA</Tag>
+		<English>The realm breeds riders as other lands breed farmers. Its horsemen learn the saddle before they learn to walk.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_HORSE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Mounted units get the Way of the Horse promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL</Tag>
+		<English>Way of the Faithful</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_PEDIA</Tag>
+		<English>Faith marches with the realm's armies. Its clerics, paladins and missionaries are trained in the temples from youth.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FAITHFUL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Religious units get the Way of the Faithful promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF</Tag>
+		<English>Way of the Staff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_PEDIA</Tag>
+		<English>The realm's war is fought with mana. Its mages and Aegis are schooled in the colleges before they are sent to battle.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_STAFF_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Magical units get the Way of the Staff promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE</Tag>
+		<English>Way of Fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_PEDIA</Tag>
+		<English>Fire Powder has changed the realm's wars. Its gunners are drilled in volleys until the smoke is second nature.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_STRATEGY</Tag>
+		<English>Each realm begins in its own Way. Leave it without its technology and you cannot return until you learn it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WAY_FIRE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]New Gunpowder units get the Way of Fire promotion (+10% [ICON_STRENGTH])</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL</Tag>
+		<English>Nexus Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_PEDIA</Tag>
+		<English>A pact with the power of the Celestial Nexus. The realm's mages draw first on Celestial mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_STRATEGY</Tag>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_CELESTIAL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Celestial spells cost 25% less[NEWLINE][ICON_BULLET]Celestial Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE</Tag>
+		<English>Fountain Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_PEDIA</Tag>
+		<English>A pact with the power of the Life Fountain. The realm's mages draw first on Life mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_STRATEGY</Tag>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_LIFE_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Life spells cost 25% less[NEWLINE][ICON_BULLET]Life Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND</Tag>
+		<English>Mirror Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_PEDIA</Tag>
+		<English>A pact with the power of the Mind Mirror. The realm's mages draw first on Mind mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_STRATEGY</Tag>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_MIND_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Mind spells cost 25% less[NEWLINE][ICON_BULLET]Mind Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT</Tag>
+		<English>Gate Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_PEDIA</Tag>
+		<English>A pact with the power of the Spirit Gate. The realm's mages draw first on Spirit mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_STRATEGY</Tag>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_SPIRIT_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Spirit spells cost 25% less[NEWLINE][ICON_BULLET]Spirit Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL</Tag>
+		<English>Convergence Pact</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_PEDIA</Tag>
+		<English>A pact with the power of the Primal Convergence. The realm's mages draw first on Primal mana, and the Ley Wells of that source answer them best.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_STRATEGY</Tag>
+		<English>Each realm begins in the pact of its own source. Change pacts to follow the sources you hold.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_PRIMAL_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Primal spells cost 25% less[NEWLINE][ICON_BULLET]Primal Ley Wells +1 [ICON_FOOD], +1 [ICON_PRODUCTION], +1 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES</Tag>
+		<English>Pact of Rites</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_PEDIA</Tag>
+		<English>The realm binds itself to the great rituals rather than to any one source. Rituals cast under the pact raise their prices by half as much, though no source's spells or Ley Wells are strengthened.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_STRATEGY</Tag>
+		<English>Take it when you plan to cast many rituals. While it lasts, no source pact strengthens your spells or Ley Wells.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACT_RITES_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Ritual cost increase reduced by 5</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST</Tag>
+		<English>Ash Harvest</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_PEDIA</Tag>
+		<English>Where others see ruin, the realm sees ore. Its engineers sift the ash for metal and sell what they find.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_STRATEGY</Tag>
+		<English>Take it when ash covers much of your land.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASH_HARVEST_AOA_HELP</Tag>
+		<English>[ICON_BULLET]Ash in your borders: +2 [ICON_PRODUCTION], +3 [ICON_COMMERCE]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEATURE_FALLOUT_PEDIA</Tag>
+		<English>Ash from the Armageddon has buried this land. An Ashfall tile always yields 1 [ICON_PRODUCTION] and 1 [ICON_COMMERCE] and no [ICON_FOOD], whatever lies beneath. It costs 2 moves to cross, harms the health of nearby cities, and nothing can be built on it until it is scrubbed. Under Ash Harvest, ash in your borders yields 3 [ICON_PRODUCTION] and 4 [ICON_COMMERCE].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_BOW</Tag>
+		<English>Way of the Bow</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_BLADE</Tag>
+		<English>Way of the Blade</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_HORSE</Tag>
+		<English>Way of the Horse</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_FAITHFUL</Tag>
+		<English>Way of the Faithful</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_STAFF</Tag>
+		<English>Way of the Staff</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WAY_FIRE</Tag>
+		<English>Way of Fire</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_FYRDWELL</Tag>
+		<English>Fyrdwell</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_FYRDWELL_PEDIA</Tag>
+		<English>The Fyrdwell are the riders of the Sylvalon groves: wardens who patrol the forest roads on swift elk, bow in hand. Every Fyrdwell is sworn to the Life Fountains, and each carries a little of their light, enough to close the wounds of the companions riding beside them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_FYRDWELL_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Fyrdwell[COLOR_REVERT], the Sylvalon replacement for the [COLOR_UNIT_TEXT]Wind Rider[COLOR_REVERT], fights as an archery unit and can heal its stack with Mending Light. Use it to raid and to keep a strike force on its feet.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_FYRDWELL_HELP</Tag>
+		<English>[ICON_BULLET]Counts as an archery unit[NEWLINE][ICON_BULLET]Casts Mending Light (Life I)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_BOAR_RIDER</Tag>
+		<English>Boar Rider</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_BOAR_RIDER_PEDIA</Tag>
+		<English>No horse will carry a dwarf in full plate up a mountain road, so the clans of Irengoth ride the great tusked boars of the deep valleys instead. A charging Boar Rider is a wall of bristle, iron and bad temper, and the dragon slayers of Irengoth trust it to break any line that stands before them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_BOAR_RIDER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Boar Rider[COLOR_REVERT], the Irengoth replacement for the [COLOR_UNIT_TEXT]War Behemoth[COLOR_REVERT], hits as hard and moves twice as far. It needs Wildboar instead of Mammoth Tusk. Use it to run down mounted raiders.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_DRAGONHOLD</Tag>
+		<English>Dragonhold</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_DRAGONHOLD_PEDIA</Tag>
+		<English>The Dragonholds of Irengoth were cut into the living rock to outlast the wyrms that once burned the dwarven halls. Their walls are thick enough to shrug off dragonfire, and in their deep yards the clan engineers build the great bolt-throwers that brought the dragons down.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_DRAGONHOLD_STRATEGY</Tag>
+		<English>The Irengoth Stronghold. It never wears down, and siege units trained there start with +5 experience.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_DRAGONHOLD_HELP</Tag>
+		<English>[ICON_BULLET]Never wears down</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_MONK_HELP</Tag>
+		<English>[ICON_BULLET]Casts Meditate (25 mana): the city it stands in gets +10% [ICON_RESEARCH] while it stays there</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MONK_STUDY</Tag>
+		<English>Meditation</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MONK_STUDY_PEDIA</Tag>
+		<English>Left by a Shaolin Monk's Meditate: +10% research in this city while a meditating Monk stays here. It cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_MONK_STUDY_HELP</Tag>
+		<English>From a Shaolin Monk meditating here, while it stays</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_PAVILION</Tag>
+		<English>Pavilion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_PAVILION_PEDIA</Tag>
+		<English>Sianyun builds its stages in the open air: wide pavilions among the gardens, where the monks practice their forms at dawn, scholars debate under the eaves at noon, and the players perform the old legends at dusk.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_PAVILION_STRATEGY</Tag>
+		<English>The Sianyun Bardstage, with +1 health and +1 research.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DIPLOMATIC</Tag>
+		<English>Diplomatic</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DIPLOMATIC_SHORT</Tag>
+		<English>Dip</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DIPLOMATIC_HELP</Tag>
+		<English>[ICON_BULLET]+2 attitude from every civilization[NEWLINE][ICON_BULLET]+1 Legacy and +1 [ICON_GOLD] in every city for each Open Borders agreement</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VEIL_KEEPER</Tag>
+		<English>Veil Keeper</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VEIL_KEEPER_PEDIA</Tag>
+		<English>The Veil Keepers are Ithilari marksmen sworn to guard the wounded Veil. Their oath binds them to it: the calmer the Veil, the steadier their aim, and when the Hellspawn come through it, the Keepers are the first to meet them.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VEIL_KEEPER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Veil Keeper[COLOR_REVERT], the Ithilari replacement for the [COLOR_UNIT_TEXT]Boltcaster[COLOR_REVERT], is strongest while the Armageddon counter is low and hits Hellspawn harder. Each one can Mend the Veil once.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VEIL_KEEPER_HELP</Tag>
+		<English>[ICON_BULLET]Starts with Veilsworn[NEWLINE][ICON_BULLET]Mend the Veil once: Armageddon counter -2, no mana</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN</Tag>
+		<English>Veilsworn</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_ACADEMY</Tag>
+		<English>Elder Academy</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_ACADEMY_PEDIA</Tag>
+		<English>The Elder Academies are the heart of Ithilar: halls of study where the Heirs piece together the lost lore of the Elders. Their work goes well while the Veil is calm and falters as the world slides toward ruin.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_ACADEMY_STRATEGY</Tag>
+		<English>The Ithilari Mage College. Its research bonus follows the Armageddon counter.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_ACADEMY_HELP</Tag>
+		<English>[ICON_BULLET]Research depends on the Armageddon counter: +45% [ICON_RESEARCH] at 0, +35% at 20, +20% at 40, falling to none at 100</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_LORE</Tag>
+		<English>Elder Lore</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_LORE_HELP</Tag>
+		<English>The Elder Academy's research bonus at the current Armageddon counter</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ELDER_LORE_PEDIA</Tag>
+		<English>Shows the Elder Academy's research bonus for the current Armageddon counter. It cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_OPEN_DOORS</Tag>
+		<English>Open Doors</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_OPEN_DOORS_HELP</Tag>
+		<English>Diplomatic: +1 Legacy and +1 [ICON_GOLD] for each Open Borders agreement</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_OPEN_DOORS_PEDIA</Tag>
+		<English>From the Diplomatic trait: +1 Legacy and +1 crown in this city for each Open Borders agreement. It cannot be built.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_HELP</Tag>
+		<English>[ICON_BULLET]Up to +25% [ICON_STRENGTH] while the Armageddon counter is low: +25% at 0, falling every 10 to none at 100</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_0</Tag>
+		<English>Veil Strength +25%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_1</Tag>
+		<English>Veil Strength +23%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_2</Tag>
+		<English>Veil Strength +20%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_3</Tag>
+		<English>Veil Strength +18%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_4</Tag>
+		<English>Veil Strength +15%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_5</Tag>
+		<English>Veil Strength +13%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_6</Tag>
+		<English>Veil Strength +10%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_7</Tag>
+		<English>Veil Strength +8%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_8</Tag>
+		<English>Veil Strength +5%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VEILSWORN_9</Tag>
+		<English>Veil Strength +3%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER</Tag>
+		<English>Voidbringer</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_2</Tag>
+		<English>Voidbringer II</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_3</Tag>
+		<English>Voidbringer III</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_PEDIA</Tag>
+		<English>Voidbringers are the Voidhold's witches of war, who carry the touch of the Great Dark into battle and break the walls that stand against it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Voidbringer[COLOR_REVERT] line, the Voidhold replacement for the [COLOR_UNIT_TEXT]Soulmauls[COLOR_REVERT], is 1 stronger, starts with City Raider I and Void-Touched, and grows stronger as the Armageddon counter climbs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_2_PEDIA</Tag>
+		<English>Voidbringers are the Voidhold's witches of war, who carry the touch of the Great Dark into battle and break the walls that stand against it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Voidbringer[COLOR_REVERT] line, the Voidhold replacement for the [COLOR_UNIT_TEXT]Soulmauls[COLOR_REVERT], is 1 stronger, starts with City Raider I and Void-Touched, and grows stronger as the Armageddon counter climbs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_3_PEDIA</Tag>
+		<English>Voidbringers are the Voidhold's witches of war, who carry the touch of the Great Dark into battle and break the walls that stand against it.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_3_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Voidbringer[COLOR_REVERT] line, the Voidhold replacement for the [COLOR_UNIT_TEXT]Soulmauls[COLOR_REVERT], is 1 stronger, starts with City Raider I and Void-Touched, and grows stronger as the Armageddon counter climbs.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AOA_VOIDBRINGER_HELP</Tag>
+		<English>[ICON_BULLET]Starts with City Raider I and Void-Touched</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED</Tag>
+		<English>Void-Touched</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_HELP</Tag>
+		<English>[ICON_BULLET]Up to +25% [ICON_STRENGTH] while the Armageddon counter is high: +1% at 50, rising every 10 to +25% at 150</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_0</Tag>
+		<English>Void Strength +1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_1</Tag>
+		<English>Void Strength +3%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_2</Tag>
+		<English>Void Strength +6%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_3</Tag>
+		<English>Void Strength +8%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_4</Tag>
+		<English>Void Strength +11%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_5</Tag>
+		<English>Void Strength +13%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_6</Tag>
+		<English>Void Strength +15%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_7</Tag>
+		<English>Void Strength +18%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_8</Tag>
+		<English>Void Strength +20%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_9</Tag>
+		<English>Void Strength +23%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_AOA_VOIDTOUCHED_10</Tag>
+		<English>Void Strength +25%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ABYSSAL_OBELISK</Tag>
+		<English>Abyssal Obelisk</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ABYSSAL_OBELISK_PEDIA</Tag>
+		<English>A black spire raised to call What Lies Beyond into the world. The Voidhold's Abyssal Obelisks hum with the voice of the Great Dark, and those trained in their shadow carry its touch.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ABYSSAL_OBELISK_STRATEGY</Tag>
+		<English>The Voidhold Blasphemous Altar: units trained here are Void-Touched.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_ABYSSAL_OBELISK_HELP</Tag>
+		<English>[ICON_BULLET]+1 mana per turn[NEWLINE][ICON_BULLET]When built: Armageddon counter +3, the city loses 1 population, and a Soulpike appears[NEWLINE][ICON_BULLET]Allows Soulpikes and Voidbringers[NEWLINE][ICON_BULLET]A city cannot have both an Altar and a Holy Shrine</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VOIDTOUCHED</Tag>
+		<English>Void-Touched</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VOIDTOUCHED_SHORT</Tag>
+		<English>Void</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VOIDTOUCHED_HELP</Tag>
+		<English>[ICON_BULLET]Your actions that raise the Armageddon counter raise it twice as much[NEWLINE][ICON_BULLET]-50% war weariness</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_VOID_CALM</Tag>
+		<English>Void Calm</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_VOID_CALM_HELP</Tag>
+		<English>Void-Touched: -50% war weariness</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AOA_VOID_CALM_PEDIA</Tag>
+		<English>From the Void-Touched trait: -50% war weariness, kept in the capital. It cannot be built.</English>
+	</TEXT>
+</Civ4GameText>
