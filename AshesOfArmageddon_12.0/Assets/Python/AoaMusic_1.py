@@ -19,6 +19,7 @@ gc = CyGlobalContext()
 
 # Songs that fit the mod: the ancient, classical, medieval and renaissance soundtracks. The industrial and modern
 # pieces (Brahms, Dvorak, John Adams and so on) are left out.
+# 12.0: only the songs that are played (the unplayed Civ songs are gone; Northmen, Allegri and Sheppard open Unbowed)
 PLAYLIST = [
 	("AS2D_UNDER_COVER_NIGHT", u"Under Cover of Night"),
 	("AS2D_SOLAR_SAILER", u"Solar Sailer"),
@@ -37,29 +38,21 @@ PLAYLIST = [
 	("AS2D_ENIGMA_ABSOLUTE", u"Enigma of the Absolute"),
 	("AS2D_UNDA", u"Unda"),
 	("AS2D_ANDRO", u"Andro"),
-	("AS2D_AOE_CLASSIC_1", u"Conquest"), ("AS2D_AOE_CLASSIC_2", u"Awakening Spirits"),
-	("AS2D_AOE_CLASSIC_3", u"Dawn of a New Age"), ("AS2D_AOE_CLASSIC_4", u"The Wind Gods"),
-	("AS2D_AOE_CLASSIC_5", u"The Emergence"), ("AS2D_AOE_CLASSIC_6", u"The Journey"),
-	("AS2D_AOE_CLASSIC_7", u"A New Day"), ("AS2D_AOE_CLASSIC_8", u"Egyptian Hymn"),
-	("AS2D_AOE_CLASSIC_9", u"The Capture"), ("AS2D_AOE_CLASSIC_10", u"New Technology"),
-	("AS2D_ANCIENT_SOUNDTRACK_1", u"Ancient Theme I"), ("AS2D_ANCIENT_SOUNDTRACK_2", u"Ancient Theme II"),
-	("AS2D_ANCIENT_SOUNDTRACK_3", u"Ancient Theme III"), ("AS2D_ANCIENT_SOUNDTRACK_4", u"Ancient Theme IV"),
+	("AS2D_AOE_CLASSIC_1", u"Conquest"),
+	("AS2D_AOE_CLASSIC_2", u"Awakening Spirits"),
+	("AS2D_AOE_CLASSIC_3", u"Dawn of a New Age"),
+	("AS2D_AOE_CLASSIC_4", u"The Wind Gods"),
+	("AS2D_AOE_CLASSIC_5", u"The Emergence"),
+	("AS2D_AOE_CLASSIC_6", u"The Journey"),
+	("AS2D_AOE_CLASSIC_7", u"A New Day"),
+	("AS2D_AOE_CLASSIC_8", u"Egyptian Hymn"),
+	("AS2D_AOE_CLASSIC_9", u"The Capture"),
+	("AS2D_AOE_CLASSIC_10", u"New Technology"),
 	("AS2D_SONG_VIKING", u"Northmen"),
-	("AS2D_SONG_ROME", u"Legions"), ("AS2D_SONG_PELOPONNESIAN", u"Peloponnesian"),
-	("AS2D_SONG_CIV_III_MID_ROME", u"Old Empire"), ("AS2D_SONG_CIV_III_ANC_EUROPE", u"Ancient Forests"),
-	("AS2D_SONG_CIV_III_ANC_ROME", u"Ancient Marble"), ("AS2D_SONG_CIV_III_MID_EUROPE", u"Middle Kingdoms"),
-	("AS2D_SONG_CIV_III_MOD_CELTIC", u"Celtic Hills"), ("AS2D_SONG_CONQUESTS_FANTASY1", u"Fantasy I"),
-	("AS2D_SONG_CONQUESTS_FANTASY2", u"Fantasy II"), ("AS2D_SONG_CONQUESTS_ROMAN", u"Roman Conquest"),
-	("AS2D_SONG_DIP_EC_EARLY_PEACE", u"Eastern Peace"), ("AS2D_SONG_DIP_EC_EARLY_WAR", u"Eastern War"),
-	("AS2D_SONG_DIP_EU_LATE_PEACE", u"Western Peace"), ("AS2D_SONG_DIP_EU_LATE_WAR", u"Western War"),
-	("AS2D_SONG_DIP_GR_EARLY_PEACE", u"Southern Peace"), ("AS2D_SONG_BARBARIAN", u"Barbarian"),
-	("AS2D_SONG_DIP_GR_EARLY_WAR", u"Southern War"), ("AS2D_ALLEGRI_MISERERE", u"Allegri: Miserere"),
-	("AS2D_ANONYMOUS_AY_SANTA_MARIA", u"Ay Santa Maria"), ("AS2D_BRUMEL_GLORIA", u"Brumel: Gloria"),
-	("AS2D_CHANT_DEUS", u"Chant: Deus"), ("AS2D_CHANT_LAUDATE", u"Chant: Laudate"),
-	("AS2D_CHANT_REGEN", u"Chant: Regina"), ("AS2D_DESPREZ_LAMENT", u"Desprez: Lament"),
-	("AS2D_LASSUS_ALMA_REDEMPTORIS", u"Lassus: Alma Redemptoris"), ("AS2D_OCKEGHEM_INTEMERATA", u"Ockeghem: Intemerata"),
-	("AS2D_OCKEGHEM_KYRIE", u"Ockeghem: Kyrie"), ("AS2D_PALESTRINA_CREDO", u"Palestrina: Credo"),
-	("AS2D_PALESTRINA_GLORIA", u"Palestrina: Gloria"), ("AS2D_SHEPPARD_MEDIA_VITA", u"Sheppard: Media Vita")]
+	("AS2D_SONG_CIV_III_ANC_EUROPE", u"Ancient Forests"),
+	("AS2D_SONG_CONQUESTS_FANTASY1", u"Fantasy I"),
+	("AS2D_ALLEGRI_MISERERE", u"Allegri: Miserere"),
+	("AS2D_SHEPPARD_MEDIA_VITA", u"Sheppard: Media Vita")]
 
 FIRST_SONG = "AS2D_AOE_CLASSIC_1"   # 10.18: Conquest opens every game
 
@@ -117,41 +110,10 @@ SONG_FILES = {
 	"AS2D_AOE_CLASSIC_8": "Sounds/AgeOfEmpires/AoeClassic8_1",
 	"AS2D_AOE_CLASSIC_9": "Sounds/AgeOfEmpires/AoeClassic9_1",
 	"AS2D_AOE_CLASSIC_10": "Sounds/AgeOfEmpires/AoeClassic10_1",
-	"AS2D_ANCIENT_SOUNDTRACK_1": "Sounds/Soundtrack/Classical/AncientSoundtrack1",
-	"AS2D_ANCIENT_SOUNDTRACK_2": "Sounds/Soundtrack/Classical/AncientSoundtrack2",
-	"AS2D_ANCIENT_SOUNDTRACK_3": "Sounds/Soundtrack/Classical/AncientSoundtrack3",
-	"AS2D_ANCIENT_SOUNDTRACK_4": "Sounds/Soundtrack/Classical/AncientSoundtrack4",
-	"AS2D_SONG_ALEXANDER": "Sounds/Soundtrack/Rune/Alexander",
 	"AS2D_SONG_VIKING": "Sounds/Soundtrack/Viking",
-	"AS2D_SONG_ROME": "Sounds/Soundtrack/Rome",
-	"AS2D_SONG_PELOPONNESIAN": "Sounds/Soundtrack/Peloponnesian",
-	"AS2D_SONG_CIV_III_MID_ROME": "Sounds/Soundtrack/CivIIIMidRome",
 	"AS2D_SONG_CIV_III_ANC_EUROPE": "Sounds/Soundtrack/CivIIIAncEurope",
-	"AS2D_SONG_CIV_III_ANC_ROME": "Sounds/Soundtrack/CivIIIAncRome",
-	"AS2D_SONG_CIV_III_MID_EUROPE": "Sounds/Soundtrack/CivIIIMidEurope",
-	"AS2D_SONG_CIV_III_MOD_CELTIC": "Sounds/Soundtrack/CivIIIModCeltic",
 	"AS2D_SONG_CONQUESTS_FANTASY1": "Sounds/Soundtrack/ConquestsFantasy1",
-	"AS2D_SONG_CONQUESTS_FANTASY2": "Sounds/Soundtrack/ConquestsFantasy2",
-	"AS2D_SONG_CONQUESTS_ROMAN": "Sounds/Soundtrack/ConquestsRoman",
-	"AS2D_SONG_DIP_EC_EARLY_PEACE": "Sounds/Soundtrack/DipECEarlyPeace",
-	"AS2D_SONG_DIP_EC_EARLY_WAR": "Sounds/Soundtrack/DipECEarlyWar",
-	"AS2D_SONG_DIP_EU_LATE_PEACE": "Sounds/Soundtrack/DipEuLatePeace",
-	"AS2D_SONG_DIP_EU_LATE_WAR": "Sounds/Soundtrack/DipEuLateWar",
-	"AS2D_SONG_DIP_GR_EARLY_PEACE": "Sounds/Soundtrack/DipGREarlyPeace",
-	"AS2D_SONG_BARBARIAN": "Sounds/Soundtrack/Barbarian",
-	"AS2D_SONG_DIP_GR_EARLY_WAR": "Sounds/Soundtrack/DipGREarlyWar",
 	"AS2D_ALLEGRI_MISERERE": "Sounds/Soundtrack/Medieval/AllegriMiserere",
-	"AS2D_ANONYMOUS_AY_SANTA_MARIA": "Sounds/Soundtrack/Medieval/AnonymousAySantaMaria",
-	"AS2D_BRUMEL_GLORIA": "Sounds/Soundtrack/Medieval/BrumelGloria",
-	"AS2D_CHANT_DEUS": "Sounds/Soundtrack/Medieval/ChantDeus",
-	"AS2D_CHANT_LAUDATE": "Sounds/Soundtrack/Medieval/ChantLaudate",
-	"AS2D_CHANT_REGEN": "Sounds/Soundtrack/Medieval/ChantRegen",
-	"AS2D_DESPREZ_LAMENT": "Sounds/Soundtrack/Medieval/DesprezLament",
-	"AS2D_LASSUS_ALMA_REDEMPTORIS": "Sounds/Soundtrack/Medieval/LassusAlmaRedemptorisMater",
-	"AS2D_OCKEGHEM_INTEMERATA": "Sounds/Soundtrack/Medieval/OckeghemIntemerata",
-	"AS2D_OCKEGHEM_KYRIE": "Sounds/Soundtrack/Medieval/OckeghemKyrie",
-	"AS2D_PALESTRINA_CREDO": "Sounds/Soundtrack/Medieval/PalestrinaCredo",
-	"AS2D_PALESTRINA_GLORIA": "Sounds/Soundtrack/Medieval/PalestrinaGloria",
 	"AS2D_SHEPPARD_MEDIA_VITA": "Sounds/Soundtrack/Medieval/SheppardMediaVita",
 }
 _len = {}
@@ -322,35 +284,6 @@ def _stopLeftover():
 				_log("could not stop the song left playing from before")
 			_saveHandle(-1)
 		return
-
-# 10.18: outside Unbowed every song plays from the start; later eras' songs come later in each pass.
-SONG_ERA_CLASSICAL = ("AS2D_SONG_ALEXANDER", "AS2D_SONG_ROME", "AS2D_SONG_PELOPONNESIAN", "AS2D_SONG_CIV_III_MID_ROME",
-	"AS2D_SONG_CONQUESTS_ROMAN", "AS2D_SONG_DIP_GR_EARLY_PEACE", "AS2D_SONG_DIP_GR_EARLY_WAR",
-	"AS2D_SONG_DIP_EC_EARLY_PEACE", "AS2D_SONG_DIP_EC_EARLY_WAR")
-SONG_ERA_MEDIEVAL = ("AS2D_SONG_CIV_III_MID_EUROPE", "AS2D_SONG_DIP_EU_LATE_PEACE", "AS2D_SONG_DIP_EU_LATE_WAR",
-	"AS2D_ALLEGRI_MISERERE", "AS2D_ANONYMOUS_AY_SANTA_MARIA", "AS2D_BRUMEL_GLORIA",
-	"AS2D_DESPREZ_LAMENT", "AS2D_LASSUS_ALMA_REDEMPTORIS",
-	"AS2D_OCKEGHEM_INTEMERATA", "AS2D_OCKEGHEM_KYRIE", "AS2D_PALESTRINA_CREDO",
-	"AS2D_PALESTRINA_GLORIA",
-	"AS2D_SHEPPARD_MEDIA_VITA")
-
-SONG_ERA_RENAISSANCE = ("AS2D_UNDER_COVER_NIGHT", "AS2D_SOLAR_SAILER")    # 10.18: join in the Renaissance era
-
-def songEra(sid):
-	"Where a song falls in the playlist: 0 Ancient, 1 Classical, 2 Medieval, 3 Renaissance (played in that order, shuffled within each)."
-	if sid in SONG_ERA_RENAISSANCE:
-		return 3
-	if sid in SONG_ERA_CLASSICAL:
-		return 1
-	if sid in SONG_ERA_MEDIEVAL:
-		return 2
-	return 0
-
-def _era():
-	try:
-		return gc.getPlayer(gc.getGame().getActivePlayer()).getCurrentEra()
-	except:
-		return 9
 
 def _standardOrder(opening, skip):
 	# the 10 AoE songs first, in track order, then Fantasy I and Ancient Forests, then Under Cover of Night,

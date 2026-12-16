@@ -50,21 +50,21 @@ SPELL_INDEX = {}
 for _i in range(len(SPELLS)):
 	SPELL_INDEX[SPELLS[_i][0]] = _i
 SPELL_HELP = {
-	"mending": "Fully heals every unit of yours on this tile.",
+	"mending": "Fully heals the 5 most damaged units of yours on this tile.",
 	"harvest": "The city this unit stands in gains 1 population.",
 	"sanctuary": "Fully heals every unit you own.",
 	"starchild": "Summons a Star Child on this tile: strength 4, 2 moves. It stays for good and costs upkeep like any unit.",
-	"starfall": "Every enemy unit on the strongest adjacent enemy stack loses 20% of its health (Gunpowder units 25%). Can kill.",
+	"starfall": "The 3 strongest enemy units on the strongest adjacent enemy stack lose 20% of their health (Gunpowder units 25%). Can kill.",
 	"gate": "Sends every unit of yours on this tile to a tile you have explored (land units to land, ships to water). Not into the lands of a civ you are at war with or have no Open Borders with, and not onto enemy units. They arrive unable to move or attack until your next turn.",
 	"mindshare": "+2 experience to every unit of yours on this tile.",
-	"insight": "The city this unit stands in gets +25% research for 5 turns. Casting it again there restarts the 5 turns.",
+	"insight": "The city this unit stands in gets +25% research for 10 turns. Casting it again there restarts the 10 turns.",
 	"dominate": "Takes control of one adjacent enemy unit (not heroes or units that cannot fight). Chance to fail: 5% + 1% per point of the target's strength, at most 40%. A unit can hold only one dominated unit at a time.",
 	"shift": "Every unit of yours on this tile gains Spirit Shift (+10% defense in cities, on hills and in forest and jungle). Once per unit.",
 	"ghost": "Every unit of yours on this tile gains Ghost Step (+1 move, for good). Once per unit.",
 	"ancestors": "Two Ancestor Spirits appear on this tile for 5 turns. Strength 10, +1 each time this unit has called them before, at most 30. Cannot be cast again while they remain.",
 	"earthshake": "Lowers the defenses of an adjacent enemy city by 12%. If two are adjacent, hits the one with the most defense left.",
-	"flameball": "Hits up to 8 units on an adjacent enemy stack you choose for 25% of their health each (Gunpowder units 31%). Can kill. The caster is not hurt.",
-	"worldbreaker": "Every adjacent enemy unit loses 30% of its health (Gunpowder units 37%; can kill), and every adjacent enemy city's defenses drop to 0.",
+	"flameball": "Hits the 2 strongest units on an adjacent enemy stack you choose for 25% of their health each (Gunpowder units 31%). Can kill. The caster is not hurt.",
+	"worldbreaker": "The 8 strongest adjacent enemy units lose 30% of their health (Gunpowder units 37%; can kill), and every adjacent enemy city's defenses drop to 0.",
 	"devotion": "Every unit of yours on this tile gains Devoted (+5% strength). Once per unit.",
 	"lightning": "The strongest enemy unit on a tile up to 2 away that you choose loses 30% of its health (Gunpowder units 37%). Can kill. Uses this unit's attack.",
 	"mendveil": "Lowers the Armageddon counter by 2. Each Veil Keeper can do this once. Costs no mana.",
@@ -72,6 +72,10 @@ SPELL_HELP = {
 	"shadow": "This Shadow Rider turns invisible: only Scouts and Explorers next to it can see it. It cannot attack or pillage while in shadow; Leave Shadow (free) makes it visible again."}
 WARD_CUT = 25           # 10.16: Ward Line
 HELL_GUNS = ("UNIT_HELLSPAWN_MUSKETMAN", "UNIT_HELLSPAWN_RIFLEMAN", "UNIT_HELLSPAWN_INFANTRY")   # 10.16: Hellspawn type, still gunpowder for spells
+MENDING_MAX = 5
+STARFALL_MAX = 3          # 12.0: most units each damage spell hits
+FLAMEBALL_MAX = 2
+WORLDBREAKER_MAX = 8
 GUN_MAGIC = 25            # 10.1: Starfall, Flameball and Worldbreaker do this much more damage to Gunpowder units
 DEVOTED = "PROMOTION_DEVOTED"
 STAR_WAND = "PROMOTION_STAR_WAND"
@@ -116,7 +120,7 @@ ANCESTOR = "UNIT_AOA_ANCESTOR_SPIRIT"
 SPIRIT_SHIFT = "PROMOTION_SPIRIT_SHIFT"
 GHOST_STEP = "PROMOTION_GHOST_STEP"
 INSIGHT = "BUILDING_AOA_INSIGHT"
-INSIGHT_TURNS = 5
+INSIGHT_TURNS = 10                # 12.0: was 5
 MEDITATE = "BUILDING_AOA_MONK_STUDY"     # 11.17: Sianyun Monk's Meditate, +10% research
 MEDITATE_COST = 25
 ANCESTOR_TURNS = 5
@@ -1323,10 +1327,11 @@ def cast(pUnit, i, target=None):
 
 def doMending(pUnit, d, st, target):
 	n = 0
-	for u in ownUnits(pUnit.plot(), pUnit.getOwner()):
-		if u.getDamage() > 0:
-			u.setDamage(0, -1)
-			n = n + 1
+	hurtUs = [u for u in ownUnits(pUnit.plot(), pUnit.getOwner()) if u.getDamage() > 0]
+	hurtUs.sort(lambda a, b: cmp(b.getDamage(), a.getDamage()))
+	for u in hurtUs[:MENDING_MAX]:      # 12.0: the 5 most damaged only
+		u.setDamage(0, -1)
+		n = n + 1
 	return "Mending Light heals %d unit(s)." % n
 
 def doHarvest(pUnit, d, st, target):
@@ -1384,6 +1389,8 @@ def doStarfall(pUnit, d, st, target):
 	if spellwarded(q, iPlayer, "Starfall"):
 		return ""
 	us = enemyUnits(q, iPlayer)
+	us.sort(lambda a, b: cmp(unitStrength(b), unitStrength(a)))
+	us = us[:STARFALL_MAX]          # 12.0: strongest 3 only
 	for u in us:
 		hurtMagic(u, 20, iPlayer)
 	return "Starfall strikes %d enemy unit(s)." % len(us)
@@ -1591,7 +1598,7 @@ def doFlameball(pUnit, d, st, target):
 		return ""
 	us = enemyUnits(target, iPlayer)
 	us.sort(lambda a, b: cmp(unitStrength(b), unitStrength(a)))
-	us = us[:8]
+	us = us[:FLAMEBALL_MAX]         # 12.0: strongest 2 only (was 8)
 	for u in us:
 		hurtMagic(u, 25, iPlayer)
 	return "Flameball strikes %d enemy unit(s)." % len(us)
@@ -1599,6 +1606,7 @@ def doFlameball(pUnit, d, st, target):
 def doWorldbreaker(pUnit, d, st, target):
 	iPlayer = pUnit.getOwner()
 	n = 0
+	hit = []                        # 12.0: the 8 strongest adjacent enemy units in all, not every one
 	for q in adjacent(pUnit.plot()):
 		us = enemyUnits(q, iPlayer)
 		if not us and not (q.isCity() and atWar(iPlayer, q.getOwner())):
@@ -1606,9 +1614,11 @@ def doWorldbreaker(pUnit, d, st, target):
 		spellFx(q)
 		if us and spellwarded(q, iPlayer, "Worldbreaker"):
 			continue
-		for u in us:
-			hurtMagic(u, 30, iPlayer)
-			n = n + 1
+		hit.extend(us)
+	hit.sort(lambda a, b: cmp(unitStrength(b), unitStrength(a)))
+	for u in hit[:WORLDBREAKER_MAX]:
+		hurtMagic(u, 30, iPlayer)
+		n = n + 1
 	maxD = 100
 	try:
 		maxD = gc.getMAX_CITY_DEFENSE_DAMAGE()

@@ -655,11 +655,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AOA_INSIGHT_PEDIA</Tag>
-		<English>Left by the Mind spell Insight: +25% research in this city for 5 turns. Casting Insight again here restarts the 5 turns. It cannot be built.</English>
+		<English>Left by the Mind spell Insight: +25% research in this city for 10 turns. Casting Insight again here restarts the 10 turns. It cannot be built.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AOA_INSIGHT_HELP</Tag>
-		<English>From the spell Insight, for 5 turns</English>
+		<English>From the spell Insight, for 10 turns</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_LEY_MASTERY_HELP</Tag>

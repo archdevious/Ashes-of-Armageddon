@@ -41,6 +41,18 @@ def aoaName(iTech, iPlayer):
 	return gc.getTechInfo(iTech).getDescription()
 
 AOA_LOST_BUTTON = "Art/Interface/Buttons/TechTree/LostKnowledge_1.dds"
+AOA_CODEX_WIDGET = 7796      # 12.0: the owned Ancient Codex shows its own tooltip (CvGameUtils.getWidgetHelp), saying how it is won on this map
+
+def aoaWidget(iTech, iPlayer):
+	"12.0: the widget for a tech's box, name and icon: hidden Codex none, owned Codex its own tooltip, every other tech the game's."
+	if aoaHidden(iTech, iPlayer):
+		return (WidgetTypes.WIDGET_GENERAL, iTech)
+	try:
+		if gc.getTechInfo(iTech).getType() == "TECH_ANCIENT_CODEX":
+			return (WidgetTypes.WIDGET_PYTHON, AOA_CODEX_WIDGET)
+	except:
+		pass
+	return (WidgetTypes.WIDGET_TECH_TREE, iTech)
 
 # 11.4: each tech's category (the tree is laid out in two rows per category), shown as a colored stripe on its box in the tech screen.
 TECH_CATEGORY = {
@@ -338,10 +350,8 @@ class CvTechChooser:
 			if aoaGone(i):
 				continue
 			bAoaHidden = aoaHidden(i, self.iCivSelected)
-			eAoaWidget = WidgetTypes.WIDGET_TECH_TREE
-			if bAoaHidden:
-				eAoaWidget = WidgetTypes.WIDGET_GENERAL
-			screen.attachPanelAt( "TechList", szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6, iY - 6, self.getXStart() + 6, 12 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, i, -1 )
+			(eAoaWidget, iAoaData) = aoaWidget(i, self.iCivSelected)
+			screen.attachPanelAt( "TechList", szTechRecord, u"", u"", True, False, PanelStyles.PANEL_STYLE_TECH, iX - 6, iY - 6, self.getXStart() + 6, 12 + ( BOX_INCREMENT_HEIGHT * PIXEL_INCREMENT ), eAoaWidget, iAoaData, -1 )
 			screen.setActivation( szTechRecord, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 			screen.hide( szTechRecord )
 			
@@ -371,7 +381,7 @@ class CvTechChooser:
 				szTechString = szTechString + str(gc.getPlayer(self.iCivSelected).getQueuePosition(i)) + ". "
 			szTechString += aoaName(i, self.iCivSelected)
 			szTechString = szTechString + "</font>"
-			screen.setTextAt( szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, eAoaWidget, i, -1 )
+			screen.setTextAt( szTechID, szTechRecord, szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, eAoaWidget, iAoaData, -1 )
 			screen.setActivation( szTechID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 
 			szTechButtonID = "TechButtonID" + str(i)
@@ -379,7 +389,7 @@ class CvTechChooser:
 				screen.addDDSGFCAt( szTechButtonID, szTechRecord, AOA_LOST_BUTTON, iX + 6, iY + 6, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1, False )
 				screen.show( szTechRecord )
 				continue
-			screen.addDDSGFCAt( szTechButtonID, szTechRecord, gc.getTechInfo(i).getButton(), iX + 6, iY + 6, TEXTURE_SIZE, TEXTURE_SIZE, WidgetTypes.WIDGET_TECH_TREE, i, -1, False )
+			screen.addDDSGFCAt( szTechButtonID, szTechRecord, gc.getTechInfo(i).getButton(), iX + 6, iY + 6, TEXTURE_SIZE, TEXTURE_SIZE, eAoaWidget, iAoaData, -1, False )
 
 			fX = X_START
 
@@ -885,10 +895,8 @@ class CvTechChooser:
 					szTechString += str(gc.getPlayer(self.iCivSelected).getResearchTurnsLeft(i, ( gc.getPlayer(self.iCivSelected).getCurrentResearch() == i )))
 					szTechString += ")"
 				szTechString = szTechString + "</font>"
-				eAoaWidget = WidgetTypes.WIDGET_TECH_TREE
-				if aoaHidden(i, self.iCivSelected):
-					eAoaWidget = WidgetTypes.WIDGET_GENERAL
-				screen.setTextAt( szTechID, "TechList", szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, eAoaWidget, i, -1 )
+				(eAoaWidget, iAoaData) = aoaWidget(i, self.iCivSelected)
+				screen.setTextAt( szTechID, "TechList", szTechString, CvUtil.FONT_LEFT_JUSTIFY, iX + 6 + X_INCREMENT, iY + 6, -0.1, FontTypes.SMALL_FONT, eAoaWidget, iAoaData, -1 )
 				screen.setActivation( szTechID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS )
 
 				if ( gc.getTeam(gc.getPlayer(self.iCivSelected).getTeam()).isHasTech(i) ):

@@ -1,9 +1,18 @@
-ASHES OF ARMAGEDDON 11.17 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 12.0 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_11.17". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_11.17"
+Folder name: "AshesOfArmageddon_12.0". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_12.0"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 12.0
+- Fixed: city bars showed the wrong icons at large screen sizes (the big icon sheet still had the miscount fixed in 11.16 for the small one).
+- Fixed: scrubbing Ashfall with a worker left the tile stuck with ash yields.
+- Ancient Codex: once you have it, its tooltip says how it is won on your map (Ashen Spire on the Sundered Realm, the Ashen Hold in Ashen Crossing). The Ashen Crossing capture message now names the Ancient Codex.
+- Spells: Starfall hits the 3 strongest units, Flameball the 2 strongest (was 8), Worldbreaker the 8 strongest adjacent units (was all). Mending Light heals the 5 most damaged units on its tile. Insight lasts 10 turns (was 5).
+- Faithbreaker I and II: +25% each (was 20%).
+- Computer players pick counter promotions for the units of yours they can see: Spellward and Ward Line against mages, Antimage against Aegis, Faithbreaker against Paladins and Clerics, Crusader against unholy units and Hellspawn raiders, Desecrator against holy units.
+- Music: the songs that never played are removed from the playlist.
 
 NEW IN 11.17
 - Dominion of Galdanar: the Citadel of Truth now has every Bardstage effect, plus -25% city maintenance, and Paladins and Radiant Knights trained there start with +4 experience (Forum icon and model). The Radiant Knight uses the Radiant Guard art.

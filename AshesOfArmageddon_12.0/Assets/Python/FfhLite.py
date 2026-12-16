@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "11.17"
+MOD_VERSION        = "12.0"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -4542,10 +4542,22 @@ def placeAshfall(st, p):
 		logError("ashSync")
 	syncMarshalOn(p)
 
-def restoreAfterAshfall(st, p):
+def ashClear(st, p):
+	"12.0: take a tile's ash yields away at once, whether or not the ash is still on it (a worker's scrub tells the mod just before the game removes the ash)."
+	key = (p.getX(), p.getY())
+	ay = st.setdefault('ashy', {})
+	rec = ay.get(key)
+	if rec:
+		_ashApply(key[0], key[1], rec[0], -1)
+		del ay[key]
+
+def restoreAfterAshfall(st, p, bScrub=False):
 	"Called when Ashfall has been removed from a tile: bring back the feature that was under it."
 	try:
-		ashSync(st, p)       # 11.13: take its ash yields away first
+		if bScrub:
+			ashClear(st, p)      # 12.0: a worker's scrub; the ash may still be on the tile right now
+		else:
+			ashSync(st, p)       # 11.13: take its ash yields away first
 	except:
 		logError("ashSync")
 	_restoreAfterAshfall(st, p)
@@ -4575,6 +4587,161 @@ def checkPending(st):
 		p = pMap.plot(x, y)
 		if (not p.isNone()) and p.getFeatureType() == -1 and p.getImprovementType() == -1:
 			setFeature(p, f, v)
+
+# ---- 12.0: computer players pick counter promotions -----------------------------------------------------
+# When a computer unit takes an ordinary level-up promotion, it may get a counter promotion instead, aimed at
+# what it can see of the human players' units (no counting through the fog): Spellward / Ward Line against mages, Antimage against Aegis,
+# Faithbreaker against Paladins and Clerics, Crusader against unholy ones (and Hellspawn raiders in its land),
+# Desecrator against holy ones. It wants about 2 counter units per enemy unit of that kind. Nothing runs per
+# turn: the counts are made only when a computer unit promotes, at most once a turn per player.
+CTR_SWAPPABLE = ("COMBAT1", "COMBAT2", "COMBAT3", "COMBAT4", "COMBAT5", "COMBAT6", "COVER", "SHOCK", "PINCH",
+	"FORMATION", "CHARGE", "AMBUSH", "AMPHIBIOUS", "MARCH", "BLITZ", "COMMANDO", "MEDIC1", "MEDIC2", "MEDIC3",
+	"GUERILLA1", "GUERILLA2", "GUERILLA3", "WOODSMAN1", "WOODSMAN2", "WOODSMAN3", "CITY_RAIDER1", "CITY_RAIDER2",
+	"CITY_RAIDER3", "CITY_GARRISON1", "CITY_GARRISON2", "CITY_GARRISON3", "DRILL1", "DRILL2", "DRILL3", "DRILL4",
+	"BARRAGE1", "BARRAGE2", "BARRAGE3", "ACCURACY", "FLANKING1", "FLANKING2", "SENTRY", "MOBILITY", "TACTICS", "MORALE")
+CTR_PER_ENEMY = 2
+CTR_MAGES = ("UNIT_AOA_APPRENTICE", "UNIT_AOA_ADEPT", "UNIT_AOA_ARCHMAGE")
+_ctrSwap = {}
+_ctrCache = {}
+
+def _ctrIds():
+	if not _ctrSwap:
+		for n in CTR_SWAPPABLE:
+			e = iid("PROMOTION_" + n)
+			if e != -1:
+				_ctrSwap[e] = 1
+		for n in ("AOA_SPELLWARD", "WARD_LINE", "ANTIMAGE1", "ANTIMAGE2", "FAITHBREAKER1", "FAITHBREAKER2", "CRUSADER", "DESECRATOR"):
+			_ctrSwap[n] = iid("PROMOTION_" + n)
+		for n in ("AEGIS", "RELIGIOUS", "PALADIN", "PALADIN_HOLY", "PALADIN_UNHOLY", "RELIGIOUS_HOLY", "RELIGIOUS_UNHOLY", "HELLSPAWN"):
+			_ctrSwap["C_" + n] = iid("UNITCOMBAT_" + n)
+	return _ctrSwap
+
+def _ctrKind(u, ids):
+	"What a unit is, for counters: 'mage', 'aegis', 'holy', 'unholy', 'faith' (neither) or None."
+	try:
+		if gc.getUnitInfo(u.getUnitType()).getType() in CTR_MAGES:
+			return 'mage'
+		c = u.getUnitCombatType()
+		if c == -1 or not u.canFight():
+			return None
+		if c == ids["C_AEGIS"]:
+			return 'aegis'
+		if c in (ids["C_PALADIN_HOLY"], ids["C_RELIGIOUS_HOLY"]):
+			return 'holy'
+		if c in (ids["C_PALADIN_UNHOLY"], ids["C_RELIGIOUS_UNHOLY"]):
+			return 'unholy'
+		if c in (ids["C_PALADIN"], ids["C_RELIGIOUS"]):
+			return 'faith'
+	except:
+		pass
+	return None
+
+def _ctrCounts(iPlayer, ids):
+	"Once a turn per computer player: the human units it must answer, and its own counter units."
+	iTurn = gc.getGame().getGameTurn()
+	c = _ctrCache.get(iPlayer)
+	if c is not None and c['turn'] == iTurn:
+		return c
+	enemy = {'mage': 0, 'aegis': 0, 'holy': 0, 'unholy': 0, 'faith': 0, 'raid': 0}
+	iTeam = gc.getPlayer(iPlayer).getTeam()
+	pTeam = gc.getTeam(iTeam)
+	for i in range(gc.getMAX_CIV_PLAYERS()):
+		pl = gc.getPlayer(i)
+		if not pl.isAlive() or not pl.isHuman() or pl.getTeam() == iTeam or not pTeam.isHasMet(pl.getTeam()):
+			continue
+		(u, it) = pl.firstUnit(False)
+		while u:
+			k = _ctrKind(u, ids)
+			if k and u.plot().isVisible(iTeam, False):      # only units it can see right now, no counting through the fog
+				enemy[k] = enemy[k] + 1
+			(u, it) = pl.nextUnit(it, False)
+	# Hellspawn raiders standing in this player's land
+	pBarb = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+	(u, it) = pBarb.firstUnit(False)
+	while u:
+		try:
+			if u.getUnitCombatType() == ids["C_HELLSPAWN"] and u.plot().getOwner() == iPlayer and u.plot().isVisible(iTeam, False):
+				enemy['raid'] = enemy['raid'] + 1
+		except:
+			pass
+		(u, it) = pBarb.nextUnit(it, False)
+	own = {'ward': 0, 'antimage': 0, 'faithbreaker': 0, 'crusader': 0, 'desecrator': 0, 'aegis': 0, 'wardline': 0}
+	(u, it) = gc.getPlayer(iPlayer).firstUnit(False)
+	while u:
+		if ids["AOA_SPELLWARD"] != -1 and u.isHasPromotion(ids["AOA_SPELLWARD"]):
+			own['ward'] = own['ward'] + 1
+		if ids["WARD_LINE"] != -1 and u.isHasPromotion(ids["WARD_LINE"]):
+			own['ward'] = own['ward'] + 1
+			own['wardline'] = own['wardline'] + 1
+		if ids["ANTIMAGE1"] != -1 and u.isHasPromotion(ids["ANTIMAGE1"]):
+			own['antimage'] = own['antimage'] + 1
+		if ids["FAITHBREAKER1"] != -1 and u.isHasPromotion(ids["FAITHBREAKER1"]):
+			own['faithbreaker'] = own['faithbreaker'] + 1
+		if ids["CRUSADER"] != -1 and u.isHasPromotion(ids["CRUSADER"]):
+			own['crusader'] = own['crusader'] + 1
+		if ids["DESECRATOR"] != -1 and u.isHasPromotion(ids["DESECRATOR"]):
+			own['desecrator'] = own['desecrator'] + 1
+		if u.getUnitCombatType() == ids["C_AEGIS"]:
+			own['aegis'] = own['aegis'] + 1
+		(u, it) = gc.getPlayer(iPlayer).nextUnit(it, False)
+	c = {'turn': iTurn, 'enemy': enemy, 'own': own}
+	_ctrCache[iPlayer] = c
+	return c
+
+def _ctrCan(u, e):
+	if e == -1 or u.isHasPromotion(e):
+		return False
+	try:
+		return u.canAcquirePromotion(e)
+	except:
+		return False
+
+def aiCounterPromotion(u, ePicked):
+	"12.0: a computer unit just took ePicked; swap it for a counter promotion if its side is short of one."
+	pPlayer = gc.getPlayer(u.getOwner())
+	if pPlayer.isHuman() or pPlayer.isBarbarian():
+		return
+	ids = _ctrIds()
+	if ePicked not in _ctrSwap:
+		return
+	c = _ctrCounts(u.getOwner(), ids)
+	en = c['enemy']
+	own = c['own']
+	opts = []      # (how far short, own key, promotion choices for this unit)
+	need = CTR_PER_ENEMY * en['mage'] - own['ward']
+	if need > 0:
+		ch = []
+		if gc.getUnitInfo(u.getUnitType()).getType() in CTR_MAGES:
+			ch.append(ids["AOA_SPELLWARD"])
+		elif u.getUnitCombatType() == ids["C_AEGIS"] and own['wardline'] * 3 < own['aegis']:
+			ch.append(ids["WARD_LINE"])
+		opts.append((need, 'ward', ch))
+	need = CTR_PER_ENEMY * en['aegis'] - own['antimage']
+	if need > 0:
+		opts.append((need, 'antimage', [ids["ANTIMAGE1"], ids["ANTIMAGE2"]]))
+	need = CTR_PER_ENEMY * (en['holy'] + en['unholy'] + en['faith']) - own['faithbreaker']
+	if need > 0:
+		opts.append((need, 'faithbreaker', [ids["FAITHBREAKER1"], ids["FAITHBREAKER2"]]))
+	need = CTR_PER_ENEMY * (en['unholy'] + en['raid']) - own['crusader']
+	if need > 0:
+		opts.append((need, 'crusader', [ids["CRUSADER"]]))
+	need = CTR_PER_ENEMY * en['holy'] - own['desecrator']
+	if need > 0:
+		opts.append((need, 'desecrator', [ids["DESECRATOR"]]))
+	if not opts:
+		return
+	opts.sort(lambda a, b: cmp(b[0], a[0]))
+	for (n, key, ch) in opts:
+		for e in ch:
+			if _ctrCan(u, e):
+				u.setHasPromotion(ePicked, False)
+				if _ctrCan(u, e):
+					u.setHasPromotion(e, True)
+					own[key] = own[key] + 1
+					if e == ids["WARD_LINE"]:
+						own['wardline'] = own['wardline'] + 1
+					return
+				u.setHasPromotion(ePicked, True)
 
 def cleanseAshfall(iPlayer, st=None):
 	"Remove every Ashfall tile inside a player's borders and restore the land. Returns how many were removed."
@@ -9373,7 +9540,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			iFeature = argsList[1]
 			if iFeature == fallout() and fallout() != -1:
 				st = getState()
-				restoreAfterAshfall(st, pPlot)
+				restoreAfterAshfall(st, pPlot, True)
 				putState(st)
 		except:
 			logError("onPlotFeatureRemoved")
@@ -9829,6 +9996,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			spells().unitPromoted(argsList[0], argsList[1])
 		except:
 			logError("spells unitPromoted")
+		try:
+			aiCounterPromotion(argsList[0], argsList[1])     # 12.0
+		except:
+			logError("aiCounterPromotion")
 
 	def onUnitGifted(self, argsList):
 		try:

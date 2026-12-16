@@ -527,6 +527,18 @@ class CvGameUtils:
 		if eWidgetType == WidgetTypes.WIDGET_PYTHON and iData1 >= 7790 and iData1 <= 7795:
 			names = ( u"Ritual Advisor", u"Mana Advisor", u"Prophecy Advisor", u"Chronicle", u"Throne Room", u"Emberfall" )
 			return u"<color=80,200,235,255>" + names[iData1 - 7790] + u"</color>"
+		# 12.0: the owned Ancient Codex in the tech screen: its effect, and how it is won on this map
+		if eWidgetType == WidgetTypes.WIDGET_PYTHON and iData1 == 7796:
+			try:
+				e = gc.getInfoTypeForString("TECH_ANCIENT_CODEX")
+				txt = u"<color=0,255,0,255>" + gc.getTechInfo(e).getDescription() + u"</color>\n" + CyTranslator().getText("TXT_KEY_TECH_ANCIENT_CODEX_HELP", ())
+				if CyMap().plot(0, 0).getScriptData() == "AOA_CROSSING":
+					txt = txt + u"\nGained by taking the Ashen Hold"
+				elif CyMap().getMapScriptName().find("Sundered") >= 0:
+					txt = txt + u"\nGained by taking or razing Ashen Spire"
+				return txt
+			except:
+				return u""
 		# 9.6: the spell and faith buttons on the bottom bar
 		if eWidgetType == WidgetTypes.WIDGET_PYTHON and iData1 >= 7700 and iData1 < 7770:
 			try:
