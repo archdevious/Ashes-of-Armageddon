@@ -1,9 +1,12 @@
-ASHES OF ARMAGEDDON 12.2 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 12.3 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_12.2". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_12.2"
+Folder name: "AshesOfArmageddon_12.3". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_12.3"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 12.3
+- Civilopedia: the full lore of the Warlocks of Thanalos, the Grundor Shamans, and the Pirates of the Ebeccan Sea.
 
 NEW IN 12.2
 - New civilization: Warlocks of Thanalos (replaces the Ember Maw). Zidalah, High Caller of the Dead (Malefic, Magical, Multiracial). Favorite source Spirit, Way of the Staff, start with Arcane Lore and Deepdelving.
