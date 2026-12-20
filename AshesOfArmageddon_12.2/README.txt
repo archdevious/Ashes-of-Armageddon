@@ -1,9 +1,24 @@
-ASHES OF ARMAGEDDON 12.1 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 12.2 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_12.1". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_12.1"
+Folder name: "AshesOfArmageddon_12.2". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_12.2"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 12.2
+- New civilization: Warlocks of Thanalos (replaces the Ember Maw). Zidalah, High Caller of the Dead (Malefic, Magical, Multiracial). Favorite source Spirit, Way of the Staff, start with Arcane Lore and Deepdelving.
+  - Mausoleum (replaces the Judgement Hall): +1 mana; units built there get Second Life and leave a grave where they die (one per tile; only the Warlocks see graves).
+  - Necromancer (replaces the Adept) and Lich (replaces the Archmage): Raise Dead (25 mana: a Zombie, strength 6, from a grave on or next to the caster) and Dominate without a Mind Ley Well. The Lich also casts Raise Greater Zombie (100 mana, strength 9).
+  - Zombies cost no upkeep and are Vulnerable to Magic (-50% against Magical units and Aegis).
+- New civilization: Grundor Shamans (replaces the Thunderplain Tribes). Chieftain Lug'burk (Orcish, Magical, Pastoral). Favorite source Primal, Way of the Blade, start with Arcane Lore and Wildtracking.
+  - New trait Pastoral: Grazing Folds and Hunters' Camps around your cities +1 food and +1 crown and built twice as fast; +1 health in every city; Beastmasters start Self-Sufficient.
+  - Totem of the Elements (replaces the Sunspire Obelisk): +2 Legacy, +1 mana, +2 High Oracle points; Shamans built there start with +2 experience.
+  - Orc Shaman, Chief Shaman and Grand Shaman (replace the Apprentice, Adept and Archmage): also cast Mending Light, Star Child, Mind Share, Spirit Shift and Earth Shake without learning their sources, and can Call the Herds (about 4 turns, 50 mana): a farm resource in your borders becomes Longhorn, Wildboar, Moonsheep, Silverstag, Warhorse or Frostfur, your choice.
+- New civilization: Pirates of the Ebeccan Sea (replaces the Hrimvald Clans). Pirate King Uz'gul (Warlike, Inspiring, Orcish). Favorite source Primal, start with Tidecasting and Deepdelving.
+  - Raider's Market: units built there get Raider (double crowns from pillaging).
+  - Sea Raider (replaces the Sea Strider): strength 4, starts with Raider, can pillage. Carrack art.
+  - New Warcraft civic Way of the Sea (Tidecasting): new ships that can fight get +10% strength.
+- The old Sea Raider is now called the Corsair.
 
 NEW IN 12.1
 - The Wound: a silent storm on the land, ringed by Ashfall, on every map except the Unbowed and Ashen Crossing scenarios. Your hero must stand on it to cast the Final Rite (the Ember Prelate to seal it, the Dread Marshal to open it). At the start of your turn, units on it may go mad and turn barbarian (50% on The Wound, 10% on the 8 tiles around it). No city can be founded within 2 tiles of it.
