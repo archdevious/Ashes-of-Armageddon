@@ -3,7 +3,7 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MYSTICISM_AOA_HELP</Tag>
-		<English>Unlocks the ritual: Arcane Insight</English>
+		<English>Lets you gather and hold mana. Without it, all mana is lost each turn and nothing that costs mana can be cast[NEWLINE]Unlocks the ritual: Arcane Insight</English>
 		<French>Unlocks the ritual: Arcane Insight</French>
 		<German>Unlocks the ritual: Arcane Insight</German>
 		<Italian>Unlocks the ritual: Arcane Insight</Italian>

@@ -926,6 +926,17 @@ class CvMainInterface:
 			else:
 				screen.hide( names[n] )
 
+	def showManaButton( self, screen ):
+		"12.7: the Mana Advisor button appears only once Arcane Lore is learned."
+		try:
+			import FfhLite
+			if FfhLite.hasArcane(CyGame().getActivePlayer()):
+				screen.show( "ManaAdvisorButton" )
+			else:
+				screen.hide( "ManaAdvisorButton" )
+		except:
+			screen.show( "ManaAdvisorButton" )
+
 	# Update the miscellaneous buttons
 	def updateMiscButtons( self ):
 	
@@ -1028,7 +1039,7 @@ class CvMainInterface:
 			screen.show( "VictoryAdvisorButton" )
 			screen.show( "InfoAdvisorButton" )
 			screen.show( "RitualAdvisorButton" )
-			screen.show( "ManaAdvisorButton" )
+			self.showManaButton( screen )
 			self.showAoaButtons( screen )
 			screen.moveToFront( "TurnLogButton" )
 			screen.moveToFront( "EspionageAdvisorButton" )
@@ -1095,7 +1106,7 @@ class CvMainInterface:
 			screen.show( "VictoryAdvisorButton" )
 			screen.show( "InfoAdvisorButton" )			
 			screen.show( "RitualAdvisorButton" )
-			screen.show( "ManaAdvisorButton" )
+			self.showManaButton( screen )
 			self.showAoaButtons( screen )
 			screen.moveToFront( "TurnLogButton" )
 			screen.moveToFront( "EspionageAdvisorButton" )
@@ -1134,7 +1145,7 @@ class CvMainInterface:
 			screen.show( "VictoryAdvisorButton" )
 			screen.show( "InfoAdvisorButton" )
 			screen.show( "RitualAdvisorButton" )
-			screen.show( "ManaAdvisorButton" )
+			self.showManaButton( screen )
 			self.showAoaButtons( screen )
 			screen.moveToFront( "TurnLogButton" )
 			screen.moveToFront( "EspionageAdvisorButton" )

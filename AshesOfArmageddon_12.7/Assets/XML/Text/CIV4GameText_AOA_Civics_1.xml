@@ -1125,4 +1125,24 @@
 		<Tag>TXT_KEY_PROMOTION_AOA_PEACEFUL_REST_HELP</Tag>
 		<English>[ICON_BULLET]Only Eternal Wheel units can also hold Embrace the End</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AOA_INHERITED_TRADITION</Tag>
+		<English>Inherited Tradition</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AOA_INHERITED_TRADITION_PEDIA</Tag>
+		<English>When the Elders vanished, much of their wisdom vanished with them. What survived was carried in songs, carvings, and rites handed down from one generation to the next. Rune Pillars raised to honor the old ways, and the great Elder Stones, keep that memory alive, and from it the first faiths of the new age were born.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AOA_INHERITED_TRADITION_HELP</Tag>
+		<English></English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AOA_INHERITED_TRADITION_STRATEGY</Tag>
+		<English>[COLOR_TECH_TEXT]Inherited Tradition[COLOR_REVERT] allows [COLOR_BUILDING_TEXT]Rune Pillars[COLOR_REVERT] and the [COLOR_BUILDING_TEXT]Elder Stones[COLOR_REVERT] wonder. It leads to [COLOR_TECH_TEXT]Mindweaving[COLOR_REVERT] and [COLOR_TECH_TEXT]Many Gods[COLOR_REVERT], each of which gives its first discoverer a faith, and to [COLOR_TECH_TEXT]Stonecraft[COLOR_REVERT].</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_AOA_INHERITED_TRADITION_QUOTE</Tag>
+		<English>"What our mothers sang to us, we sing to our children, and so the Elders still speak."  - Saying of the Hearth-Keepers</English>
+	</TEXT>
 </Civ4GameText>

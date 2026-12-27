@@ -1,9 +1,14 @@
-ASHES OF ARMAGEDDON 12.6 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 12.7 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_12.6". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_12.6"
+Folder name: "AshesOfArmageddon_12.7". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_12.7"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 12.7
+- New Prestige tech: Inherited Tradition (first column). It allows Rune Pillars and the Elder Stones, and leads to Mindweaving, Many Gods, and Stonecraft (Stonecraft also opens from Deepdelving).
+- Arcane Lore now allows Elder Artifacts and lets you gather and hold mana. Without it, all mana is lost each turn and nothing that costs mana can be cast. The Mana Advisor, the mana readout, and the mana explanations appear once you learn it. Arcane Lore is now Calligraphy's only prerequisite.
+- New starting techs: Galdanar (Inherited Tradition, Wagonry), Heralds (Inherited Tradition, Arcane Lore), Radiant Concordat (Inherited Tradition, Wildtracking), Sianyun (Inherited Tradition, Arcane Lore), Voidhold (Inherited Tradition, Arcane Lore), Sylvalon (Inherited Tradition, Wildtracking), Ithilar (Inherited Tradition, Fieldcraft), Ir'shia (Inherited Tradition, Arcane Lore), Valaria (Arcane Lore, Fieldcraft).
 
 NEW IN 12.6
 - New civilization: Heralds of the End (replaces the Empire of the Lion Crown). Noerth, Prophet of the Rebirth (Inspiring, Religious, Multiracial). Favorite source Celestial, Way of the Faithful, start with Arcane Lore and Wagonry.

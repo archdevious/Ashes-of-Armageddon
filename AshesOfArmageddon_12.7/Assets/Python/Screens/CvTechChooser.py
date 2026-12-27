@@ -107,6 +107,7 @@ TECH_CATEGORY = {
 	"TECH_LASER": "Magic",
 	"TECH_LEY_BINDING": "Magic",
 	"TECH_LEY_LEGACY": "Prestige",
+	"TECH_AOA_INHERITED_TRADITION": "Prestige",
 	"TECH_LIBERALISM": "Prestige",
 	"TECH_LIGHTFORGED_OATH": "Religious",
 	"TECH_LITERATURE": "Prestige",

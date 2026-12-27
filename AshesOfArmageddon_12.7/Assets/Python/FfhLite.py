@@ -83,7 +83,7 @@ HUD_LEFT_MARGIN    = 15    # pixels between the mana readout and the left screen
 HUD_Y              = 100   # pixels down from the top of the screen
 DEBUG              = True  # True: show any mod error in a window (once per error)
 DIAG               = False # True: on the first turn of each session, show a few lines on screen about what the mod sees, and send one test window
-MOD_VERSION        = "12.6"
+MOD_VERSION        = "12.7"
 TIMING             = False # True: write how long each part of the mod took to PythonDbg.log every turn
                            # (needs LoggingEnabled = 1 in CivilizationIV.ini)
 ELDER_START        = 362   # the Elder Age counts up from this year, one per turn
@@ -295,11 +295,10 @@ def msg(iPlayer, text, x=-1, y=-1):
 			logError("popup")
 	fadeMessage(iPlayer, text, x, y)
 
-WELCOME_PAGES = [
-	"ASHES OF ARMAGEDDON\n\n"
+WELCOME_INTRO = ("ASHES OF ARMAGEDDON\n\n"
 	"Welcome, ruler, to a world on the edge of ruin. It has been 362 winters since the Elders disappeared, and the Veil between realms is wearing thin.\n\n"
-	"This mod was built by Devious and Claude, with help from Sylvan.\n\n"
-	"MANA SOURCES\n"
+	"This mod was built by Devious and Claude, with help from Sylvan.")
+WELCOME_MANA = ("MANA SOURCES\n"
 	"Mana wells up from many hidden sources scattered across the land: fallen starlight, "
 	"living springs, restless minds, the unquiet dead, and the raw elements themselves. "
 	"Whoever claims them holds the power to turn back the dark. "
@@ -307,19 +306,50 @@ WELCOME_PAGES = [
 	"MANA\n"
 	"Every city produces mana. Larger cities make more, and so do certain buildings, "
 	"religion, and most world wonders. "
-	"The Mana Advisor, the left most advisor with the university icon (or Ctrl+Shift+N), lists every source of it.",
-
-	"RITUALS\n"
+	"The Mana Advisor, the left most advisor with the university icon (or Ctrl+Shift+N), lists every source of it.")
+WELCOME_RITUALS = ("RITUALS\n"
 	"Spend your mana in the Ritual Advisor. Click the Archmage button at the top right "
 	"of the screen, or press Ctrl+Shift+M. Each ritual is unlocked by a technology, and "
 	"every ritual you cast makes all of them cost more. Rival civilizations cast random "
-	"rituals on their own.\n\n"
-	"ARMAGEDDON\n"
+	"rituals on their own.")
+WELCOME_ARM = ("ARMAGEDDON\n"
 	"Darkness rises as the ages pass, and faster when cities are razed. "
 	"As it climbs, Ashfall spreads across the land and Hellspawn raiders cross the Veil "
-	"to attack the realms. Ash Readers can scrub the Ashfall away.\n\n"
+	"to attack the realms. Ash Readers can scrub the Ashfall away.")
+WELCOME_PAGES = [
+	WELCOME_INTRO + "\n\n" + WELCOME_MANA,
+	WELCOME_RITUALS + "\n\n" + WELCOME_ARM + "\n\n"
 	"Your mana and the Armageddon counter are always shown near the top left of the screen. Good luck."
 ]
+# 12.7: a player without Arcane Lore is not told about mana until they learn it
+WELCOME_PAGES_PLAIN = [
+	WELCOME_INTRO + "\n\n" + WELCOME_ARM + "\n\n"
+	"The Armageddon counter is always shown near the top left of the screen. Good luck."
+]
+ARCANE_PAGE = "ARCANE LORE\nYour scholars have learned to gather mana and hold it. Until now every drop of it was lost.\n\n" + WELCOME_MANA + "\n\n" + WELCOME_RITUALS
+
+ARCANE_TECH = "TECH_MYSTICISM"     # 12.7: Arcane Lore. Without it, mana is lost each turn and nothing that costs mana can be cast
+
+def hasArcane(iPlayer):
+	"12.7: has this player's team learned Arcane Lore?"
+	try:
+		return gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(iid(ARCANE_TECH))
+	except:
+		return True
+
+def arcaneLearned(eTech, iTeam, iPlayer):
+	"12.7: learning Arcane Lore (after the game has begun) explains mana to every human player of the team."
+	if eTech != iid(ARCANE_TECH) or gc.getGame().getGameTurn() <= gc.getGame().getStartTurn():
+		return
+	for i in range(gc.getMAX_CIV_PLAYERS()):
+		p = gc.getPlayer(i)
+		if p.isAlive() and p.isHuman() and p.getTeam() == iTeam:
+			msg(i, ARCANE_PAGE)
+
+def welcomePages(iPlayer):
+	if hasArcane(iPlayer):
+		return WELCOME_PAGES
+	return WELCOME_PAGES_PLAIN
 
 _diagDone = {}
 
@@ -501,7 +531,7 @@ def wheelReturn(pLoser):
 		msg(iOwner, "The Wheel turns. Your %s, fallen in battle, returns to %s." % (gc.getUnitInfo(pLoser.getUnitType()).getDescription(), home.getName()), home.getX(), home.getY())
 
 def showWelcome(iPlayer):
-	for page in WELCOME_PAGES:
+	for page in welcomePages(iPlayer):
 		msg(iPlayer, page)
 
 # Players waiting for their opening windows. They are shown from the first redraw of the main screen
@@ -570,7 +600,7 @@ def introTick():
 			except:
 				logError("showDawnOfMan")
 		# straight to the screen (not through msg(), which holds windows back until the player's next turn)
-		for page in WELCOME_PAGES:
+		for page in welcomePages(iPlayer):
 			popup(iPlayer, page)
 	except:
 		logError("introTick")
@@ -603,8 +633,11 @@ def updateHud():
 			cross = crossing().hudText()
 		except:
 			pass
-		text = u"<font=3>Mana %d (+%d)  |  Armageddon counter: %d%s%s</font>" % (
-			mana, income, st['arm'], note, cross)
+		if hasArcane(iPlayer):
+			text = u"<font=3>Mana %d (+%d)  |  Armageddon counter: %d%s%s</font>" % (
+				mana, income, st['arm'], note, cross)
+		else:
+			text = u"<font=3>Armageddon counter: %d%s%s</font>" % (st['arm'], note, cross)
 		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
 		x = HUD_LEFT_MARGIN
 		screen.setText(HUD_NAME, "Background", text, CvUtil.FONT_LEFT_JUSTIFY,
@@ -4092,6 +4125,8 @@ def manaInfo(iPlayer):
 
 def openManaAdvisor():
 	"Open the Mana Advisor screen (button and hotkey both call this)."
+	if not hasArcane(gc.getGame().getActivePlayer()):
+		return
 	try:
 		import CvScreensInterface
 		CvScreensInterface.showManaAdvisor()
@@ -4336,7 +4371,7 @@ def ritualState(st, iPlayer, r):
 		return 'unmet'
 	if ritualWait(st, iPlayer, r[0]) > 0:
 		return 'wait'
-	if st['mana'].get(iPlayer, 0) < ritualPrice(st, iPlayer, r):
+	if not hasArcane(iPlayer) or st['mana'].get(iPlayer, 0) < ritualPrice(st, iPlayer, r):
 		return 'poor'
 	return 'ok'
 
@@ -10842,6 +10877,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 	def onTechAcquired(self, argsList):
 		CvEventManager.CvEventManager.onTechAcquired(self, argsList)
 		try:
+			arcaneLearned(argsList[0], argsList[1], argsList[2])
+		except:
+			logError("arcaneLearned")
+		try:
 			wornTech(argsList[0], argsList[1])
 		except:
 			logError("wornTech")
@@ -10936,6 +10975,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 		concordWells = 0
 		iFav = favoriteSource(iPlayer)
 		favy = st.setdefault('favy', {})
+		arcane = hasArcane(iPlayer)
 		for (x, y) in st['nodes']:
 			p = pMap.plot(x, y)
 			if p.getOwner() == iPlayer:
@@ -10954,7 +10994,7 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 				elif cur == iPlayer and not want:
 					favYield(x, y, -1)
 					del favy[idx]
-			if human and (idx not in seen) and p.isRevealed(iTeam, False):
+			if human and arcane and (idx not in seen) and p.isRevealed(iTeam, False):
 				seen.append(idx)
 				t = sourceTypeOf(st, idx)
 				try:
@@ -10980,7 +11020,10 @@ class FfhLiteEventManager(CvEventManager.CvEventManager):
 			income = income + income * pct // 100
 		if hasCivic(iPlayer, MEMORY_CIVIC):
 			income = income + MEMORY_MANA       # 11.13: Memory of the Elders
-		st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) + income
+		if hasArcane(iPlayer):
+			st['mana'][iPlayer] = st['mana'].get(iPlayer, 0) + income
+		else:
+			st['mana'][iPlayer] = 0          # 12.7: without Arcane Lore all mana is lost
 		if concordWells:
 			pPlayer.changeGold(CONCORD_CROWNS * concordWells)
 		try:

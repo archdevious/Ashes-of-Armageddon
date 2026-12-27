@@ -190,6 +190,8 @@ def isPaladin(name):
 	return name[:17] == "UNIT_AOA_PALADIN_"
 
 def mana(iPlayer):
+	if not F().hasArcane(iPlayer):
+		return 0          # 12.7: no mana can be held or spent before Arcane Lore
 	st = F().peekState()
 	if st is None:
 		return 0
