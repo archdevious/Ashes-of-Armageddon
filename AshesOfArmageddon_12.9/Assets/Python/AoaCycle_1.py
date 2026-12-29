@@ -94,19 +94,20 @@ TEXT_WIN = ("Cycle's End\n\n"
 	"Thus does the Eternal Wheel keep moving forward, as time turns upon yet another Cycle of the Worlds.")
 WELL_TEXTS = [
 	("The Seedbearer at the Celestial Nexus",
-	 "The Seedbearer lifts the Seed toward the stars, and for a moment they seem to lean closer. The Nexus remembers other skies, over other worlds, and it gives the Seed their light."),
+	 "Starlight pours down into the Seed, and for a moment it shines like a small, cold star. Somewhere in the dark ahead, a new sky waits to be born."),
 	("The Seedbearer at the Life Fountain",
-	 "The Fountain's water runs over the Seed, and a single green vein appears on its shell. Life knows its own, and it has begun to wake."),
+	 "The Fountain's waters rise to meet the Seed, and it drinks deep. A pale green shoot stirs within its husk, then sleeps again, stronger than before."),
 	("The Seedbearer at the Mind Mirror",
-	 "In the Mirror the Seedbearer sees a forest that does not exist yet, under a sky not yet born. The Seed is dreaming, and the Mirror has shown it the way home."),
+	 "The Mirror shows the Seedbearer a world that has not yet been: green hills, clear rivers, and no ash at all. The Seed remembers what it saw."),
 	("The Seedbearer at the Spirit Gate",
-	 "The dead of this world gather at the Gate, silent, and touch the Seed one by one. They give it their memories, so that something of them will live on in the world to come."),
+	 "The souls of the dead gather at the Gate to watch the Seed pass. None of them reach for it. They only bow, as if to a child not yet born."),
 	("The Seedbearer at the Primal Convergence",
-	 "Fire, wind, stone and tide pour into the Seed at once, and it grows heavy and warm in the Seedbearer's hands. The old powers have given it their strength.")]
+	 "Fire, wind, earth, and sea all pour into the Seed at once. It grows heavy in the Seedbearer's hands, heavy with everything a world will need.")]
 TEXT_FIVE = ("The Seedbearer Has Walked the Five Wells\n\n"
-	"The stars, the waters, the Mirror, the dead and the old powers have each given the Seed something of this world, and now it beats in the Seedbearer's hands like a heart. "
-	"The Seed is ready. Plant it in one of your cities with at least 3 Ashfall tiles in its radius, where the old world has already begun to die.\n\n"
-	"Planting the Seed closes the Blessed Path and the Path of Armageddon to you.")
+	"Starlight, life, memory, spirit, and the raw elements have each poured themselves into the Seed, and it is ready. "
+	"It pulses in the Seedbearer's hands like a second heart. The old tales say a new world can only take root in the dying soil of the old one. "
+	"Find a city where the Ashfall lies thick, and plant it there.\n\n"
+	"The Seed can now be planted in one of your cities with at least 3 Ashfall tiles in its workable radius.")
 # the five Garden of the World arrival texts (the user's words), one per Armageddon counter band
 ARRIVAL = [
 	'The great vine-covered gates open before the Seedbearer and behold, a mystical garden of unfathomable lushness lies before them! Starlit rivers intertwining through vibrant forests of trees, some familiar, many looking alien, and all bearing forth the most succulent of fruits. A rich green canopy lies overhead, and a wondrous chorus of birdsong fills the air. Strange lights dance around the Seedbearer, and the deepest of magic hums all around.\n\nThen, a strange creature that this world has never seen before approaches the Seedbearer. A goat-like creature, only he walked on his hind legs like a human, and was of much grander stature, arrayed in robes of colorful silk. He had three eyes, and his antlers flowed like a crown upon his head. He bowed low to the Seedbearer, and spoke in a voice of the ages.\n\n"Be welcome, Seedbearer, to this sacred place. I am the last Gardener of the World Tree, and I bore its Seed once, long ago, in the last turning of the Wheel. But my time, and the time of this Tree, is drawing close to its end. Come with me, for the time has come to behold your burden."\n\nThe strange being guided the Seedbearer through the Garden to its heart. A giant tree, larger than a mountain, yet concealed from all eyes from beyond the Garden\'s Wall. It pulsed with ethereal life, and a magic deeper than all time echoed from its emerald leaves. It was as if the Seedbearer was gazing upon the very life of the planet itself, and was moved to stillness.\n\nBut the Gardener did not linger at the tree for long, before taking the Seedbearer into the great undergrowth of the Tree\'s giant roots. Deep and deeper still, until the smell of the rich earth swam all around them, lost within the great wooden labyrinth of root and vine. Until at last they arrived in a strange shrine, all made entirely out of the Tree\'s roots. And in the center, emerging from a thorny vine that descended from above, was a single flower. Beautiful in colors of vibrant green, celestial violets, and sapphire blues, it pulsed with its own magic. And as the Seedbearer approached, the flower bloomed before them, and in its core rested a single large seed. A light emerged from the Seed, rich as the color of bright amber.\n\n"This is the new World Seed," the Last Gardener echoed in a deep voice. "Take up your burden, Seedbearer, for the time has come to walk the paths of fate."',

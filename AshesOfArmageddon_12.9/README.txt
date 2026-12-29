@@ -1,9 +1,12 @@
-ASHES OF ARMAGEDDON 12.8 (Civilization IV: Beyond the Sword)
+ASHES OF ARMAGEDDON 12.9 (Civilization IV: Beyond the Sword)
 ===============================================================
 A fantasy overhaul for Beyond the Sword, built by Devious and Claude.
-Folder name: "AshesOfArmageddon_12.8". Steam launch option, if you use one:
-mod= "AshesOfArmageddon_12.8"
+Folder name: "AshesOfArmageddon_12.9". Steam launch option, if you use one:
+mod= "AshesOfArmageddon_12.9"
 Start a new game to play the new maps. Start a new game for the reworked faiths too.
+
+NEW IN 12.9
+- New text for the Seedbearer's five well visits and for the window after the fifth well.
 
 NEW IN 12.8
 - New Final Rite path: Cycle's End. The Blessed and Armageddon victories are now one victory, Final Rite, open by all three paths; the win window names the path taken. Raising the Hallowed Bastion or the Doomforge, or planting the Seed, closes the other two paths.
